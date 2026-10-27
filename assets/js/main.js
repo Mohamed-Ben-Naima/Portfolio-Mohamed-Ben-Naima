@@ -207,7 +207,7 @@
   filters.forEach((f) => f.addEventListener("click", () => {
     filters.forEach((x) => x.setAttribute("aria-pressed", String(x === f)));
     const tag = f.dataset.filter;
-    $$("#project-grid .cart").forEach((p) => {
+    $$(".carts .cart").forEach((p) => {
       const show = tag === "all" || p.dataset.tags.split(" ").includes(tag);
       p.classList.toggle("hidden", !show);
       if (show) p.classList.add("in");
