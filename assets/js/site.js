@@ -193,7 +193,8 @@
       });
       draw(true);
     }
-    function start() { if (running || reduced.matches || document.hidden) return; running = true; requestAnimationFrame(step); }
+    const light = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) <= 2;
+    function start() { if (running || reduced.matches || light || document.hidden) return; running = true; requestAnimationFrame(step); }
     function stop() { running = false; }
     build();
     draw(false);
@@ -304,13 +305,20 @@
 
   /* ---------- pointer spotlight on cards ---------- */
   if (finePointer.matches) {
-    $$(".feat, .pcard").forEach((el) => {
+    $$(".feat, .pcard, .badge").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${e.clientX - r.left}px`);
         el.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
     });
+  }
+
+  /* ---------- the badge scans once when it comes into view ---------- */
+  const badge = $(".badge");
+  if (badge && !reduced.matches) {
+    const bio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { badge.classList.add("is-scanned"); bio.disconnect(); } }, { threshold: .6 });
+    bio.observe(badge);
   }
 
   /* ---------- lightbox for screenshots ---------- */
@@ -342,13 +350,16 @@
   }
   $$("[data-copy-email]").forEach((b) => b.addEventListener("click", copyEmail));
 
-  /* ---------- contact form: checked here, delivered by Netlify Forms ---------- */
+  /* ---------- contact form: checked here, sent by /api/contact (netlify/functions/contact.mjs) ---------- */
   const form = $("form.cform");
   if (form) {
+    form.noValidate = true; // the browser checks it natively when this script doesn't run
     const status = $(".form-status", form);
     const btn = $("button[type=submit]", form);
     const msg = $("#f-msg", form);
     const count = $("#c-msg", form);
+    const stamp = () => { if (form.elements.t) form.elements.t.value = String(Date.now()); };
+    stamp();
     const updateCount = () => { if (count && msg) count.textContent = `${msg.value.length} / 4000`; };
     msg?.addEventListener("input", updateCount);
     updateCount();
@@ -380,23 +391,39 @@
       }
       status.focus();
     };
+    const FAIL = {
+      rate: T("You've sent several messages in a few minutes. Please wait a little, or write to me directly:", "Vous avez envoyé plusieurs messages en quelques minutes. Patientez un peu, ou écrivez-moi directement :"),
+      invalid: T("Some fields need a second look.", "Certains champs sont à revoir."),
+      other: T("It didn't go through. Please try again, or write to me directly:", "L'envoi n'a pas abouti. Réessayez, ou écrivez-moi directement :"),
+    };
+    // Coming back from a no-JavaScript post that failed
+    const back = new URLSearchParams(location.search).get("form");
+    if (back) show("bad", FAIL[back] || FAIL.other, back !== "invalid");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const ok = Object.keys(rules).map(check).every(Boolean);
       if (!ok) { $("[aria-invalid=true]", form)?.focus(); return; }
-      if (form.elements["bot-field"]?.value) return;
       btn.disabled = true;
       form.classList.add("is-sending");
       try {
-        const body = new URLSearchParams(new FormData(form)).toString();
-        const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
-        if (!res.ok) throw new Error(String(res.status));
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          if (data.error === "invalid") { (data.fields || []).forEach((f) => rules[f] && check(f)); show("bad", FAIL.invalid); return; }
+          show("bad", FAIL[data.error] || FAIL.other, true);
+          return;
+        }
         form.reset();
+        stamp();
         updateCount();
         $$("[aria-invalid]", form).forEach((el) => el.setAttribute("aria-invalid", "false"));
         show("ok", T("Message sent. Thank you, I'll reply within a day or so.", "Message envoyé. Merci, je réponds en général sous 24 heures."));
       } catch {
-        show("bad", T("It didn't go through. Please try again, or write to me directly:", "L'envoi n'a pas abouti. Réessayez, ou écrivez-moi directement :"), true);
+        show("bad", FAIL.other, true);
       } finally {
         btn.disabled = false;
         form.classList.remove("is-sending");
@@ -420,6 +447,7 @@
     const cmds = [
       [NAV, T("Home", "Accueil"), "~", go(base + "/")],
       [NAV, T("All projects", "Tous les projets"), "/projects", go(base + "/projects/")],
+      [NAV, T("About me", "À propos"), "#about", go(base + "/#about")],
       [NAV, T("Journey", "Parcours"), "#journey", go(base + "/#journey")],
       [NAV, T("Skills & certifications", "Compétences et certifications"), "#skills", go(base + "/#skills")],
       [NAV, "Contact", "#contact", go(base + "/#contact")],

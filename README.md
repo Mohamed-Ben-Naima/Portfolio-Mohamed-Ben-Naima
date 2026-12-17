@@ -38,6 +38,7 @@ Commit the source and the generated pages together. Never edit a generated `inde
 | `src/pages/` | Home, all projects, thank-you page, 404 |
 | `src/projects/` | One file per project: meta block plus the case study body |
 | `tools/build.py` | The generator (Python 3, standard library only) |
+| `netlify/` | The contact form's function and its SMTP client |
 | `projects/` · `fr/` · `thanks/` · `index.html` · `404.html` | Generated pages |
 | `assets/css/site.css` · `assets/js/site.js` | All styles and behaviour; `boot.js` only adds the `js` class before paint |
 | `assets/img/projects/` | Project screenshots (WebP, two widths each) and `manifest.json` |
@@ -50,9 +51,21 @@ Commit the source and the generated pages together. Never edit a generated `inde
 
 ## Contact form
 
-The form on the home page is a Netlify Form named `contact` (honeypot field `bot-field`). Submissions appear under
-Forms in the Netlify dashboard; to get each one by e-mail, add an e-mail notification there
-(Project configuration → Notifications → Emails and webhooks → Form submission notifications).
+The form posts to `/api/contact`, a Netlify Function (`netlify/functions/contact.mjs`) that checks the message and
+e-mails it through Gmail's SMTP server with a small client written for this site (`netlify/lib/smtp.mjs`, no npm
+dependencies). It refuses foreign origins, oversized bodies and bad input, rate-limits each address, drops bots
+(honeypot field and a minimum fill time) without telling them, and strips line breaks from header fields.
+Without JavaScript the browser posts the form itself and lands on `/thanks/`.
+
+Set these in Netlify (Project configuration → Environment variables):
+
+| Variable | Value |
+|---|---|
+| `GMAIL_USER` | the Gmail address that sends and receives the messages |
+| `GMAIL_APP_PASSWORD` | a Google app password (Google Account → Security → 2-Step Verification → App passwords) |
+| `CONTACT_TO` | optional: deliver to another inbox |
+
+Each message arrives from your own address with the visitor in Reply-To, so answering is one click.
 
 ## Security notes
 

@@ -19,9 +19,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=2e0f273f1e">
+<link rel="stylesheet" href="/assets/css/site.css?v=9ba96f0375">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
-<script src="/assets/js/site.js?v=5eb327dc7b" defer></script>
+<script src="/assets/js/site.js?v=d246429e10" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="fr_FR">
@@ -109,6 +109,7 @@
     </a>
     <nav id="nav" class="nav" aria-label="Principale">
       <a href="/fr/projects/">Projets</a>
+      <a href="/fr/#about">À propos</a>
       <a href="/fr/#journey">Parcours</a>
       <a href="/fr/#skills">Compétences</a>
       <a href="/fr/#contact">Contact</a>
@@ -157,20 +158,20 @@
           <span class="run-state" data-state="run"><span>en cours</span></span>
         </div>
         <ol class="stages">
-          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/nodejs.svg" alt="" width="16" height="16"><b>Install</b></span><span class="res">19 s</span></li>
-          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16"><span><b>Lint &amp; secrets</b> · gitleaks</span></span><span class="res">0 fuite</span></li>
-          <li class="stage" data-s="wait" data-dur="25"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/jest.svg" alt="" width="16" height="16"><b>Tests unitaires</b></span><span class="res">82 OK</span></li>
-          <li class="stage" data-s="wait" data-dur="52"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/mongodb.svg" alt="" width="16" height="16"><b>Tests d'intégration</b></span><span class="res">108 OK</span></li>
-          <li class="stage" data-s="wait" data-dur="139"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16"><b>SonarQube</b></span><span class="res">139 s</span></li>
-          <li class="stage" data-s="wait" data-dur="5"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16"><span><b>Quality gate</b> · “Hermes way”</span></span><span class="res">validé</span></li>
-          <li class="stage" data-s="wait" data-dur="17"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/owasp.svg" alt="" width="16" height="16" class="ic-ink"><b>Dependency-Check</b></span><span class="res">424 dép. · 0 bloq.</span></li>
-          <li class="stage" data-s="wait" data-dur="0"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16"><span><b>Version</b> · semver</span></span><span class="res">0 s</span></li>
-          <li class="stage" data-s="wait" data-dur="3"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/react.svg" alt="" width="16" height="16"><span><b>Build</b> · frontend</span></span><span class="res">3 s</span></li>
-          <li class="stage" data-s="wait" data-dur="6"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonatype.svg" alt="" width="16" height="16" class="ic-ink"><span><b>Publication Nexus</b> · write-once</span></span><span class="res">6 s</span></li>
-          <li class="stage" data-s="wait" data-dur="40"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16"><b>Docker images</b></span><span class="res">40 s</span></li>
-          <li class="stage" data-s="wait" data-dur="23"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/trivy.svg" alt="" width="16" height="16"><span><b>Trivy</b> · scan d'image</span></span><span class="res">0 vuln.</span></li>
-          <li class="stage" data-s="wait" data-dur="11"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16"><span><b>Push des images</b> · par digest</span></span><span class="res">11 s</span></li>
-          <li class="stage" data-s="wait" data-dur="37"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/kubernetes.svg" alt="" width="16" height="16"><span><b>Déploiement Kubernetes</b> · smoke tests</span></span><span class="res">37 s</span></li>
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Install</b></span><span class="res">19 s</span></li>
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Lint &amp; secrets</b> · gitleaks</span></span><span class="res">0 fuite</span></li>
+          <li class="stage" data-s="wait" data-dur="25"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/jest.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Tests unitaires</b></span><span class="res">82 OK</span></li>
+          <li class="stage" data-s="wait" data-dur="52"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/mongodb.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Tests d'intégration</b></span><span class="res">108 OK</span></li>
+          <li class="stage" data-s="wait" data-dur="139"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>SonarQube</b></span><span class="res">139 s</span></li>
+          <li class="stage" data-s="wait" data-dur="5"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Quality gate</b> · “Hermes way”</span></span><span class="res">validé</span></li>
+          <li class="stage" data-s="wait" data-dur="17"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/owasp.svg" alt="" width="16" height="16" class="ic-ink" loading="lazy" decoding="async"><b>Dependency-Check</b></span><span class="res">424 dép. · 0 bloq.</span></li>
+          <li class="stage" data-s="wait" data-dur="0"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Version</b> · semver</span></span><span class="res">0 s</span></li>
+          <li class="stage" data-s="wait" data-dur="3"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/react.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Build</b> · frontend</span></span><span class="res">3 s</span></li>
+          <li class="stage" data-s="wait" data-dur="6"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonatype.svg" alt="" width="16" height="16" class="ic-ink" loading="lazy" decoding="async"><span><b>Publication Nexus</b> · write-once</span></span><span class="res">6 s</span></li>
+          <li class="stage" data-s="wait" data-dur="40"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Docker images</b></span><span class="res">40 s</span></li>
+          <li class="stage" data-s="wait" data-dur="23"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/trivy.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Trivy</b> · scan d'image</span></span><span class="res">0 vuln.</span></li>
+          <li class="stage" data-s="wait" data-dur="11"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Push des images</b> · par digest</span></span><span class="res">11 s</span></li>
+          <li class="stage" data-s="wait" data-dur="37"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/kubernetes.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Déploiement Kubernetes</b> · smoke tests</span></span><span class="res">37 s</span></li>
         </ol>
       </div>
       <div class="console-foot" aria-hidden="true">
@@ -197,38 +198,38 @@
     <p>Dans mes projets</p>
     <div class="marquee">
       <div class="marquee-track">
-        <span><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink">Keycloak</span>
-        <span><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22">Kubernetes</span>
-        <span><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22">Jenkins</span>
-        <span><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22">GitHub Actions</span>
-        <span><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22">SonarQube</span>
-        <span><img src="/assets/icons/trivy.svg" alt="" width="22" height="22">Trivy</span>
-        <span><img src="/assets/icons/docker.svg" alt="" width="22" height="22">Docker</span>
-        <span><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink">pfSense</span>
-        <span><img src="/assets/icons/cisco.svg" alt="" width="22" height="22">Cisco</span>
-        <span><img src="/assets/icons/openstack.svg" alt="" width="22" height="22">OpenStack</span>
-        <span><img src="/assets/icons/grafana.svg" alt="" width="22" height="22">Grafana</span>
-        <span><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22">Prometheus</span>
-        <span><img src="/assets/icons/springboot.svg" alt="" width="22" height="22">Spring Boot</span>
-        <span><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22">.NET 9</span>
-        <span><img src="/assets/icons/postgres.svg" alt="" width="22" height="22">PostgreSQL</span>
-        <span><img src="/assets/icons/angular.svg" alt="" width="22" height="22">Angular</span>
-        <span aria-hidden="true"><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink">Keycloak</span>
-        <span aria-hidden="true"><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22">Kubernetes</span>
-        <span aria-hidden="true"><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22">Jenkins</span>
-        <span aria-hidden="true"><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22">GitHub Actions</span>
-        <span aria-hidden="true"><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22">SonarQube</span>
-        <span aria-hidden="true"><img src="/assets/icons/trivy.svg" alt="" width="22" height="22">Trivy</span>
-        <span aria-hidden="true"><img src="/assets/icons/docker.svg" alt="" width="22" height="22">Docker</span>
-        <span aria-hidden="true"><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink">pfSense</span>
-        <span aria-hidden="true"><img src="/assets/icons/cisco.svg" alt="" width="22" height="22">Cisco</span>
-        <span aria-hidden="true"><img src="/assets/icons/openstack.svg" alt="" width="22" height="22">OpenStack</span>
-        <span aria-hidden="true"><img src="/assets/icons/grafana.svg" alt="" width="22" height="22">Grafana</span>
-        <span aria-hidden="true"><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22">Prometheus</span>
-        <span aria-hidden="true"><img src="/assets/icons/springboot.svg" alt="" width="22" height="22">Spring Boot</span>
-        <span aria-hidden="true"><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22">.NET 9</span>
-        <span aria-hidden="true"><img src="/assets/icons/postgres.svg" alt="" width="22" height="22">PostgreSQL</span>
-        <span aria-hidden="true"><img src="/assets/icons/angular.svg" alt="" width="22" height="22">Angular</span>
+        <span><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco</span>
+        <span><img src="/assets/icons/openstack.svg" alt="" width="22" height="22" loading="lazy" decoding="async">OpenStack</span>
+        <span><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+        <span><img src="/assets/icons/angular.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Angular</span>
+        <span aria-hidden="true"><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span aria-hidden="true"><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span aria-hidden="true"><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span aria-hidden="true"><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span aria-hidden="true"><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span aria-hidden="true"><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span aria-hidden="true"><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span aria-hidden="true"><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span aria-hidden="true"><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco</span>
+        <span aria-hidden="true"><img src="/assets/icons/openstack.svg" alt="" width="22" height="22" loading="lazy" decoding="async">OpenStack</span>
+        <span aria-hidden="true"><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span aria-hidden="true"><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span aria-hidden="true"><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span aria-hidden="true"><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span aria-hidden="true"><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+        <span aria-hidden="true"><img src="/assets/icons/angular.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Angular</span>
       </div>
     </div>
   </div>
@@ -252,7 +253,7 @@
     <div class="feat-meta"><span class="tag tag--sec">Identité &amp; AppSec</span><span class="feat-team">Équipe de 6 · ma part : l'identité</span><span class="status is-live"><span class="dot" aria-hidden="true"></span>En production</span></div>
     <h3><a class="stretched" href="/fr/projects/medlink/">MedLink</a></h3>
     <p class="feat-line">Un portail de santé pour trois cliniques, où le navigateur ne voit jamais de jeton.</p>
-    <ul class="feat-facts"><li>Le navigateur ne garde qu'un cookie HttpOnly et un jeton XSRF, rien d'autre</li><li>MFA TOTP pour le personnel, verrouillage après 5 échecs</li><li>259 commits, 2<sup>e</sup> contributeur sur 6</li></ul>
+    <ul class="feat-facts"><li>Le navigateur ne garde jamais qu'un cookie HttpOnly et un jeton XSRF</li><li>MFA TOTP pour le personnel, verrouillage après 5 échecs</li><li>259 commits, 2<sup>e</sup> contributeur sur 6</li></ul>
     <div class="feat-foot"><ul class="ticons" aria-label="Stack"><li title="Spring Boot"><img src="/assets/icons/springboot.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="sr-only">Spring Boot</span></li><li title="Java"><img src="/assets/icons/openjdk.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy" decoding="async"><span class="sr-only">Java</span></li><li title="Keycloak"><img src="/assets/icons/keycloak.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy" decoding="async"><span class="sr-only">Keycloak</span></li><li title="PostgreSQL"><img src="/assets/icons/postgres.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="sr-only">PostgreSQL</span></li><li title="MinIO"><img src="/assets/icons/minio.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="sr-only">MinIO</span></li><li title="React"><img src="/assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="sr-only">React</span></li><li title="GitHub Actions"><img src="/assets/icons/github-actions.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="sr-only">GitHub Actions</span></li></ul><span class="card-cta">Voir le projet<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
   </div>
 </article>
@@ -300,20 +301,86 @@
   </div>
 </section>
 
+<!-- ============ ABOUT ============ -->
+<section class="section section--alt about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-grid">
+      <figure class="badge" data-tilt-light>
+        <span class="badge-clip" aria-hidden="true"></span>
+        <div class="badge-top" aria-hidden="true"><span>ESPRIM · carte étudiant</span><span class="badge-id">MBN·2027</span></div>
+        <div class="badge-photo">
+          <img src="/assets/img/profile-480.webp" srcset="/assets/img/profile-360.webp 360w, /assets/img/profile-480.webp 480w, /assets/img/profile.webp 720w" sizes="(max-width: 640px) 80vw, 340px" width="480" height="600" alt="Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia, un badge autour du cou" loading="lazy" decoding="async">
+          <span class="badge-scan" aria-hidden="true"></span>
+        </div>
+        <figcaption class="badge-body">
+          <b>Mohamed Ben Naima</b>
+          <span>Élève ingénieur, cybersécurité et cloud</span>
+          <dl class="badge-fields">
+            <div><dt>Basé à</dt><dd>Mahdia, Tunisie</dd></div>
+            <div><dt>Diplôme</dt><dd>juin 2027</dd></div>
+            <div><dt>Langues</dt><dd>AR · FR · EN · DE</dd></div>
+            <div><dt>Statut</dt><dd class="ok">Ouvert à un PFE</dd></div>
+          </dl>
+          <span class="badge-bar" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <span class="eyebrow" data-scramble><b>// 02</b> derrière le rideau</span>
+        <h2 class="h2" id="about-title">La personne <em>derrière le terminal.</em></h2>
+        <p class="lede">Je viens de Mahdia, sur la côte est de la Tunisie. J'ai passé le bac maths au lycée Tahar Sfar, étudié le génie logiciel à l'ISIMa, et je suis en dernière année d'un diplôme d'ingénieur en cybersécurité et cloud à l'ESPRIM, à Monastir.</p>
+        <p>Les CTF m'ont fait entrer dans la sécurité, et ils ont changé ma façon de coder. Devant un endpoint, je me demande d'abord comment je l'attaquerais, et seulement ensuite comment le rendre plus rapide. J'ai cofondé le Hunters Club à l'ESPRIM pour partager ça : il compte plus de 20 membres et envoie des équipes CTF en compétition partout en Tunisie.</p>
+        <p>Avant la tech, j'ai été maître-nageur dans un hôtel, barista, serveur et ouvrier sur des chantiers. Ces jobs m'ont appris à garder mon calme quand quelque chose tourne mal et à finir ce que j'ai dit que je ferais.</p>
+        <dl class="langs">
+          <div><dt>Arabe</dt><dd>maternelle</dd></div>
+          <div><dt>Français</dt><dd>C1</dd></div>
+          <div><dt>Anglais</dt><dd>TOEIC B2</dd></div>
+          <div><dt>Allemand</dt><dd>A2</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="principles-head">
+      <h3>Ma façon de travailler</h3>
+      <p>Quatre habitudes, chacune avec un projet où la vérifier.</p>
+    </div>
+    <ol class="principles">
+      <li>
+        <span class="pr-n" aria-hidden="true">01</span>
+        <h4>J'écris mes décisions</h4>
+        <p>Les choix difficiles à défaire ont leur ADR, avec les options écartées. Le navigateur sans jeton de MedLink, c'est l'ADR 0001 ; le pipeline de Hermes en compte trois de ma main.</p>
+        <p class="pr-proof"><a href="/fr/projects/medlink/">MedLink</a> · <a href="/fr/projects/hermes/">Hermes</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">02</span>
+        <h4>Je teste d'abord l'échec</h4>
+        <p>Sur MedLink, chaque changement a commencé par un test rouge contre un vrai Keycloak et un vrai PostgreSQL. Sur Alfa ERP, la porte de sprint refuse tout commit dont le build ou les tests échouent.</p>
+        <p class="pr-proof"><a href="/fr/projects/medlink/">MedLink</a> · <a href="/fr/projects/alfa-erp/">Alfa ERP</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">03</span>
+        <h4>Je traque les pannes invisibles</h4>
+        <p>Chez Polymaille, le journal d'audit indiquait des mouvements de stock réussis alors que le stock ne bougeait pas. J'ai remonté le problème jusqu'à des listeners rattachés à une transaction déjà terminée. Sur Sentinel, j'ai fait reparler un SIEM devenu muet.</p>
+        <p class="pr-proof"><a href="/fr/projects/microtiss-erp/">Microtiss</a> · <a href="/fr/projects/sentinel/">Sentinel</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">04</span>
+        <h4>Je dis quelle part était la mienne</h4>
+        <p>L'essentiel de mon travail se fait en équipe. Chaque page de projet sépare ce que j'ai construit de ce qu'ont construit mes coéquipiers, et les schémas marquent mes composants en vert.</p>
+        <p class="pr-proof"><a href="/fr/projects/">Tous les projets</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ JOURNEY ============ -->
-<section class="section section--alt" id="journey" aria-labelledby="journey-title">
+<section class="section" id="journey" aria-labelledby="journey-title">
   <div class="wrap journey">
     <div class="journey-aside reveal">
-      <span class="eyebrow" data-scramble><b>// 02</b> parcours</span>
+      <span class="eyebrow" data-scramble><b>// 03</b> parcours</span>
       <h2 class="h2" id="journey-title">D'un bac maths à <em>la cybersécurité et au cloud.</em></h2>
-      <p class="lede">Je suis arrivé à la sécurité par les CTF, et ça a changé ma façon de coder : devant un endpoint, je me demande comment je l'attaquerais avant de chercher à le rendre plus rapide.</p>
-      <p>Avant la tech, j'ai été maître-nageur dans un hôtel, barista, serveur et ouvrier en bâtiment. Ces jobs m'ont appris à garder mon calme sous pression et à finir ce que je dis que je ferai.</p>
-      <dl class="langs">
-        <div><dt>Arabe</dt><dd>maternelle</dd></div>
-        <div><dt>Français</dt><dd>C1</dd></div>
-        <div><dt>Anglais</dt><dd>TOEIC B2</dd></div>
-        <div><dt>Allemand</dt><dd>A2</dd></div>
-      </dl>
+      <p class="lede">Trois écoles, quatre stages et un contrat freelance depuis 2021. Le plus récent est en haut, comme dans un git log.</p>
+      <p>Le vert, c'est le travail ; le bleu, les études. Chaque projet cité a sa page, avec l'architecture et ma part.</p>
     </div>
 
     <div class="journey-main">
@@ -382,10 +449,10 @@
 </section>
 
 <!-- ============ SKILLS ============ -->
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section section--alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-scramble><b>// 03</b> compétences et preuves</span>
+      <span class="eyebrow" data-scramble><b>// 04</b> compétences et preuves</span>
       <h2 class="h2" id="skills-title">Chaque outil ici <em>a servi en vrai.</em></h2>
       <p class="lede">Six domaines, les outils que j'utilise, et les projets où vous pouvez le vérifier.</p>
     </div>
@@ -452,11 +519,11 @@
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div class="contact-copy reveal">
-      <span class="eyebrow" data-scramble><b>// 04</b> contact</span>
+      <span class="eyebrow" data-scramble><b>// 05</b> contact</span>
       <h2 class="h2" id="contact-title">Construisons quelque chose <em>de solide.</em></h2>
       <p class="lede">Un sujet de PFE, un poste, une mission freelance ou une question sur un projet : écrivez-moi. Je réponds en général sous 24 heures.</p>
       <div class="me">
-        <img src="/assets/img/profile-360.webp" width="360" height="450" alt="Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia" loading="lazy" decoding="async">
+        <img src="/assets/img/profile-128.webp" width="128" height="160" alt="Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia" loading="lazy" decoding="async">
         <div><b>Mohamed Ben Naima</b><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Mahdia, Tunisie · UTC+1</span><span class="status is-live"><span class="dot" aria-hidden="true"></span>disponible pour un PFE</span></div>
       </div>
       <ul class="channels">
@@ -470,10 +537,9 @@
 
     <div class="form-card reveal">
       <div class="form-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>nouveau_message.txt</span><span class="enc"><svg><use href="#i-lock"/></svg>TLS</span></div>
-      <form class="cform" name="contact" method="POST" action="/fr/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <input type="hidden" name="subject" value="Portfolio · new message (%{submissionId})">
+      <form class="cform" method="POST" action="/api/contact">
         <input type="hidden" name="language" value="fr">
+        <input type="hidden" name="t" value="">
         <p class="hp" aria-hidden="true"><label>Laissez vide <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field-row">
           <div class="field"><label for="f-name">Votre nom</label><input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
@@ -491,7 +557,7 @@
         </fieldset>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="e-msg c-msg"></textarea><div class="field-foot"><p class="err" id="e-msg"></p><span class="count" id="c-msg" aria-live="off">0 / 4000</span></div></div>
         <div class="form-foot">
-          <p class="fine">Arrive directement dans ma boîte via Netlify Forms. Votre adresse sert uniquement à vous répondre.</p>
+          <p class="fine">Une petite fonction d'envoi que j'ai écrite pour ce site l'envoie directement dans ma boîte. Votre adresse sert uniquement à vous répondre.</p>
           <button class="btn btn--primary" type="submit"><span class="send-l">Envoyer</span><svg class="go" aria-hidden="true"><use href="#i-send"/></svg></button>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
@@ -512,6 +578,7 @@
       <h2>Site</h2>
       <a href="/fr/">Accueil</a>
       <a href="/fr/projects/">Tous les projets</a>
+      <a href="/fr/#about">À propos</a>
       <a href="/fr/#journey">Parcours</a>
       <a href="/fr/#contact">Contact</a>
     </nav>
@@ -524,8 +591,8 @@
     </nav>
   </div>
   <div class="wrap footer-base">
-    <small>© <span data-year>2026</span> Mohamed Ben Naima · Sans framework, sans traceur, sans cookie. CSP stricte avec Trusted Types. <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">Code source</a> · <a class="link" href="/.well-known/security.txt">security.txt</a></small>
-    <small>Les noms et logos de produits appartiennent à leurs propriétaires.</small>
+    <small>© <span data-year>2026</span> Mohamed Ben Naima · HTML, CSS et JavaScript écrits à la main, servis sous une CSP stricte avec Trusted Types. Rien sur ce site ne vous piste. <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">Code source</a> · <a class="link" href="/.well-known/security.txt">security.txt</a></small>
+    <small>Mis à jour en décembre 2026. Les noms et logos de produits appartiennent à leurs propriétaires.</small>
   </div>
 </footer>
 

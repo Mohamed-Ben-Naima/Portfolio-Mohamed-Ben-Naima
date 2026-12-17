@@ -36,20 +36,20 @@ section: home
           <span class="run-state" data-state="run"><span>{{running||en cours}}</span></span>
         </div>
         <ol class="stages">
-          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/nodejs.svg" alt="" width="16" height="16"><b>Install</b></span><span class="res">19 s</span></li>
-          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16"><span><b>Lint &amp; secrets</b> · gitleaks</span></span><span class="res">{{0 leaks||0 fuite}}</span></li>
-          <li class="stage" data-s="wait" data-dur="25"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/jest.svg" alt="" width="16" height="16"><b>{{Unit tests||Tests unitaires}}</b></span><span class="res">{{82 passed||82 OK}}</span></li>
-          <li class="stage" data-s="wait" data-dur="52"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/mongodb.svg" alt="" width="16" height="16"><b>{{Integration tests||Tests d'intégration}}</b></span><span class="res">{{108 passed||108 OK}}</span></li>
-          <li class="stage" data-s="wait" data-dur="139"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16"><b>SonarQube</b></span><span class="res">139 s</span></li>
-          <li class="stage" data-s="wait" data-dur="5"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16"><span><b>Quality gate</b> · “Hermes way”</span></span><span class="res">{{passed||validé}}</span></li>
-          <li class="stage" data-s="wait" data-dur="17"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/owasp.svg" alt="" width="16" height="16" class="ic-ink"><b>Dependency-Check</b></span><span class="res">{{424 deps · 0 block||424 dép. · 0 bloq.}}</span></li>
-          <li class="stage" data-s="wait" data-dur="0"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16"><span><b>Version</b> · semver</span></span><span class="res">0 s</span></li>
-          <li class="stage" data-s="wait" data-dur="3"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/react.svg" alt="" width="16" height="16"><span><b>Build</b> · frontend</span></span><span class="res">3 s</span></li>
-          <li class="stage" data-s="wait" data-dur="6"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonatype.svg" alt="" width="16" height="16" class="ic-ink"><span><b>{{Publish to Nexus||Publication Nexus}}</b> · write-once</span></span><span class="res">6 s</span></li>
-          <li class="stage" data-s="wait" data-dur="40"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16"><b>Docker images</b></span><span class="res">40 s</span></li>
-          <li class="stage" data-s="wait" data-dur="23"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/trivy.svg" alt="" width="16" height="16"><span><b>Trivy</b> · {{image scan||scan d'image}}</span></span><span class="res">{{0 vulns||0 vuln.}}</span></li>
-          <li class="stage" data-s="wait" data-dur="11"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16"><span><b>{{Push images||Push des images}}</b> · {{by digest||par digest}}</span></span><span class="res">11 s</span></li>
-          <li class="stage" data-s="wait" data-dur="37"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/kubernetes.svg" alt="" width="16" height="16"><span><b>{{Deploy to Kubernetes||Déploiement Kubernetes}}</b> · smoke tests</span></span><span class="res">37 s</span></li>
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Install</b></span><span class="res">19 s</span></li>
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Lint &amp; secrets</b> · gitleaks</span></span><span class="res">{{0 leaks||0 fuite}}</span></li>
+          <li class="stage" data-s="wait" data-dur="25"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/jest.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>{{Unit tests||Tests unitaires}}</b></span><span class="res">{{82 passed||82 OK}}</span></li>
+          <li class="stage" data-s="wait" data-dur="52"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/mongodb.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>{{Integration tests||Tests d'intégration}}</b></span><span class="res">{{108 passed||108 OK}}</span></li>
+          <li class="stage" data-s="wait" data-dur="139"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>SonarQube</b></span><span class="res">139 s</span></li>
+          <li class="stage" data-s="wait" data-dur="5"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Quality gate</b> · “Hermes way”</span></span><span class="res">{{passed||validé}}</span></li>
+          <li class="stage" data-s="wait" data-dur="17"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/owasp.svg" alt="" width="16" height="16" class="ic-ink" loading="lazy" decoding="async"><b>Dependency-Check</b></span><span class="res">{{424 deps · 0 block||424 dép. · 0 bloq.}}</span></li>
+          <li class="stage" data-s="wait" data-dur="0"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Version</b> · semver</span></span><span class="res">0 s</span></li>
+          <li class="stage" data-s="wait" data-dur="3"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/react.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Build</b> · frontend</span></span><span class="res">3 s</span></li>
+          <li class="stage" data-s="wait" data-dur="6"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonatype.svg" alt="" width="16" height="16" class="ic-ink" loading="lazy" decoding="async"><span><b>{{Publish to Nexus||Publication Nexus}}</b> · write-once</span></span><span class="res">6 s</span></li>
+          <li class="stage" data-s="wait" data-dur="40"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Docker images</b></span><span class="res">40 s</span></li>
+          <li class="stage" data-s="wait" data-dur="23"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/trivy.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Trivy</b> · {{image scan||scan d'image}}</span></span><span class="res">{{0 vulns||0 vuln.}}</span></li>
+          <li class="stage" data-s="wait" data-dur="11"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>{{Push images||Push des images}}</b> · {{by digest||par digest}}</span></span><span class="res">11 s</span></li>
+          <li class="stage" data-s="wait" data-dur="37"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/kubernetes.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>{{Deploy to Kubernetes||Déploiement Kubernetes}}</b> · smoke tests</span></span><span class="res">37 s</span></li>
         </ol>
       </div>
       <div class="console-foot" aria-hidden="true">
@@ -76,38 +76,38 @@ section: home
     <p>{{From my projects||Dans mes projets}}</p>
     <div class="marquee">
       <div class="marquee-track">
-        <span><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink">Keycloak</span>
-        <span><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22">Kubernetes</span>
-        <span><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22">Jenkins</span>
-        <span><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22">GitHub Actions</span>
-        <span><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22">SonarQube</span>
-        <span><img src="/assets/icons/trivy.svg" alt="" width="22" height="22">Trivy</span>
-        <span><img src="/assets/icons/docker.svg" alt="" width="22" height="22">Docker</span>
-        <span><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink">pfSense</span>
-        <span><img src="/assets/icons/cisco.svg" alt="" width="22" height="22">Cisco</span>
-        <span><img src="/assets/icons/openstack.svg" alt="" width="22" height="22">OpenStack</span>
-        <span><img src="/assets/icons/grafana.svg" alt="" width="22" height="22">Grafana</span>
-        <span><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22">Prometheus</span>
-        <span><img src="/assets/icons/springboot.svg" alt="" width="22" height="22">Spring Boot</span>
-        <span><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22">.NET 9</span>
-        <span><img src="/assets/icons/postgres.svg" alt="" width="22" height="22">PostgreSQL</span>
-        <span><img src="/assets/icons/angular.svg" alt="" width="22" height="22">Angular</span>
-        <span aria-hidden="true"><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink">Keycloak</span>
-        <span aria-hidden="true"><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22">Kubernetes</span>
-        <span aria-hidden="true"><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22">Jenkins</span>
-        <span aria-hidden="true"><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22">GitHub Actions</span>
-        <span aria-hidden="true"><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22">SonarQube</span>
-        <span aria-hidden="true"><img src="/assets/icons/trivy.svg" alt="" width="22" height="22">Trivy</span>
-        <span aria-hidden="true"><img src="/assets/icons/docker.svg" alt="" width="22" height="22">Docker</span>
-        <span aria-hidden="true"><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink">pfSense</span>
-        <span aria-hidden="true"><img src="/assets/icons/cisco.svg" alt="" width="22" height="22">Cisco</span>
-        <span aria-hidden="true"><img src="/assets/icons/openstack.svg" alt="" width="22" height="22">OpenStack</span>
-        <span aria-hidden="true"><img src="/assets/icons/grafana.svg" alt="" width="22" height="22">Grafana</span>
-        <span aria-hidden="true"><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22">Prometheus</span>
-        <span aria-hidden="true"><img src="/assets/icons/springboot.svg" alt="" width="22" height="22">Spring Boot</span>
-        <span aria-hidden="true"><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22">.NET 9</span>
-        <span aria-hidden="true"><img src="/assets/icons/postgres.svg" alt="" width="22" height="22">PostgreSQL</span>
-        <span aria-hidden="true"><img src="/assets/icons/angular.svg" alt="" width="22" height="22">Angular</span>
+        <span><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco</span>
+        <span><img src="/assets/icons/openstack.svg" alt="" width="22" height="22" loading="lazy" decoding="async">OpenStack</span>
+        <span><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+        <span><img src="/assets/icons/angular.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Angular</span>
+        <span aria-hidden="true"><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span aria-hidden="true"><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span aria-hidden="true"><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span aria-hidden="true"><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span aria-hidden="true"><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span aria-hidden="true"><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span aria-hidden="true"><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span aria-hidden="true"><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span aria-hidden="true"><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco</span>
+        <span aria-hidden="true"><img src="/assets/icons/openstack.svg" alt="" width="22" height="22" loading="lazy" decoding="async">OpenStack</span>
+        <span aria-hidden="true"><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span aria-hidden="true"><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span aria-hidden="true"><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span aria-hidden="true"><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span aria-hidden="true"><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+        <span aria-hidden="true"><img src="/assets/icons/angular.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Angular</span>
       </div>
     </div>
   </div>
@@ -130,20 +130,86 @@ section: home
   </div>
 </section>
 
+<!-- ============ ABOUT ============ -->
+<section class="section section--alt about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-grid">
+      <figure class="badge" data-tilt-light>
+        <span class="badge-clip" aria-hidden="true"></span>
+        <div class="badge-top" aria-hidden="true"><span>ESPRIM · {{student pass||carte étudiant}}</span><span class="badge-id">MBN·2027</span></div>
+        <div class="badge-photo">
+          <img src="/assets/img/profile-480.webp" srcset="/assets/img/profile-360.webp 360w, /assets/img/profile-480.webp 480w, /assets/img/profile.webp 720w" sizes="(max-width: 640px) 80vw, 340px" width="480" height="600" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia, wearing a lanyard badge||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia, un badge autour du cou}}" loading="lazy" decoding="async">
+          <span class="badge-scan" aria-hidden="true"></span>
+        </div>
+        <figcaption class="badge-body">
+          <b>Mohamed Ben Naima</b>
+          <span>{{Cybersecurity &amp; cloud engineering student||Élève ingénieur, cybersécurité et cloud}}</span>
+          <dl class="badge-fields">
+            <div><dt>{{Based in||Basé à}}</dt><dd>Mahdia, {{Tunisia||Tunisie}}</dd></div>
+            <div><dt>{{Graduates||Diplôme}}</dt><dd>{{June 2027||juin 2027}}</dd></div>
+            <div><dt>{{Speaks||Langues}}</dt><dd>AR · FR · EN · DE</dd></div>
+            <div><dt>{{Status||Statut}}</dt><dd class="ok">{{Open to a PFE||Ouvert à un PFE}}</dd></div>
+          </dl>
+          <span class="badge-bar" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <span class="eyebrow" data-scramble><b>// 02</b> {{behind the curtain||derrière le rideau}}</span>
+        <h2 class="h2" id="about-title">{{The person <em>behind the terminal.</em>||La personne <em>derrière le terminal.</em>}}</h2>
+        <p class="lede">{{I'm from Mahdia, on Tunisia's east coast. I took the maths bac at Lycée Tahar Sfar, studied software engineering at ISIMa, and I'm in the final year of an engineering degree in cybersecurity and cloud computing at ESPRIM, in Monastir.||Je viens de Mahdia, sur la côte est de la Tunisie. J'ai passé le bac maths au lycée Tahar Sfar, étudié le génie logiciel à l'ISIMa, et je suis en dernière année d'un diplôme d'ingénieur en cybersécurité et cloud à l'ESPRIM, à Monastir.}}</p>
+        <p>{{CTFs got me into security, and they changed how I write code. When I look at an endpoint, I first ask how I would attack it, and only then how to make it faster. I co-founded the Hunters Club at ESPRIM to share that: it has more than 20 members and sends CTF teams to competitions across Tunisia.||Les CTF m'ont fait entrer dans la sécurité, et ils ont changé ma façon de coder. Devant un endpoint, je me demande d'abord comment je l'attaquerais, et seulement ensuite comment le rendre plus rapide. J'ai cofondé le Hunters Club à l'ESPRIM pour partager ça : il compte plus de 20 membres et envoie des équipes CTF en compétition partout en Tunisie.}}</p>
+        <p>{{Before tech, I worked as a hotel lifeguard, a barista, a waiter and on building sites. Those jobs taught me to stay calm when something goes wrong and to finish what I said I would handle.||Avant la tech, j'ai été maître-nageur dans un hôtel, barista, serveur et ouvrier sur des chantiers. Ces jobs m'ont appris à garder mon calme quand quelque chose tourne mal et à finir ce que j'ai dit que je ferais.}}</p>
+        <dl class="langs">
+          <div><dt>{{Arabic||Arabe}}</dt><dd>{{native||maternelle}}</dd></div>
+          <div><dt>{{French||Français}}</dt><dd>C1</dd></div>
+          <div><dt>{{English||Anglais}}</dt><dd>TOEIC B2</dd></div>
+          <div><dt>{{German||Allemand}}</dt><dd>A2</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="principles-head">
+      <h3>{{How I work||Ma façon de travailler}}</h3>
+      <p>{{Four habits, each with a project where you can check it.||Quatre habitudes, chacune avec un projet où la vérifier.}}</p>
+    </div>
+    <ol class="principles">
+      <li>
+        <span class="pr-n" aria-hidden="true">01</span>
+        <h4>{{I write decisions down||J'écris mes décisions}}</h4>
+        <p>{{Choices that are hard to undo get an architecture decision record, with the options we turned down. MedLink's token-free browser is ADR 0001; the Hermes pipeline has three of mine.||Les choix difficiles à défaire ont leur ADR, avec les options écartées. Le navigateur sans jeton de MedLink, c'est l'ADR 0001 ; le pipeline de Hermes en compte trois de ma main.}}</p>
+        <p class="pr-proof"><a href="{{@root}}/projects/medlink/">MedLink</a> · <a href="{{@root}}/projects/hermes/">Hermes</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">02</span>
+        <h4>{{I test the failure first||Je teste d'abord l'échec}}</h4>
+        <p>{{On MedLink, each change started as a red test against a real Keycloak and PostgreSQL. On Alfa ERP, the sprint gate refuses any commit whose build or tests fail.||Sur MedLink, chaque changement a commencé par un test rouge contre un vrai Keycloak et un vrai PostgreSQL. Sur Alfa ERP, la porte de sprint refuse tout commit dont le build ou les tests échouent.}}</p>
+        <p class="pr-proof"><a href="{{@root}}/projects/medlink/">MedLink</a> · <a href="{{@root}}/projects/alfa-erp/">Alfa ERP</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">03</span>
+        <h4>{{I hunt the failures nobody sees||Je traque les pannes invisibles}}</h4>
+        <p>{{At Polymaille, the audit log reported stock movements as done while the stock never changed. I traced it to listeners joining a finished transaction. On Sentinel, I got a silent SIEM reporting again.||Chez Polymaille, le journal d'audit indiquait des mouvements de stock réussis alors que le stock ne bougeait pas. J'ai remonté le problème jusqu'à des listeners rattachés à une transaction déjà terminée. Sur Sentinel, j'ai fait reparler un SIEM devenu muet.}}</p>
+        <p class="pr-proof"><a href="{{@root}}/projects/microtiss-erp/">Microtiss</a> · <a href="{{@root}}/projects/sentinel/">Sentinel</a></p>
+      </li>
+      <li>
+        <span class="pr-n" aria-hidden="true">04</span>
+        <h4>{{I say which part was mine||Je dis quelle part était la mienne}}</h4>
+        <p>{{Most of my work is team work. Each project page separates what I built from what my teammates built, and the diagrams mark my components in green.||L'essentiel de mon travail se fait en équipe. Chaque page de projet sépare ce que j'ai construit de ce qu'ont construit mes coéquipiers, et les schémas marquent mes composants en vert.}}</p>
+        <p class="pr-proof"><a href="{{@root}}/projects/">{{All projects||Tous les projets}}</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ JOURNEY ============ -->
-<section class="section section--alt" id="journey" aria-labelledby="journey-title">
+<section class="section" id="journey" aria-labelledby="journey-title">
   <div class="wrap journey">
     <div class="journey-aside reveal">
-      <span class="eyebrow" data-scramble><b>// 02</b> {{journey||parcours}}</span>
+      <span class="eyebrow" data-scramble><b>// 03</b> {{journey||parcours}}</span>
       <h2 class="h2" id="journey-title">{{From a maths bac to <em>cybersecurity &amp; cloud.</em>||D'un bac maths à <em>la cybersécurité et au cloud.</em>}}</h2>
-      <p class="lede">{{I got into security through CTFs, and it changed how I write code: I look at an endpoint and ask how I'd attack it before I ask how to make it faster.||Je suis arrivé à la sécurité par les CTF, et ça a changé ma façon de coder : devant un endpoint, je me demande comment je l'attaquerais avant de chercher à le rendre plus rapide.}}</p>
-      <p>{{Before tech I worked as a hotel lifeguard, a barista, a waiter and on building sites. Those jobs taught me to stay calm under pressure and to finish what I say I'll handle.||Avant la tech, j'ai été maître-nageur dans un hôtel, barista, serveur et ouvrier en bâtiment. Ces jobs m'ont appris à garder mon calme sous pression et à finir ce que je dis que je ferai.}}</p>
-      <dl class="langs">
-        <div><dt>{{Arabic||Arabe}}</dt><dd>{{native||maternelle}}</dd></div>
-        <div><dt>{{French||Français}}</dt><dd>C1</dd></div>
-        <div><dt>{{English||Anglais}}</dt><dd>{{TOEIC B2||TOEIC B2}}</dd></div>
-        <div><dt>{{German||Allemand}}</dt><dd>A2</dd></div>
-      </dl>
+      <p class="lede">{{Three schools, four internships and a freelance contract since 2021. The newest entry is on top, as in a git log.||Trois écoles, quatre stages et un contrat freelance depuis 2021. Le plus récent est en haut, comme dans un git log.}}</p>
+      <p>{{Green is work, blue is study. Every project named here has its own page with the architecture and my part in it.||Le vert, c'est le travail ; le bleu, les études. Chaque projet cité a sa page, avec l'architecture et ma part.}}</p>
     </div>
 
     <div class="journey-main">
@@ -212,10 +278,10 @@ section: home
 </section>
 
 <!-- ============ SKILLS ============ -->
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section section--alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-scramble><b>// 03</b> {{skills &amp; proof||compétences et preuves}}</span>
+      <span class="eyebrow" data-scramble><b>// 04</b> {{skills &amp; proof||compétences et preuves}}</span>
       <h2 class="h2" id="skills-title">{{Every tool here <em>was used on real work.</em>||Chaque outil ici <em>a servi en vrai.</em>}}</h2>
       <p class="lede">{{Six areas, the tools I reach for, and the projects where you can check them.||Six domaines, les outils que j'utilise, et les projets où vous pouvez le vérifier.}}</p>
     </div>
@@ -282,11 +348,11 @@ section: home
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div class="contact-copy reveal">
-      <span class="eyebrow" data-scramble><b>// 04</b> contact</span>
+      <span class="eyebrow" data-scramble><b>// 05</b> contact</span>
       <h2 class="h2" id="contact-title">{{Let's build something <em>that holds.</em>||Construisons quelque chose <em>de solide.</em>}}</h2>
       <p class="lede">{{A PFE topic, a job, a freelance project or a question about one of my projects: write to me. I usually reply within a day.||Un sujet de PFE, un poste, une mission freelance ou une question sur un projet : écrivez-moi. Je réponds en général sous 24 heures.}}</p>
       <div class="me">
-        <img src="/assets/img/profile-360.webp" width="360" height="450" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia}}" loading="lazy" decoding="async">
+        <img src="/assets/img/profile-128.webp" width="128" height="160" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia}}" loading="lazy" decoding="async">
         <div><b>Mohamed Ben Naima</b><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Mahdia, {{Tunisia · UTC+1||Tunisie · UTC+1}}</span><span class="status is-live"><span class="dot" aria-hidden="true"></span>{{open to a PFE||disponible pour un PFE}}</span></div>
       </div>
       <ul class="channels">
@@ -300,10 +366,9 @@ section: home
 
     <div class="form-card reveal">
       <div class="form-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>{{new_message.txt||nouveau_message.txt}}</span><span class="enc"><svg><use href="#i-lock"/></svg>TLS</span></div>
-      <form class="cform" name="contact" method="POST" action="{{@root}}/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <input type="hidden" name="subject" value="Portfolio · new message (%{submissionId})">
+      <form class="cform" method="POST" action="/api/contact">
         <input type="hidden" name="language" value="{{@lang}}">
+        <input type="hidden" name="t" value="">
         <p class="hp" aria-hidden="true"><label>{{Leave this empty||Laissez vide}} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field-row">
           <div class="field"><label for="f-name">{{Your name||Votre nom}}</label><input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
@@ -321,7 +386,7 @@ section: home
         </fieldset>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="e-msg c-msg"></textarea><div class="field-foot"><p class="err" id="e-msg"></p><span class="count" id="c-msg" aria-live="off">0 / 4000</span></div></div>
         <div class="form-foot">
-          <p class="fine">{{Goes straight to my inbox through Netlify Forms. Your address is used only to reply.||Arrive directement dans ma boîte via Netlify Forms. Votre adresse sert uniquement à vous répondre.}}</p>
+          <p class="fine">{{A small mail function I wrote for this site sends it straight to my inbox. I use your address only to reply.||Une petite fonction d'envoi que j'ai écrite pour ce site l'envoie directement dans ma boîte. Votre adresse sert uniquement à vous répondre.}}</p>
           <button class="btn btn--primary" type="submit"><span class="send-l">{{Send message||Envoyer}}</span><svg class="go" aria-hidden="true"><use href="#i-send"/></svg></button>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>

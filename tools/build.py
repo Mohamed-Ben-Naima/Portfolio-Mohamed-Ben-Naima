@@ -33,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://mohamed-ben-naima.netlify.app"
 TODAY = "2026-12-17"
+MONTHS_EN = "January February March April May June July August September October November December".split()
+MONTHS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 PAIR = re.compile(r"\{\{(?!@)(.*?)\|\|(.*?)\}\}", re.S)
 VAR = re.compile(r"\{\{@([\w-]+)\}\}")
@@ -88,7 +90,11 @@ def pick(text: str, lang: str) -> str:
 def pre(text: str, lang: str, nproj: int = 0) -> str:
     """Fill the plain variables before the language pairs are split, so a pair may hold a link."""
     root = "" if lang == "en" else "/fr"
-    return text.replace("{{@root}}", root).replace("{{@lang}}", lang).replace("{{@nproj}}", str(nproj))
+    y, m, _ = TODAY.split("-")
+    months = (MONTHS_FR if lang == "fr" else MONTHS_EN)
+    updated = f"{months[int(m) - 1]} {y}"
+    return (text.replace("{{@root}}", root).replace("{{@lang}}", lang).replace("{{@nproj}}", str(nproj))
+            .replace("{{@updated}}", updated))
 
 
 def plain(s: str) -> str:
