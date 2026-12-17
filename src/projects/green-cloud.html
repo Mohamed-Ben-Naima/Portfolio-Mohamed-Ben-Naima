@@ -1,0 +1,43 @@
+<!--meta
+title: Green Cloud
+kind: {{Cloud &amp; FinOps||Cloud &amp; FinOps}}
+accent: cloud
+group: academic
+order: 4
+period: {{Dec 2026||Déc. 2026}}
+team: {{ESPRIM team||Équipe ESPRIM}}
+context: {{Sustainable-development course, ESPRIM||Cours de développement durable, ESPRIM}}
+status: done
+status_label: {{Delivered||Livré}}
+summary: {{The same shop on two AWS designs, priced in euros and in CO2: €621 a month for classic IaaS, €297 for a sober cloud-native one.||La même boutique sur deux architectures AWS, chiffrées en euros et en CO2 : 621 € par mois en IaaS classique, 297 € en cloud natif sobre.}}
+tagline: {{What an architecture costs, in euros and in CO2.||Ce que coûte une architecture, en euros et en CO2.}}
+teamline: {{ESPRIM team||Équipe ESPRIM}}
+cover: green-cloud/native
+cover_alt: {{Cloud-native AWS architecture diagram||Schéma de l'architecture AWS cloud native}}
+cover_label: AWS · cloud-native
+stack: AWS, Python
+tags: cloud, finops
+glance: {{Classic IaaS: €621 a month, 48.4 kgCO2e a year||IaaS classique : 621 € par mois, 48,4 kgCO2e par an}}
+glance: {{Cloud-native: €297 a month, 8.3 kgCO2e a year||Cloud natif : 297 € par mois, 8,3 kgCO2e par an}}
+link: repo|https://github.com/Mohamed-Ben-Naima/green-cloud|{{Repository with diagrams||Dépôt avec les schémas}}
+-->
+<section>
+  <h2>{{The question||La question}}</h2>
+  <p>{{Same e-commerce workload, two AWS designs in the Paris region at on-demand prices: classic IaaS on virtual machines, and a sober cloud-native one. Which is cheaper, which emits less, and what does it take to get there?||Même charge e-commerce, deux architectures AWS dans la région de Paris aux prix à la demande : un IaaS classique sur machines virtuelles, et un cloud natif sobre. Laquelle coûte moins, laquelle émet moins, et que faut-il pour y arriver ?}}</p>
+</section>
+<section>
+  <h2>{{The two designs||Les deux architectures}}</h2>
+  <div class="gallery gallery--2">
+    <x-shot src="green-cloud/iaas" alt="{{Classic IaaS architecture on AWS||Architecture IaaS classique sur AWS}}" label="IaaS" sizes="(max-width: 900px) 92vw, 520px">
+    <x-shot src="green-cloud/native" alt="{{Cloud-native architecture on AWS||Architecture cloud native sur AWS}}" label="cloud-native" sizes="(max-width: 900px) 92vw, 520px">
+  </div>
+</section>
+<section>
+  <h2>{{Results||Résultats}}</h2>
+  <ul class="ticks">
+    <li>{{Classic IaaS: <strong>€621 a month</strong> and 48.4 kgCO2e a year. Right-sized, it drops to €334.||IaaS classique : <strong>621 € par mois</strong> et 48,4 kgCO2e par an. Bien dimensionné, il tombe à 334 €.}}</li>
+    <li>{{Cloud-native with five green practices: <strong>€297 a month and 8.3 kgCO2e a year</strong>.||Cloud natif avec cinq pratiques sobres : <strong>297 € par mois et 8,3 kgCO2e par an</strong>.}}</li>
+    <li>{{Recommendation: right-size the IaaS first, then migrate after a load test, with peak sizing modelled for a Black Friday day.||Recommandation : redimensionner d'abord l'IaaS, puis migrer après un test de charge, avec un pic modélisé pour un Black Friday.}}</li>
+  </ul>
+  <x-shot src="green-cloud/dashboard" alt="{{Cost and carbon comparison dashboard||Tableau comparatif des coûts et du carbone}}" label="{{comparison||comparaison}}" sizes="(max-width: 900px) 92vw, 860px">
+</section>

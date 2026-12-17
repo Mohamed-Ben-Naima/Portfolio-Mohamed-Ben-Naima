@@ -1,0 +1,84 @@
+<!--meta
+title: Hermes
+kind: DevSecOps
+accent: dev
+group: intern
+order: 2
+featured: 2
+period: {{Mar 2024 – Nov 2026||Mars 2024 – nov. 2026}}
+role: {{Product: alone. Pipeline: owner of delivery||Produit : seul. Pipeline : responsable de la livraison}}
+team: {{Solo, then 3 for the DevSecOps pipeline||Seul, puis 3 pour le pipeline DevSecOps}}
+context: {{Bachelor's final project at Alfa Computers, then an ESPRIM DevSecOps project||Projet de fin de licence chez Alfa Computers, puis projet DevSecOps à l'ESPRIM}}
+status: live
+status_label: {{Live demo||Démo en ligne}}
+summary: {{An e-commerce platform I built alone in 2024, then put behind a 14-stage DevSecOps pipeline with two teammates. I owned the delivery stages.||Une plateforme e-commerce construite seul en 2024, puis placée derrière un pipeline DevSecOps de 14 étapes avec deux coéquipiers. J'ai porté les étapes de livraison.}}
+tagline: {{An online shop I built alone, then put behind a pipeline that refuses bad releases.||Une boutique en ligne construite seul, puis placée derrière un pipeline qui refuse les mauvaises versions.}}
+teamline: {{Pipeline team of 3 · my part: delivery||Pipeline à 3 · ma part : la livraison}}
+cover: hermes/storefront
+cover_alt: {{Hermes storefront home page||Page d'accueil de la boutique Hermes}}
+cover_label: hermes-eshop.netlify.app
+stack: React, Node.js, Express, MongoDB, Jenkins, SonarQube, Trivy, Nexus, Docker, Kubernetes, Prometheus, Grafana
+tags: devsecops, cloud, fullstack
+fact: {{All 14 stages green in 6.6 minutes, deployed by image digest||14 étapes au vert en 6,6 minutes, déploiement par digest d'image}}
+fact: {{SonarQube: 40 bugs and 4 vulnerabilities down to zero||SonarQube : 40 bugs et 4 vulnérabilités ramenés à zéro}}
+fact: {{Trivy blocked a push that carried 9 fixable high and critical CVEs||Trivy a bloqué un push qui portait 9 CVE hautes et critiques corrigeables}}
+glance: {{Storefront and admin in English, French and Arabic||Boutique et back-office en anglais, français et arabe}}
+glance: {{82 unit tests and 108 integration tests||82 tests unitaires et 108 tests d'intégration}}
+glance: {{25 of 25 requests answered HTTP 200 during a broken release, thanks to the rollback||25 requêtes sur 25 en HTTP 200 pendant une version cassée, grâce au rollback}}
+link: live|https://hermes-eshop.netlify.app/|{{Visit the live shop||Visiter la boutique}}
+private_note: {{The shop is live. The pipeline repositories are private; I'm happy to walk through them in an interview.||La boutique est en ligne. Les dépôts du pipeline sont privés ; je les présente volontiers en entretien.}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{Hermes started in 2024 as my bachelor's final project, during my internship at Alfa Computers: a React storefront and admin in English, French and Arabic, an Express and MongoDB API, carts, promo codes and PDF invoices. I built it alone and it worked, but every release was a leap of faith. Nothing stopped me from shipping a leaked secret, a broken test or a vulnerable base image.||Hermes a commencé en 2024 comme mon projet de fin de licence, pendant mon stage chez Alfa Computers : une boutique et un back-office React en anglais, français et arabe, une API Express et MongoDB, paniers, codes promo et factures PDF. Je l'ai construit seul et il fonctionnait, mais chaque mise en production était un saut dans le vide. Rien ne m'empêchait de livrer un secret exposé, un test cassé ou une image de base vulnérable.}}</p>
+  <p>{{In 2026, at ESPRIM, two teammates and I put it behind a DevSecOps pipeline where every gate can stop a release.||En 2026, à l'ESPRIM, deux coéquipiers et moi l'avons placé derrière un pipeline DevSecOps où chaque porte peut bloquer une version.}}</p>
+</section>
+
+<section>
+  <h2>{{Architecture||Architecture}}</h2>
+  <p>{{The product is a React and Vite frontend talking to an Express API backed by MongoDB. Before the pipeline, I hardened it: fixed an IDOR on orders, made stock reservation atomic with rollback, added Helmet, rate limits, Joi validation and caching.||Le produit, c'est un frontend React et Vite qui parle à une API Express adossée à MongoDB. Avant le pipeline, je l'ai durci : correction d'une IDOR sur les commandes, réservation de stock atomique avec rollback, Helmet, limites de débit, validation Joi et cache.}}</p>
+  <figure class="arch" aria-label="{{Hermes delivery flow: git push, Jenkins, Nexus and registry, Kubernetes, Prometheus||Flux de livraison de Hermes : git push, Jenkins, Nexus et registre, Kubernetes, Prometheus}}">
+    <div class="arch-col"><span class="arch-zone">{{source||source}}</span><div class="arch-node"><b>git push</b><small>GitHub</small></div></div>
+    <div class="arch-wire"><span>webhook</span></div>
+    <div class="arch-col"><span class="arch-zone">CI · 14 {{stages||étapes}}</span><div class="arch-node"><b>Jenkins</b><small>{{tests, SonarQube gate||tests, porte SonarQube}}</small></div><div class="arch-node sec"><b>Dependency-Check · Trivy</b><small>{{blocking scans||scans bloquants}}</small></div></div>
+    <div class="arch-wire"><span>{{artefacts||artefacts}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{delivery||livraison}}</span><div class="arch-node mine"><b>Nexus</b><small>{{write-once releases||versions non réécrivables}}</small></div><div class="arch-node mine"><b>Docker → GHCR</b><small>{{pushed by digest||poussées par digest}}</small></div></div>
+    <div class="arch-wire"><span>{{digest||digest}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{run||exécution}}</span><div class="arch-node mine cl"><b>Kubernetes</b><small>{{NetworkPolicies, rollback||NetworkPolicies, rollback}}</small></div><div class="arch-node"><b>Prometheus · Grafana</b><small>{{alerts by e-mail||alertes par e-mail}}</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">{{my part||ma part}}</span><span class="lg-team">{{teammates||coéquipiers}}</span></p>
+  <p>{{One teammate owned Jenkins as code, the test stages and the SonarQube gate; the other owned observability and the security scans. I owned delivery: publishing to Nexus, building and pushing the images, the Kubernetes deployment and the live server.||Un coéquipier a porté Jenkins en code, les étapes de test et la porte SonarQube ; l'autre, l'observabilité et les scans de sécurité. J'ai porté la livraison : publication dans Nexus, construction et push des images, déploiement Kubernetes et serveur en ligne.}}</p>
+</section>
+
+<section>
+  <h2>{{Main modules||Modules principaux}}</h2>
+  <ul class="modules">
+    <li class="mine"><b>{{Storefront||Boutique}}</b><p>{{Catalogue, product pages, cart and checkout, in three languages with right-to-left Arabic.||Catalogue, fiches produit, panier et commande, en trois langues, avec l'arabe de droite à gauche.}}</p></li>
+    <li class="mine"><b>{{Admin back office||Back-office}}</b><p>{{Products, stock, orders, promo codes and PDF invoices.||Produits, stock, commandes, codes promo et factures PDF.}}</p></li>
+    <li class="mine"><b>{{Release delivery||Livraison des versions}}</b><p>{{Write-once releases in Nexus: republishing is refused and anonymous reads get a 401.||Versions non réécrivables dans Nexus : republier est refusé et la lecture anonyme reçoit un 401.}}</p></li>
+    <li class="mine"><b>{{Kubernetes deploy||Déploiement Kubernetes}}</b><p>{{Deploys pinned by image digest, NetworkPolicies, smoke tests and automatic rollback.||Déploiements épinglés par digest, NetworkPolicies, tests de fumée et rollback automatique.}}</p></li>
+    <li><b>{{Quality gates||Portes qualité}}</b><p>{{Gitleaks, unit and integration tests, SonarQube with a custom gate: a failing test stops the run.||Gitleaks, tests unitaires et d'intégration, SonarQube avec une porte sur mesure : un test qui échoue arrête tout.}}</p></li>
+    <li><b>{{Scans &amp; monitoring||Scans et supervision}}</b><p>{{Dependency-Check, Trivy before the push, CycloneDX SBOMs, Prometheus alerts that e-mail and resolve.||Dependency-Check, Trivy avant le push, SBOM CycloneDX, alertes Prometheus qui envoient un e-mail et se résolvent.}}</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{Results||Résultats}}</h2>
+  <ul class="ticks">
+    <li>{{Final run: <strong>all 14 stages green in 6.6 minutes</strong>, and the pods run exactly the pushed digests.||Dernier build : <strong>14 étapes au vert en 6,6 minutes</strong>, et les pods exécutent exactement les digests poussés.}}</li>
+    <li>{{SonarQube went from 40 bugs, 4 vulnerabilities and 33 code smells to <strong>zero</strong>. Dependency-Check: 424 dependencies, none blocking.||SonarQube est passé de 40 bugs, 4 vulnérabilités et 33 code smells à <strong>zéro</strong>. Dependency-Check : 424 dépendances, aucune bloquante.}}</li>
+    <li>{{When Trivy found 9 fixable high and critical CVEs in an outdated base image, the push and the deploy were skipped.||Quand Trivy a trouvé 9 CVE hautes et critiques corrigeables dans une image de base périmée, le push et le déploiement ont été annulés.}}</li>
+    <li>{{Two releases hit start-up races at deploy. I wrote them up as incidents and fixed both.||Deux versions ont rencontré des conditions de course au démarrage. Je les ai documentées comme incidents et corrigées.}}</li>
+  </ul>
+  <p>{{Next, I'd sign images with cosign, verify them at admission, and move from Minikube to a managed cluster with Terraform.||La suite : signer les images avec cosign, les vérifier à l'admission, et passer de Minikube à un cluster managé avec Terraform.}}</p>
+</section>
+
+<section>
+  <h2>{{Screens||Écrans}}</h2>
+  <div class="gallery">
+    <x-shot src="hermes/catalog" alt="{{Hermes product catalogue||Catalogue produits de Hermes}}" label="{{catalogue||catalogue}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/product" alt="{{A Hermes product page||Une fiche produit de Hermes}}" label="{{product||produit}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/admin" alt="{{Hermes admin dashboard||Tableau de bord d'administration de Hermes}}" label="admin" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/grafana" alt="{{Grafana dashboard monitoring the Hermes cluster||Tableau de bord Grafana qui supervise le cluster Hermes}}" label="grafana" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
+</section>

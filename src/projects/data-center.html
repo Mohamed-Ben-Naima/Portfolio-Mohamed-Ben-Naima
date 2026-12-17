@@ -1,0 +1,69 @@
+<!--meta
+title: Data Center Casablanca
+kind: {{Network &amp; infrastructure||Réseau &amp; infrastructure}}
+accent: cloud
+group: academic
+order: 3
+period: {{Sep – Nov 2026||Sept. – nov. 2026}}
+role: {{Main contributor: network, security, monitoring, 3D||Contributeur principal : réseau, sécurité, supervision, 3D}}
+team: {{ESPRIM team · 113 of 117 commits||Équipe ESPRIM · 113 commits sur 117}}
+context: {{ESPRIM 5th-year project, defended November 2026||Projet de 5e année ESPRIM, soutenu en novembre 2026}}
+status: done
+status_label: {{Defended||Soutenu}}
+summary: {{A Tier III data-center campus, designed end to end: a 32-node network lab, a pfSense HA pair, configs generated from one inventory, and 105 of 107 checks passing.||Un campus de data center Tier III, conçu de bout en bout : un lab réseau de 32 nœuds, une paire pfSense en HA, des configs générées depuis un seul inventaire, et 105 vérifications sur 107 réussies.}}
+tagline: {{A Tier III data-center campus, from the power feeds to the firewall rules.||Un campus de data center Tier III, des arrivées électriques aux règles de pare-feu.}}
+teamline: {{Main contributor · 113 of 117 commits||Contributeur principal · 113 commits sur 117}}
+cover: data-center/aerial
+cover_alt: {{Aerial render of the data-center campus in Casablanca||Rendu aérien du campus de data center à Casablanca}}
+cover_label: Blender · Cycles
+stack: Cisco IOS, pfSense, Python, Grafana, Linux
+tags: network, cloud, iac
+glance: {{32 network nodes and 14 servers in the lab||32 nœuds réseau et 14 serveurs dans le lab}}
+glance: {{105 of 107 verification checks passing||105 vérifications sur 107 réussies}}
+glance: {{Every design choice recorded as an ADR||Chaque choix de conception consigné en ADR}}
+private_note: {{No public link for this one. I'm happy to walk through the lab, the generators and the configs in an interview.||Pas de lien public pour celui-ci. Je présente volontiers le lab, les générateurs et les configurations en entretien.}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{The brief: design a data-center campus in Casablanca to TIA-942 Rated-3. The site, the power, the buildings, the network and the services, and proof that it survives the failures it was designed for. I was the main contributor, with 113 of the project's 117 commits.||Le sujet : concevoir un campus de data center à Casablanca selon la TIA-942 Rated-3. Le site, l'énergie, les bâtiments, le réseau et les services, avec la preuve qu'il survit aux pannes pour lesquelles il a été conçu. J'en ai été le contributeur principal, avec 113 des 117 commits du projet.}}</p>
+</section>
+
+<section>
+  <h2>{{Architecture||Architecture}}</h2>
+  <p>{{The network has three layers. Edge routers speak eBGP to two ISPs, with local preference and prepending to choose the path. The core runs OSPF and HSRP, tuned to 1 s / 3 s so it stops flapping, with Rapid PVST+ roots aligned on the HSRP active routers and LACP bundles down to the leaves. A pfSense pair with CARP and pfsync sits in front of the servers.||Le réseau a trois couches. Les routeurs de bordure parlent eBGP à deux FAI, avec local preference et prepending pour choisir le chemin. Le cœur fait tourner OSPF et HSRP, réglé à 1 s / 3 s pour cesser d'osciller, avec les racines Rapid PVST+ alignées sur les routeurs HSRP actifs et des agrégats LACP jusqu'aux feuilles. Une paire pfSense avec CARP et pfsync protège les serveurs.}}</p>
+  <figure class="arch" aria-label="{{Data center network: two ISPs, edge routers, core with HSRP, a pfSense HA pair, then server leaves||Réseau du data center : deux FAI, routeurs de bordure, cœur avec HSRP, paire pfSense en HA, puis les feuilles serveurs}}">
+    <div class="arch-col"><span class="arch-zone">{{transit||transit}}</span><div class="arch-node"><b>ISP A</b><small>eBGP</small></div><div class="arch-node"><b>ISP B</b><small>eBGP</small></div></div>
+    <div class="arch-wire"><span>BGP</span></div>
+    <div class="arch-col"><span class="arch-zone">edge · core</span><div class="arch-node mine cl"><b>{{Edge routers||Routeurs de bordure}}</b><small>local-pref · prepend</small></div><div class="arch-node mine cl"><b>{{Core||Cœur}}</b><small>OSPF · HSRP · Rapid PVST+</small></div></div>
+    <div class="arch-wire"><span>LACP</span></div>
+    <div class="arch-col"><span class="arch-zone">{{security||sécurité}}</span><div class="arch-node mine sec"><b>pfSense HA</b><small>CARP · pfsync</small></div><div class="arch-node mine"><b>{{Bastion||Bastion}}</b><small>TOTP MFA</small></div></div>
+    <div class="arch-wire"><span>{{default deny||refus par défaut}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{services||services}}</span><div class="arch-node"><b>{{14 servers||14 serveurs}}</b><small>DMZ · {{management VRF||VRF de gestion}}</small></div><div class="arch-node mine wr"><b>Zabbix · Grafana</b><small>SNMPv3</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">{{my part||ma part}}</span><span class="lg-team">{{team||équipe}}</span></p>
+</section>
+
+<section>
+  <h2>{{Main modules||Modules principaux}}</h2>
+  <ul class="modules">
+    <li class="mine"><b>{{Infrastructure as code||Infrastructure as code}}</b><p>{{One YAML inventory, and Python generators that produce the device configs, firewall rules, topology, server deployment and monitoring.||Un seul inventaire YAML, et des générateurs Python qui produisent les configs des équipements, les règles de pare-feu, la topologie, le déploiement des serveurs et la supervision.}}</p></li>
+    <li class="mine"><b>{{Security||Sécurité}}</b><p>{{Default deny, a DMZ, a management VRF, a bastion behind TOTP MFA and a written access matrix.||Refus par défaut, une DMZ, une VRF de gestion, un bastion derrière MFA TOTP et une matrice d'accès écrite.}}</p></li>
+    <li class="mine"><b>{{Monitoring &amp; backups||Supervision et sauvegardes}}</b><p>{{Zabbix over SNMPv3 and Grafana: the alarm fires within 10 seconds of a power-path failure. TrueNAS snapshots restore with a SHA-256 check.||Zabbix en SNMPv3 et Grafana : l'alarme part dans les 10 secondes après la perte d'une voie électrique. Les snapshots TrueNAS se restaurent avec une vérification SHA-256.}}</p></li>
+    <li class="mine"><b>{{The campus in 3D||Le campus en 3D}}</b><p>{{Modelled in Blender with photoreal Cycles renders and a 34-second drone fly-through, plus a scripted pipeline that edits the demo video.||Modélisé dans Blender avec des rendus Cycles photoréalistes et un survol de drone de 34 secondes, plus une chaîne scriptée qui monte la vidéo de démonstration.}}</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{Decisions &amp; results||Décisions et résultats}}</h2>
+  <p>{{Tier III over Tier IV for cost, two high-voltage feeds, three buildings: each choice is an ADR with the option we turned down. The verification guide has 107 checks and 105 pass. The failover scenarios beyond those checks were planned but not all run, and the report says so.||Tier III plutôt que Tier IV pour le coût, deux arrivées haute tension, trois bâtiments : chaque choix est un ADR avec l'option écartée. Le guide de vérification compte 107 contrôles, dont 105 réussis. Les scénarios de bascule au-delà de ces contrôles ont été prévus mais pas tous joués, et le rapport le dit.}}</p>
+</section>
+
+<section>
+  <h2>{{Gallery||Galerie}}</h2>
+  <div class="gallery">
+    <x-shot src="data-center/campus" alt="{{Render of the three data-center buildings||Rendu des trois bâtiments du data center}}" label="{{campus||campus}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="data-center/power" alt="{{Render of the power yard with generators||Rendu de la zone électrique avec les groupes électrogènes}}" label="{{power||énergie}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="data-center/gns3" alt="{{The 32-node GNS3 lab||Le lab GNS3 de 32 nœuds}}" label="GNS3" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="data-center/carp" alt="{{pfSense CARP status on the HA pair||État CARP de la paire pfSense en HA}}" label="pfSense · CARP" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
+</section>

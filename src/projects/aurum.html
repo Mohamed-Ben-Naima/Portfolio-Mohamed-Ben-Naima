@@ -1,0 +1,32 @@
+<!--meta
+title: Aurum
+kind: {{Applied cryptography||Cryptographie appliquée}}
+accent: sec
+group: personal
+order: 1
+period: {{Sep 2026||Sept. 2026}}
+role: {{Solo||Seul}}
+status: done
+status_label: {{In daily use||Utilisé au quotidien}}
+summary: {{A personal finance ledger in one offline HTML file: AES-256-GCM encryption, a key that can't be extracted, and a CSP that lets no request leave.||Un journal de finances personnelles dans un seul fichier HTML hors ligne : chiffrement AES-256-GCM, une clé non extractible, et une CSP qui ne laisse sortir aucune requête.}}
+tagline: {{A money ledger that never phones home.||Un journal de dépenses qui n'appelle jamais la maison.}}
+teamline: {{Solo||Seul}}
+cover: aurum/overview
+cover_alt: {{Aurum overview with income, spending and the month's pace||Vue d'ensemble d'Aurum : revenus, dépenses et rythme du mois}}
+cover_label: aurum.html
+stack: JavaScript, Web Crypto, HTML &amp; CSS
+tags: security, crypto
+private_note: {{Kept private: it holds my own finances. I can demo it in an interview.||Gardé privé : il contient mes propres finances. Je peux le montrer en entretien.}}
+-->
+<section>
+  <h2>{{The idea||L'idée}}</h2>
+  <p>{{Track where money comes from, where it goes and whether the month is on pace, without handing the data to anyone. No account, no server, no tracking: a file you double-click.||Suivre d'où vient l'argent, où il va et si le mois tient le rythme, sans confier les données à personne. Pas de compte, pas de serveur, pas de pistage : un fichier qu'on ouvre d'un double clic.}}</p>
+</section>
+<section>
+  <h2>{{Security decisions||Décisions de sécurité}}</h2>
+  <ul class="ticks">
+    <li>{{<strong>AES-256-GCM</strong> with a fresh IV on every save. The key comes from PBKDF2-SHA256 at 600,000 iterations with a 16-byte salt, and it can't be extracted.||<strong>AES-256-GCM</strong> avec un IV neuf à chaque sauvegarde. La clé vient de PBKDF2-SHA256 à 600 000 itérations avec un sel de 16 octets, et elle n'est pas extractible.}}</li>
+    <li>{{A Content-Security-Policy of <code>default-src 'none'</code>: the one script and style are pinned by hash, and no network call can leave.||Une Content-Security-Policy <code>default-src 'none'</code> : le seul script et le seul style sont épinglés par hash, et aucun appel réseau ne peut sortir.}}</li>
+    <li>{{Atomic writes, auto-lock, a growing pause after wrong passcodes, and a lock when another tab changes the file. CSV export is protected against formula injection.||Écritures atomiques, verrouillage automatique, une pause croissante après un mauvais code, et un verrou quand un autre onglet modifie le fichier. L'export CSV est protégé contre l'injection de formules.}}</li>
+  </ul>
+</section>

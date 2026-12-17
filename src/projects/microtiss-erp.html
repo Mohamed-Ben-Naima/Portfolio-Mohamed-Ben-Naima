@@ -1,0 +1,83 @@
+<!--meta
+title: Microtiss Confect ERP
+kind: {{Backend &amp; AppSec||Backend &amp; AppSec}}
+accent: dev
+group: intern
+order: 1
+featured: 4
+period: {{From July 2026||Depuis juillet 2026}}
+role: {{Main contributor; owner of Stock and Sales||Contributeur principal ; responsable Stock et Vente}}
+team: {{2 engineers||2 ingénieurs}}
+context: {{Engineering internship at Polymaille, Ksar Hellal||Stage ingénieur chez Polymaille, Ksar Hellal}}
+status: deploy
+status_label: {{Being deployed||En déploiement}}
+summary: {{One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.||Un ERP unique pour les achats, le stock, la production et la vente d'un confectionneur. J'ai porté Stock et Vente et passé les 575 endpoints au crible de l'OWASP Top 10.}}
+tagline: {{One source of truth for a garment maker, from the supplier to the invoice.||Une seule source de vérité pour un confectionneur, du fournisseur à la facture.}}
+teamline: {{Team of 2 · about 85% of commits||Équipe de 2 · environ 85 % des commits}}
+cover: microtiss/stock
+cover_alt: {{Microtiss stock dashboard||Tableau de bord du stock de Microtiss}}
+cover_label: {{Microtiss · stock||Microtiss · stock}}
+stack: Spring Boot, Spring Modulith, Java, Angular, Keycloak, MySQL, Redis, Jenkins
+tags: backend, appsec
+fact: {{6 modules, boundaries enforced at build time, 15 domain events||6 modules, frontières vérifiées au build, 15 événements métier}}
+fact: {{OWASP Top 10 review of 575 endpoints: 8 critical, 14 high||Revue OWASP Top 10 de 575 endpoints : 8 critiques, 14 hautes}}
+fact: {{28 month-start deadlocks removed||28 interblocages de début de mois supprimés}}
+glance: {{About 545 commits, roughly 85% of the project||Environ 545 commits, à peu près 85 % du projet}}
+glance: {{Shared by warehouse, production and finance teams, each with its own rights||Partagé par les équipes entrepôt, production et finance, chacune avec ses droits}}
+private_note: {{Client project: the code is private. I'm happy to walk through the design and the audit method in an interview.||Projet client : le code est privé. Je présente volontiers la conception et la méthode d'audit en entretien.}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I became the main contributor to the ERP that replaces them, and I kept working on it after the internship ended.||Microtiss Confect est un confectionneur dont les achats, le stock, la production et la vente vivaient dans des outils séparés. Chaque équipe avait sa propre vérité, et personne ne pouvait suivre une commande du fournisseur à la facture. Pendant mon stage chez Polymaille, je suis devenu le contributeur principal de l'ERP qui les remplace, et j'ai continué à y travailler après le stage.}}</p>
+</section>
+
+<section>
+  <h2>{{Architecture||Architecture}}</h2>
+  <p>{{It is a modular monolith on Spring Boot and Spring Modulith. Each business area is a module with its own package, and a boundary test fails the build if one module reaches into another's internals. Modules talk through 15 domain events instead of calling each other. Keycloak issues the tokens and the API checks them as an OAuth2 resource server; the Angular frontend works on the same rights.||C'est un monolithe modulaire sur Spring Boot et Spring Modulith. Chaque domaine métier est un module avec son propre package, et un test de frontières casse le build si un module touche aux internes d'un autre. Les modules communiquent par 15 événements métier plutôt que par appels directs. Keycloak émet les jetons et l'API les vérifie en tant que resource server OAuth2 ; le frontend Angular suit les mêmes droits.}}</p>
+  <figure class="arch" aria-label="{{Microtiss architecture: Angular frontend, Keycloak, a Spring Modulith API with six modules, MySQL and Redis||Architecture de Microtiss : frontend Angular, Keycloak, une API Spring Modulith de six modules, MySQL et Redis}}">
+    <div class="arch-col"><span class="arch-zone">{{client||client}}</span><div class="arch-node"><b>Angular</b><small>{{per-role screens||écrans par rôle}}</small></div><div class="arch-node sec"><b>Keycloak</b><small>OAuth2 · OIDC</small></div></div>
+    <div class="arch-wire"><span>{{bearer token||jeton bearer}}</span></div>
+    <div class="arch-col arch-col--wide"><span class="arch-zone">Spring Modulith · {{6 modules||6 modules}}</span>
+      <div class="arch-grid">
+        <div class="arch-node mine"><b>Stock</b></div>
+        <div class="arch-node mine"><b>{{Sales||Vente}}</b></div>
+        <div class="arch-node mine"><b>Production</b></div>
+        <div class="arch-node"><b>{{Purchasing||Achats}}</b></div>
+        <div class="arch-node"><b>{{Security||Sécurité}}</b></div>
+        <div class="arch-node"><b>{{Shared||Partagé}}</b></div>
+      </div>
+      <div class="arch-node sub"><b>{{15 domain events||15 événements métier}}</b><small>{{no direct calls between modules||pas d'appel direct entre modules}}</small></div>
+    </div>
+    <div class="arch-wire"><span>JPA · cache</span></div>
+    <div class="arch-col"><span class="arch-zone">{{data||données}}</span><div class="arch-node cl"><b>MySQL</b><small>{{managed database||base managée}}</small></div><div class="arch-node"><b>Redis</b><small>{{cache||cache}}</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">{{my modules||mes modules}}</span><span class="lg-team">{{teammate or shared||coéquipier ou partagé}}</span></p>
+</section>
+
+<section>
+  <h2>{{What I built||Ce que j'ai construit}}</h2>
+  <ul class="modules">
+    <li class="mine"><b>Stock</b><p>{{Lots, movements, reservations, warehouses and locations, and a live stock dashboard.||Lots, mouvements, réservations, entrepôts et emplacements, et un tableau de bord du stock en temps réel.}}</p></li>
+    <li class="mine"><b>{{Sales||Vente}}</b><p>{{Quotes, orders, delivery notes, invoices, credit notes and payments, with amounts in millimes so rounding never creates money.||Devis, commandes, bons de livraison, factures, avoirs et règlements, avec des montants en millimes pour que l'arrondi ne crée jamais d'argent.}}</p></li>
+    <li class="mine"><b>Production</b><p>{{Taken over later: bills of materials, work orders, MRP planning and quality control.||Repris plus tard : nomenclatures, ordres de fabrication, planification MRP et contrôle qualité.}}</p></li>
+  </ul>
+  <ul class="ticks">
+    <li>{{Fixed a transaction bug where six listeners meant stock never moved while the audit log said OK, and made event consumers idempotent.||Correction d'un bug de transaction : avec six écouteurs, le stock ne bougeait jamais alors que le journal d'audit disait OK. Les consommateurs d'événements sont devenus idempotents.}}</li>
+    <li>{{Removed 28 month-start deadlocks. Closed double-billing and overpayment races with row locks; a double click is recorded once.||Suppression de 28 interblocages de début de mois. Fermeture des courses de double facturation et de trop-perçu par verrous de ligne ; un double clic n'est enregistré qu'une fois.}}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{Security review||Revue de sécurité}}</h2>
+  <p>{{I reviewed all <strong>575 endpoints</strong> against the OWASP Top 10. AI agents worked through them in parallel, and I checked every finding by hand before it counted. The result was 8 critical and 14 high findings, turned into a remediation roadmap. I fixed two of them myself: the refresh token moved into an HttpOnly cookie, and an anonymous user endpoint was closed.||J'ai passé les <strong>575 endpoints</strong> au crible de l'OWASP Top 10. Des agents IA les ont parcourus en parallèle, et j'ai vérifié chaque constat à la main avant de le retenir. Résultat : 8 constats critiques et 14 élevés, transformés en feuille de route de remédiation. J'en ai corrigé deux moi-même : le refresh token est passé dans un cookie HttpOnly, et un endpoint utilisateur anonyme a été fermé.}}</p>
+</section>
+
+<section>
+  <h2>{{Screens||Écrans}}</h2>
+  <div class="gallery">
+    <x-shot src="microtiss/sales" alt="{{Microtiss sales screen||Écran des ventes de Microtiss}}" label="{{sales||ventes}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="microtiss/home" alt="{{Microtiss home dashboard||Tableau de bord d'accueil de Microtiss}}" label="{{home||accueil}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="microtiss/admin" alt="{{Microtiss administration screen||Écran d'administration de Microtiss}}" label="admin" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="microtiss/modulith" alt="{{Generated diagram of the Spring Modulith modules and their events||Diagramme généré des modules Spring Modulith et de leurs événements}}" label="{{module map||carte des modules}}" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
+</section>

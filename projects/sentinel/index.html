@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sentinel · Mohamed Ben Naima</title>
+<meta name="description" content="A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.">
+<meta name="author" content="Mohamed Ben Naima">
+<meta name="theme-color" content="#07090c">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<link rel="canonical" href="https://mohamed-ben-naima.netlify.app/projects/sentinel/">
+<link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/projects/sentinel/">
+<link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/projects/sentinel/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-ben-naima.netlify.app/projects/sentinel/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=2e0f273f1e">
+<script src="/assets/js/boot.js?v=2f672d4a44"></script>
+<script src="/assets/js/site.js?v=5eb327dc7b" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohamed Ben Naima">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mohamed-ben-naima.netlify.app/projects/sentinel/">
+<meta property="og:title" content="Sentinel · Mohamed Ben Naima">
+<meta property="og:description" content="A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.">
+<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://mohamed-ben-naima.netlify.app/projects/sentinel/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-17",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mohamed Ben Naima",
+    "jobTitle": "Cybersecurity &amp; Cloud Engineering Student",
+    "url": "https://mohamed-ben-naima.netlify.app/",
+    "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
+    "email": "mailto:medbennaima2021@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)" },
+      { "@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)" }
+    ],
+    "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "Kubernetes", "Jenkins", "Network security", "pfSense", "Wazuh", "Spring Boot", ".NET"],
+    "knowsLanguage": ["ar", "fr", "en", "de"],
+    "sameAs": ["https://github.com/Mohamed-Ben-Naima", "https://www.linkedin.com/in/mohamed-ben-naima", "https://tryhackme.com/p/medbennaima2021"]
+  }
+}
+</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Dental clinic website", "u": "/projects/dental-clinic/", "k": "Web"}]</script>
+</head>
+<body>
+<!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6 4-11 7.8"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4m-4 3h8l-1-3H9z"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></g></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></g></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.3-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.3.1 2.6.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.8.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <canvas class="bg-net"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mohamed Ben Naima, home">
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-text">Mohamed Ben Naima<small>security · cloud · devsecops</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+      <a class="lang" href="/fr/projects/sentinel/" hreflang="fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Lire en français</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-cmdk aria-label="Open the command menu"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><kbd>/</kbd></button>
+      <a class="btn btn--primary btn--sm" href="/#contact">Get in touch</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<article class="proj" aria-labelledby="proj-title">
+<header class="proj-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">~</a><span aria-hidden="true">/</span><a href="/projects/">projects</a><span aria-hidden="true">/</span><a href="/projects/#academic">academic</a><span aria-hidden="true">/</span><b aria-current="page">sentinel</b></nav>
+    <div class="proj-title" data-enter="1">
+      <div class="feat-meta"><span class="tag tag--sec">Network security &amp; SOC</span><span class="status is-done"><span class="dot" aria-hidden="true"></span>Defended</span></div>
+      <h1 class="h1 h1--proj" id="proj-title">Sentinel</h1>
+      <p class="lede">A bank's network in four zones behind two firewalls, and a SIEM brought back to life.</p>
+    </div>
+    <dl class="proj-meta" data-enter="2"><div><dt>Role</dt><dd>The whole GNS3 infrastructure and the SOC</dd></div><div><dt>Team</dt><dd>5 students</dd></div><div><dt>Period</dt><dd>Spring 2026</dd></div><div><dt>Context</dt><dd>ESPRIM · nominated at ESPRIT's Projects Ball 2026</dd></div></dl>
+    <div class="hero-actions" data-enter="3"><p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>The repositories hold lab credentials, so they stay private. I'm happy to walk through the topology and the configs in an interview.</p></div>
+  </div>
+</header>
+<div class="wrap proj-hero" data-vt="sentinel"><figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>GNS3 · topology</span></div><a class="zoom" href="/assets/img/projects/sentinel/topology-1600.webp" data-zoom><img src="/assets/img/projects/sentinel/topology-800.webp" srcset="/assets/img/projects/sentinel/topology-800.webp 800w, /assets/img/projects/sentinel/topology-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1200px" width="800" height="380" fetchpriority="high" decoding="async" alt="Sentinel network topology in GNS3 with four security zones"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure></div>
+<div class="wrap proj-grid">
+  <div class="prose"><section>
+  <h2>Overview</h2>
+  <p>Sentinel is a secured banking platform built by five students. The application side is seven Spring Boot services and an Angular app; underneath sits a private infrastructure that has to behave like a bank's: segmented, filtered, watched.</p>
+  <p>I built all of that infrastructure in GNS3, set up the SOC, deployed the team's Docker images and did the final integration. A teammate wrote the services and their CI; another built the OpenStack image and VM; the others handled tests and the report.</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <p>The network has four security zones. An external pfSense guards the perimeter and the DMZ; an internal pfSense filters east-west traffic and protects the application zone. A Cisco NX-OSv core switch routes between the VLANs. The DMZ holds the bastion and BIND9 DNS; the application zone runs the Docker host; the data zone holds MySQL; the management zone holds the SOC.</p>
+  <figure class="arch" aria-label="Sentinel network: Internet, external pfSense, DMZ, core switch, internal pfSense, then the application, data and SOC zones">
+    <div class="arch-col"><span class="arch-zone">outside</span><div class="arch-node"><b>Internet</b><small>NAT</small></div></div>
+    <div class="arch-wire alert"><span>perimeter</span></div>
+    <div class="arch-col"><span class="arch-zone">edge</span><div class="arch-node mine sec"><b>pfSense external</b><small>default deny</small></div><div class="arch-node mine"><b>DMZ · VLAN 10</b><small>bastion, BIND9 DNS</small></div></div>
+    <div class="arch-wire"><span>core</span></div>
+    <div class="arch-col"><span class="arch-zone">core</span><div class="arch-node mine cl"><b>Cisco NX-OSv</b><small>L3 switch, SVIs</small></div><div class="arch-node mine sec"><b>pfSense internal</b><small>east-west filter</small></div></div>
+    <div class="arch-wire"><span>filtered</span></div>
+    <div class="arch-col"><span class="arch-zone">inside</span><div class="arch-node"><b>APP · VLAN 20</b><small>Docker host: 7 services + Angular</small></div><div class="arch-node"><b>DATA · VLAN 30</b><small>MySQL</small></div><div class="arch-node mine wr"><b>MGMT/SOC · VLAN 99</b><small>Wazuh · Grafana · Loki</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">built by me</span><span class="lg-team">team's services, deployed by me</span></p>
+</section>
+
+<section>
+  <h2>Main modules</h2>
+  <ul class="modules">
+    <li class="mine"><b>Segmentation</b><p>Four VLAN tiers, inter-VLAN routing on the core switch, and the firewall rules between every pair of zones.</p></li>
+    <li class="mine"><b>Access &amp; naming</b><p>A bastion SSH host, SSH hardened to SSHv2 and RSA-2048, BIND9 DNS zones, DHCP and NAT.</p></li>
+    <li class="mine"><b>SOC</b><p>Wazuh manager and agents, Filebeat, Prometheus, Grafana and Loki, plus Shuffle for automated response.</p></li>
+    <li class="mine"><b>Integration</b><p>The team's Spring Boot services and Angular app, deployed as Docker images in the application zone.</p></li>
+    <li><b>Private cloud</b><p>An OpenStack (MicroStack) golden image and VM, built by a teammate. I wrote the redesign document for the next version.</p></li>
+    <li><b>Services &amp; CI</b><p>Seven Spring Boot services, one Angular app, their Dockerfiles and GitLab CI, written by a teammate.</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>What I had to fix</h2>
+  <ul class="ticks">
+    <li>The application zone was unreachable: the core switch had no VLAN 20 interface and the static routes were missing. I added both and completed the DNS zones.</li>
+    <li>The SIEM went silent. Spanning tree was suspending the host ports, and Filebeat 8 refused the OpenSearch-based indexer. Edge port types fixed the first, the OSS build of Filebeat the second, and <strong>all four Wazuh agents came back</strong>.</li>
+    <li>I wrote the restoration up as a technical supplement, so the next team doesn't lose a day to the same faults.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Screens</h2>
+  <div class="gallery">
+    <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>pfSense · rules</span></div><a class="zoom" href="/assets/img/projects/sentinel/fw-rules-908.webp" data-zoom><img src="/assets/img/projects/sentinel/fw-rules-800.webp" srcset="/assets/img/projects/sentinel/fw-rules-800.webp 800w, /assets/img/projects/sentinel/fw-rules-908.webp 908w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="492" loading="lazy" decoding="async" alt="pfSense firewall rules between zones"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure>
+    <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>pfSense · routes</span></div><a class="zoom" href="/assets/img/projects/sentinel/fw-routes-950.webp" data-zoom><img src="/assets/img/projects/sentinel/fw-routes-800.webp" srcset="/assets/img/projects/sentinel/fw-routes-800.webp 800w, /assets/img/projects/sentinel/fw-routes-950.webp 950w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="717" loading="lazy" decoding="async" alt="pfSense static routes"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure>
+    <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>OpenStack redesign</span></div><a class="zoom" href="/assets/img/projects/sentinel/redesign-1440.webp" data-zoom><img src="/assets/img/projects/sentinel/redesign-800.webp" srcset="/assets/img/projects/sentinel/redesign-800.webp 800w, /assets/img/projects/sentinel/redesign-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1012" loading="lazy" decoding="async" alt="Target architecture from the OpenStack redesign document"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure>
+  </div>
+</section>
+</div>
+  <aside class="proj-aside" aria-label="Project details">
+    <div class="aside-block"><h2>Tech stack</h2><ul class="stack"><li class="tool-i"><img src="/assets/icons/pfsense.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">pfSense</li><li class="tool-i"><img src="/assets/icons/cisco.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Cisco NX-OS</li><li class="tool-i txt">Wazuh</li><li class="tool-i"><img src="/assets/icons/grafana.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Grafana</li><li class="tool-i"><img src="/assets/icons/prometheus.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Prometheus</li><li class="tool-i txt">Loki</li><li class="tool-i"><img src="/assets/icons/openstack.svg" alt="" width="18" height="18" loading="lazy" decoding="async">OpenStack</li><li class="tool-i"><img src="/assets/icons/docker.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Docker</li><li class="tool-i"><img src="/assets/icons/linux-tux.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Linux</li></ul></div>
+    <div class="aside-block"><h2>At a glance</h2><ul class="glance"><li>Nominated at ESPRIT's Projects Ball 2026</li><li>I wrote the SIEM restoration up as a technical supplement</li><li>I also wrote the OpenStack redesign document</li></ul></div>
+    
+  </aside>
+</div>
+<nav class="wrap pager" aria-label="More projects">
+  <a href="/projects/medlink/" rel="prev"><small>← Previous</small><b>MedLink</b></a>
+  <a class="pager-all" href="/projects/"><svg aria-hidden="true"><use href="#i-grid"/></svg>All projects</a>
+  <a href="/projects/data-center/" rel="next"><small>Next →</small><b>Data Center Casablanca</b></a>
+</nav>
+</article>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy"><span class="eyebrow"><b>//</b> next commit</span>
+      <h2 class="h2" id="cta-title">Want this kind of work <em>on your team?</em></h2>
+      <p class="lede">I'm looking for a 4–6 month PFE from January 2027. Tell me what you're building.</p></div>
+      <div class="hero-actions"><a class="btn btn--primary" href="/#contact">Get in touch<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="/projects/">All projects</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span class="brand-text">Mohamed Ben Naima<small>Mahdia, Tunisia</small></span></a>
+      <p>Final-year cybersecurity &amp; cloud engineering student. Open to a 4–6 month PFE from January 2027.</p>
+    </div>
+    <nav aria-label="Site">
+      <h2>Site</h2>
+      <a href="/">Home</a>
+      <a href="/projects/">All projects</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
+      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>CV (PDF)</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <small>© <span data-year>2026</span> Mohamed Ben Naima · No framework, no tracker, no cookie. Strict CSP with Trusted Types. <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">Source</a> · <a class="link" href="/.well-known/security.txt">security.txt</a></small>
+    <small>Product names and logos belong to their owners.</small>
+  </div>
+</footer>
+
+<dialog class="cmdk" id="cmdk" aria-label="Command menu">
+  <div class="cmdk-in"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search the site or type a command" placeholder="Jump to a project, download the CV, or try whoami…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+  <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></div>
+  <pre class="cmdk-out" hidden></pre>
+  <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> toggle</span></div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close the image"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

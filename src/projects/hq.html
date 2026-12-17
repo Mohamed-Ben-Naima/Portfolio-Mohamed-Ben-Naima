@@ -1,0 +1,37 @@
+<!--meta
+title: HQ
+kind: {{AI agents||Agents IA}}
+accent: dev
+group: personal
+order: 2
+period: {{Nov 2026||Nov. 2026}}
+role: {{Solo||Seul}}
+status: build
+status_label: MVP
+summary: {{A local app that runs a 33-agent company on Claude Code, with an approval inbox so nothing leaves my PC without my click.||Une app locale qui fait tourner une entreprise de 33 agents sur Claude Code, avec une boîte d'approbation : rien ne quitte mon PC sans mon clic.}}
+tagline: {{A company of AI agents, with me holding the keys.||Une entreprise d'agents IA, dont je garde les clés.}}
+teamline: {{Solo||Seul}}
+cover: gen
+stack: TypeScript, Node.js, Fastify, SQLite
+tags: ai, security
+link: repo|https://github.com/Mohamed-Ben-Naima/Mohameds_Lounge_Project|{{Repository||Dépôt}}
+-->
+<section>
+  <h2>{{What it is||Ce que c'est}}</h2>
+  <p>{{33 agents on Claude Code, organised as a CEO and eight departments, each with a lead and three specialists. I talk only to the CEO. Work moves down and up the org chart as tasks on a shared board, with per-project budgets, and the agents live in a pixel-art office you can watch.||33 agents sur Claude Code, organisés en un PDG et huit départements, chacun avec un responsable et trois spécialistes. Je ne parle qu'au PDG. Le travail descend et remonte l'organigramme sous forme de tâches sur un tableau partagé, avec des budgets par projet, et les agents vivent dans un bureau en pixel art qu'on peut observer.}}</p>
+  <figure class="arch" aria-label="{{HQ: I talk to the CEO agent, who assigns work to eight department leads and their specialists; anything outbound stops in my approval inbox||HQ : je parle à l'agent PDG, qui confie le travail à huit responsables de département et à leurs spécialistes ; toute sortie s'arrête dans ma boîte d'approbation}}">
+    <div class="arch-col"><span class="arch-zone">{{me||moi}}</span><div class="arch-node mine"><b>{{Approval inbox||Boîte d'approbation}}</b><small>{{nothing leaves without a click||rien ne sort sans un clic}}</small></div></div>
+    <div class="arch-wire"><span>{{brief||brief}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{1 agent||1 agent}}</span><div class="arch-node"><b>CEO</b><small>{{reviews the leads||relit les responsables}}</small></div></div>
+    <div class="arch-wire"><span>{{tasks||tâches}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{8 departments||8 départements}}</span><div class="arch-node"><b>{{8 leads||8 responsables}}</b></div><div class="arch-node"><b>{{24 specialists||24 spécialistes}}</b><small>{{no credentials||aucun identifiant}}</small></div></div>
+  </figure>
+</section>
+<section>
+  <h2>{{Safety design||Conception de la sécurité}}</h2>
+  <ul class="ticks">
+    <li>{{An approval inbox: e-mails, posts, proposals and deployments stop there with the CEO's recommendation.||Une boîte d'approbation : e-mails, publications, propositions et déploiements s'y arrêtent avec la recommandation du PDG.}}</li>
+    <li>{{Agents run with a stripped environment and no credentials. Outbound shell commands are blocked by a denylist, and the README says plainly that a denylist is not airtight.||Les agents tournent avec un environnement épuré et sans identifiants. Les commandes shell sortantes sont bloquées par une liste noire, et le README dit clairement qu'une liste noire n'est pas étanche.}}</li>
+    <li>{{A localhost-only API that checks the origin of every request. The pentester role writes plans and reports, never exploits.||Une API limitée à la machine locale qui vérifie l'origine de chaque requête. Le rôle de pentesteur écrit des plans et des rapports, jamais d'exploit.}}</li>
+  </ul>
+</section>

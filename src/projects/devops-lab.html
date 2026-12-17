@@ -1,0 +1,35 @@
+<!--meta
+title: {{DevOps lab · student-management||Lab DevOps · student-management}}
+kind: DevOps
+accent: dev
+group: academic
+order: 5
+period: {{Oct 2026||Oct. 2026}}
+role: {{Team lead||Chef d'équipe}}
+team: {{ESPRIM lab group||Groupe de TP ESPRIM}}
+context: {{ESPRIM DevOps course||Cours DevOps, ESPRIM}}
+status: done
+status_label: {{Delivered||Livré}}
+summary: {{Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.||Un travail de cours que j'ai dirigé : une app Spring Boot livrée par un pipeline Jenkins vers Docker Hub, puis via Nexus jusqu'à Kubernetes.}}
+tagline: {{Continuous delivery from a commit to a container, as a lab I led.||La livraison continue d'un commit à un conteneur, dans un TP que j'ai dirigé.}}
+teamline: {{Team lead||Chef d'équipe}}
+cover: gen
+stack: Spring Boot, MySQL, Jenkins, Docker, Nexus, Kubernetes
+tags: devops
+link: repo|https://github.com/Mohamed-Ben-Naima/student-management|{{Repository||Dépôt}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{A small Spring Boot 3.2 application backed by MySQL, used as the subject of the DevOps course labs. The point was the delivery, not the app: every commit goes through a five-stage Jenkins pipeline that builds and tests it in a Maven container, then builds an image and pushes it to Docker Hub. The later labs added Nexus for artefacts and a Kubernetes deployment. I led our group through them.||Une petite application Spring Boot 3.2 adossée à MySQL, support des TP du cours DevOps. L'enjeu, c'était la livraison, pas l'app : chaque commit passe par un pipeline Jenkins en cinq étapes qui la construit et la teste dans un conteneur Maven, puis construit une image et la pousse sur Docker Hub. Les TP suivants ont ajouté Nexus pour les artefacts et un déploiement Kubernetes. J'ai dirigé notre groupe sur l'ensemble.}}</p>
+  <figure class="arch" aria-label="{{Jenkins pipeline in five stages: commit, build, unit tests, Docker build, Docker push||Pipeline Jenkins en cinq étapes : commit, build, tests unitaires, build Docker, push Docker}}">
+    <div class="arch-col"><span class="arch-zone">1</span><div class="arch-node"><b>Commit</b><small>git log</small></div></div>
+    <div class="arch-wire"></div>
+    <div class="arch-col"><span class="arch-zone">2</span><div class="arch-node"><b>Build</b><small>{{Maven in a container||Maven en conteneur}}</small></div></div>
+    <div class="arch-wire"></div>
+    <div class="arch-col"><span class="arch-zone">3</span><div class="arch-node"><b>{{Unit tests||Tests unitaires}}</b><small>mvn test</small></div></div>
+    <div class="arch-wire"></div>
+    <div class="arch-col"><span class="arch-zone">4</span><div class="arch-node"><b>Docker build</b><small>{{tag + latest||tag + latest}}</small></div></div>
+    <div class="arch-wire"></div>
+    <div class="arch-col"><span class="arch-zone">5</span><div class="arch-node cl"><b>Docker push</b><small>Docker Hub</small></div></div>
+  </figure>
+</section>

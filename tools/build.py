@@ -1,71 +1,469 @@
 #!/usr/bin/env python3
-"""Build the two language pages from one source.
+"""Build the bilingual static site.
 
-    python tools/build.py
+Sources (every sentence written once, in both languages, as {{English||Français}}):
+  src/layout.html          the page shell: head, header, background, footer, dialogs
+  src/pages/*.html         home, projects, thanks, 404
+  src/projects/*.html      one file per project: a meta block, then the page body
 
-src/index.html holds every sentence once, in both languages:  {{English text||Texte français}}
-The build writes:
-    index.html      English (the default, served at /)
-    fr/index.html   French  (served at /fr/)
-and stamps ?v=<hash> on the CSS and JS so the year-long cache in _headers is safe.
+Each source file starts with a meta block:
+  <!--meta
+  key: value
+  -->
+Values may hold {{en||fr}} pairs. Repeated keys (link, fact, glance) become lists.
 
-Other placeholders:
-    {{@lang}}  en | fr          {{@url}}   this page's canonical URL
-    {{@alt}}   the other page   {{@locale}} en_US | fr_FR
+Macros expanded after the language is chosen:
+  <x-img src="slug/key" alt="…" sizes="…" [eager]>      responsive <img> from assets/img/projects
+  <x-shot src="slug/key" alt="…" label="…" [eager]>     the same image in a browser frame, zoomable
+  <x-stack names="Spring Boot, Keycloak">               tool chips with real icons
+
+Output: index.html, projects/…, thanks/, 404.html, the same under fr/, and sitemap.xml.
+Run:  python tools/build.py
 """
 from __future__ import annotations
 
 import hashlib
+import html
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src" / "index.html"
+SRC = ROOT / "src"
 SITE = "https://mohamed-ben-naima.netlify.app"
+TODAY = "2026-12-17"
 
 PAIR = re.compile(r"\{\{(?!@)(.*?)\|\|(.*?)\}\}", re.S)
-VAR = re.compile(r"\{\{@(\w+)\}\}")
+VAR = re.compile(r"\{\{@([\w-]+)\}\}")
 ASSET = re.compile(r'(/assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?')
+META = re.compile(r"\A\s*<!--meta\n(.*?)\n-->\s*\n", re.S)
+MANIFEST = json.loads((ROOT / "assets/img/projects/manifest.json").read_text(encoding="utf-8"))
+
+GROUPS = [
+    ("pro", "{{Professional||Professionnel}}", "{{Paid work for a real client, in production.||Du travail rémunéré, pour un vrai client, en production.}}"),
+    ("intern", "{{Internships||Stages}}", "{{Four internships since 2024, in companies that used what I built.||Quatre stages depuis 2024, dans des entreprises qui ont utilisé ce que j'ai construit.}}"),
+    ("academic", "{{Academic||Académique}}", "{{Team projects at ESPRIM, defended in front of a jury and built like real systems.||Projets d'équipe à l'ESPRIM, soutenus devant un jury et construits comme de vrais systèmes.}}"),
+    ("personal", "{{Personal||Personnel}}", "{{Side projects and small builds, outside school and work.||Projets personnels et petites réalisations, hors école et travail.}}"),
+]
+
+# tool name -> (icon file, needs the light filter)
+ICONS = {
+    "Spring Boot": ("springboot", 0), "Spring Modulith": ("springboot", 0), "Java": ("openjdk", 1), "Keycloak": ("keycloak", 1),
+    "PostgreSQL": ("postgres", 0), "MySQL": ("mysql", 0), "MongoDB": ("mongodb", 0), "Redis": ("redis", 0), "SQLite": ("sqlite", 0),
+    "MinIO": ("minio", 0), "React": ("react", 0), "React Native": ("react", 0), "Angular": ("angular", 0), "Node.js": ("nodejs", 0),
+    "Express": ("express", 1), "FastAPI": ("fastapi", 0), "Python": ("python", 0), ".NET 9": ("dotnet", 0), "C#": ("dotnet", 0),
+    "WPF": ("dotnet", 0), "Docker": ("docker", 0), "Kubernetes": ("kubernetes", 0), "Helm": ("helm", 0), "Jenkins": ("jenkins", 0),
+    "GitHub Actions": ("github-actions", 0), "GitLab CI": ("gitlab", 0), "SonarQube": ("sonarqube", 0), "Trivy": ("trivy", 0),
+    "CodeQL": ("codeql", 0), "OWASP ZAP": ("owasp", 1), "Dependency-Check": ("owasp", 1), "Nexus": ("sonatype", 1),
+    "Prometheus": ("prometheus", 0), "Grafana": ("grafana", 0), "Terraform": ("terraform", 0), "AWS": ("aws", 1),
+    "OpenStack": ("openstack", 0), "pfSense": ("pfsense", 1), "Cisco": ("cisco", 0), "Cisco NX-OS": ("cisco", 0), "Cisco IOS": ("cisco", 0),
+    "Linux": ("linux-tux", 0), "Ubuntu": ("ubuntu", 0), "NGINX": ("nginx", 0), "Wireshark": ("wireshark", 0), "TypeScript": ("typescript", 0),
+    "Fastify": ("fastify", 1), "Expo": ("expo", 1), "Symfony": ("symfony", 1), "HTML": ("html5", 0), "HTML & CSS": ("html5", 0),
+    "Netlify": ("netlify", 0), "Tailwind CSS": ("tailwindcss", 0), "Jest": ("jest", 0), "Kali": ("kalilinux", 0),
+    "Burp Suite": ("burpsuite", 0), "Git": ("git-icon", 0), "Docker Hub": ("docker", 0), "JavaFX": ("openjdk", 1),
+}
+
+STATUS = {"live": "is-live", "prod": "is-live", "deploy": "is-deploy", "progress": "is-deploy", "done": "is-done", "build": "is-build", "private": "is-done"}
+LINK_ICON = {"live": "i-out", "repo": "i-git", "demo": "i-play", "doc": "i-file"}
 
 
+# ---------------------------------------------------------------- helpers
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
-def stamp(html: str) -> str:
+def stamp(text: str) -> str:
     def sub(m: re.Match) -> str:
         f = ROOT / m.group(1).lstrip("/")
         return f"{m.group(1)}?v={digest(f)}" if f.exists() else m.group(0)
-    return ASSET.sub(sub, html)
+    return ASSET.sub(sub, text)
 
 
-def render(src: str, lang: str) -> str:
-    i = 0 if lang == "en" else 1
-    out = PAIR.sub(lambda m: m.group(1 + i), src)
+def pick(text: str, lang: str) -> str:
+    i = 1 if lang == "en" else 2
+    return PAIR.sub(lambda m: m.group(i), text)
+
+
+def pre(text: str, lang: str, nproj: int = 0) -> str:
+    """Fill the plain variables before the language pairs are split, so a pair may hold a link."""
+    root = "" if lang == "en" else "/fr"
+    return text.replace("{{@root}}", root).replace("{{@lang}}", lang).replace("{{@nproj}}", str(nproj))
+
+
+def plain(s: str) -> str:
+    return html.unescape(re.sub("<[^>]+>", "", s))
+
+
+def parse(text: str) -> tuple[dict, str]:
+    m = META.match(text)
+    if not m:
+        return {}, text
+    meta: dict = {}
+    for line in m.group(1).splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        k, _, v = line.partition(":")
+        k, v = k.strip(), v.strip()
+        if k in ("link", "fact", "glance"):
+            meta.setdefault(k, []).append(v)
+        else:
+            meta[k] = v
+    return meta, text[m.end():]
+
+
+def attr(s: str) -> str:
+    return html.escape(plain(s), quote=True)
+
+
+def icon_img(name: str, size: int = 18) -> str:
+    f, ink = ICONS.get(name, ("", 0))
+    if not f or not (ROOT / f"assets/icons/{f}.svg").exists():
+        return ""
+    cls = ' class="ic-ink"' if ink else ""
+    return f'<img src="/assets/icons/{f}.svg" alt="" width="{size}" height="{size}"{cls} loading="lazy" decoding="async">'
+
+
+def stack_html(names: str, cls: str = "stack") -> str:
+    out = []
+    for n in (x.strip() for x in names.split(",")):
+        if not n:
+            continue
+        ic = icon_img(n)
+        out.append(f'<li class="tool-i{"" if ic else " txt"}">{ic}{html.escape(n)}</li>')
+    return f'<ul class="{cls}">' + "".join(out) + "</ul>"
+
+
+def img_html(src: str, alt: str, sizes: str = "(max-width: 900px) 100vw, 900px", eager: bool = False, cls: str = "") -> str:
+    m = MANIFEST.get(src)
+    if not m:
+        sys.exit(f"unknown image {src}")
+    ws = m["w"]
+    rw, rh = m["ratio"]
+    w0 = ws[0]
+    h0 = round(rh * w0 / rw)
+    srcset = ", ".join(f"/assets/img/projects/{src}-{w}.webp {w}w" for w in ws)
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/assets/img/projects/{src}-{w0}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w0}" height="{h0}" {load} alt="{attr(alt)}">')
+
+
+def shot_html(src: str, alt: str, label: str, sizes: str, eager: bool = False, zoom: bool = True) -> str:
+    big = MANIFEST[src]["w"][-1]
+    inner = img_html(src, alt, sizes, eager)
+    if zoom:
+        inner = (f'<a class="zoom" href="/assets/img/projects/{src}-{big}.webp" data-zoom>{inner}'
+                 f'<span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a>')
+    return (f'<figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>'
+            f'<span>{html.escape(label)}</span></div>{inner}</figure>')
+
+
+ATTR = re.compile(r'([\w-]+)(?:="([^"]*)")?')
+
+
+def macros(text: str) -> str:
+    def args(s: str) -> dict:
+        return {k: v for k, v in ATTR.findall(s)}
+
+    def flag(s: str, name: str) -> bool:
+        return re.search(rf'(?<![\w-]){name}(?![\w="-])', re.sub(r'"[^"]*"', '""', s)) is not None
+
+    def x_img(m):
+        a = args(m.group(1))
+        return img_html(a["src"], a.get("alt", ""), a.get("sizes") or "(max-width: 900px) 100vw, 900px", flag(m.group(1), "eager"), a.get("class", ""))
+
+    def x_shot(m):
+        a = args(m.group(1))
+        return shot_html(a["src"], a.get("alt", ""), a.get("label", ""), a.get("sizes") or "(max-width: 900px) 100vw, 860px",
+                         flag(m.group(1), "eager"), not flag(m.group(1), "nozoom"))
+
+    def x_stack(m):
+        a = args(m.group(1))
+        return stack_html(a["names"], a.get("class") or "stack")
+
+    text = re.sub(r"<x-img\s+(.*?)>", x_img, text, flags=re.S)
+    text = re.sub(r"<x-shot\s+(.*?)>", x_shot, text, flags=re.S)
+    text = re.sub(r"<x-stack\s+(.*?)>", x_stack, text, flags=re.S)
+    return text
+
+
+def links(meta: dict) -> list[tuple[str, str, str]]:
+    out = []
+    for raw in meta.get("link", []):
+        kind, url, label = [x.strip() for x in raw.split("|", 2)]
+        out.append((kind, url, label))
+    return out
+
+
+def status_html(meta: dict) -> str:
+    s = meta.get("status", "done")
+    return f'<span class="status {STATUS.get(s, "is-done")}"><span class="dot" aria-hidden="true"></span>{meta.get("status_label", "")}</span>'
+
+
+def gen_cover(meta: dict, extra_cls: str = "") -> str:
+    tools = [n.strip() for n in meta.get("stack", "").split(",") if n.strip()][:4]
+    icons = "".join(f"<span>{icon_img(t, 26) or html.escape(t[:2])}</span>" for t in tools)
+    return (f'<div class="media media--gen{extra_cls}" aria-hidden="true"><span class="gen-path">~/projects/<b>{meta["slug"]}</b></span>'
+            f'<span class="gen-icons">{icons}</span><span class="gen-title">{meta["title"]}</span></div>')
+
+
+def cover_html(meta: dict, sizes: str) -> str:
+    cov = meta.get("cover", "gen")
+    if cov == "gen":
+        return gen_cover(meta)
+    return f'<div class="media">{img_html(cov, meta.get("cover_alt", ""), sizes)}</div>'
+
+
+def ext_links(meta: dict) -> str:
+    out = []
+    for kind, url, label in links(meta):
+        ico = LINK_ICON.get(kind, "i-out")
+        out.append(f'<a class="ext" href="{url}" target="_blank" rel="noopener" aria-label="{attr(label)}" title="{attr(label)}">'
+                   f'<svg aria-hidden="true"><use href="#{ico}"/></svg></a>')
+    return f'<div class="ext-links">{"".join(out)}</div>' if out else ""
+
+
+def card_html(meta: dict, root: str) -> str:
+    url = f"{root}/projects/{meta['slug']}/"
+    tags = " ".join(t.strip() for t in meta.get("tags", "").split(","))
+    chips = "".join(f'<li class="chip">{html.escape(html.unescape(t.strip()))}</li>' for t in meta.get("stack", "").split(",")[:4] if t.strip())
+    cover = cover_html(meta, "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 380px").replace('<div class="media', f'<div data-vt="{meta["slug"]}" class="media', 1)
+    return f"""<article class="pcard" data-tags="{tags}">
+  {cover}
+  <div class="pcard-body">
+    <div class="pcard-top"><span class="card-line">{meta.get('period', '')}</span>{status_html(meta)}</div>
+    <h3><a class="stretched" href="{url}">{meta['title']}</a></h3>
+    <p>{meta.get('summary', '')}</p>
+    <ul class="chips">{chips}</ul>
+    <div class="pcard-foot"><span class="card-line">{meta.get('teamline', '')}</span>{ext_links(meta)}</div>
+  </div>
+</article>"""
+
+
+def feat_html(meta: dict, root: str, n: int) -> str:
+    url = f"{root}/projects/{meta['slug']}/"
+    facts = "".join(f"<li>{f}</li>" for f in meta.get("fact", []))
+    sizes = "(max-width: 860px) 92vw, 700px" if n in (1, 4, 5) else "(max-width: 860px) 92vw, 500px"
+    cov = meta.get("feature_cover") or meta.get("cover")
+    media = (f'<div class="feat-media" data-vt="{meta["slug"]}"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>'
+             f'<span>{meta.get("cover_label", "")}</span></div>{img_html(cov, meta.get("cover_alt", ""), sizes)}</div>')
+    tools = [t.strip() for t in meta.get("stack", "").split(",") if t.strip()][:7]
+    ticons = "".join(f'<li title="{attr(t)}">{icon_img(t, 20) or "<b>" + html.escape(t) + "</b>"}<span class="sr-only">{html.escape(t)}</span></li>' for t in tools)
+    return f"""<article class="feat feat--{n}">
+  {media}
+  <div class="feat-body">
+    <div class="feat-meta"><span class="tag tag--{meta.get('accent', 'dev')}">{meta.get('kind', '')}</span><span class="feat-team">{meta.get('teamline', '')}</span>{status_html(meta)}</div>
+    <h3><a class="stretched" href="{url}">{meta['title']}</a></h3>
+    <p class="feat-line">{meta.get('tagline', '')}</p>
+    <ul class="feat-facts">{facts}</ul>
+    <div class="feat-foot"><ul class="ticons" aria-label="Stack">{ticons}</ul><span class="card-cta">{{{{Read the project||Voir le projet}}}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+  </div>
+</article>"""
+
+
+# ---------------------------------------------------------------- pages
+def load_projects(lang: str) -> list[dict]:
+    out = []
+    files = sorted((SRC / "projects").glob("*.html"))
+    for f in files:
+        meta, body = parse(pick(pre(f.read_text(encoding="utf-8"), lang, len(files)), lang))
+        meta["slug"] = f.stem
+        meta["body"] = body
+        out.append(meta)
+    order = {g[0]: i for i, g in enumerate(GROUPS)}
+    out.sort(key=lambda p: (order[p["group"]], int(p.get("order", 99))))
+    return out
+
+
+CTA_BAND = """<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy"><span class="eyebrow"><b>//</b> {{next commit||prochain commit}}</span>
+      <h2 class="h2" id="cta-title">{{Want this kind of work <em>on your team?</em>||Ce genre de travail <em>dans votre équipe ?</em>}}</h2>
+      <p class="lede">{{I'm looking for a 4–6 month PFE from January 2027. Tell me what you're building.||Je cherche un PFE de 4 à 6 mois dès janvier 2027. Parlez-moi de ce que vous construisez.}}</p></div>
+      <div class="hero-actions"><a class="btn btn--primary" href="@@root/#contact">{{Get in touch||Me contacter}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="@@root/projects/">{{All projects||Tous les projets}}</a></div>
+    </div>
+  </div>
+</section>"""
+
+
+def project_page(p: dict, all_p: list[dict], root: str, lang: str) -> str:
+    T = lambda s: pick(s, lang)  # noqa: E731
+    i = all_p.index(p)
+    prev_p, next_p = all_p[i - 1], all_p[(i + 1) % len(all_p)]
+    group_name = dict((g[0], T(g[1])) for g in GROUPS)[p["group"]]
+    rows = "".join(f"<div><dt>{label}</dt><dd>{p[key]}</dd></div>" for key, label in (
+        ("role", T("{{Role||Rôle}}")), ("team", T("{{Team||Équipe}}")),
+        ("period", T("{{Period||Période}}")), ("context", T("{{Context||Contexte}}"))) if p.get(key))
+    btns = "".join(
+        f'<a class="{"btn btn--primary" if n == 0 else "btn"}" href="{u}" target="_blank" rel="noopener">{l}'
+        f'<svg aria-hidden="true"><use href="#{LINK_ICON.get(k, "i-out")}"/></svg></a>'
+        for n, (k, u, l) in enumerate(links(p)))
+    note = p.get("private_note") or T("{{The code is private. I'm happy to walk through it in an interview.||Le code est privé. Je le présente volontiers en entretien.}}")
+    if not btns:
+        btns = f'<p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>{note}</p>'
+    cover = p.get("cover", "gen")
+    hero_media = (shot_html(cover, p.get("cover_alt", ""), p.get("cover_label", ""), "(max-width: 1240px) 100vw, 1200px", eager=True)
+                  if cover != "gen" else gen_cover(p, " media--hero"))
+    glance = "".join(f"<li>{g}</li>" for g in p.get("glance", []))
+    glance_block = f'<div class="aside-block"><h2>{T("{{At a glance||En bref}}")}</h2><ul class="glance">{glance}</ul></div>' if glance else ""
+    link_block = ""
+    if links(p):
+        link_block = (f'<div class="aside-block"><h2>{T("{{Links||Liens}}")}</h2><ul class="aside-links">' +
+                      "".join(f'<li><a href="{u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#{LINK_ICON.get(k, "i-out")}"/></svg>{l}</a></li>' for k, u, l in links(p)) +
+                      "</ul></div>")
+    return f"""<article class="proj" aria-labelledby="proj-title">
+<header class="proj-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{T('{{Breadcrumb||Fil d’Ariane}}')}"><a href="{root}/">~</a><span aria-hidden="true">/</span><a href="{root}/projects/">{T('{{projects||projets}}')}</a><span aria-hidden="true">/</span><a href="{root}/projects/#{p['group']}">{group_name.lower()}</a><span aria-hidden="true">/</span><b aria-current="page">{p['slug']}</b></nav>
+    <div class="proj-title" data-enter="1">
+      <div class="feat-meta"><span class="tag tag--{p.get('accent', 'dev')}">{p.get('kind', '')}</span>{status_html(p)}</div>
+      <h1 class="h1 h1--proj" id="proj-title">{p['title']}</h1>
+      <p class="lede">{p.get('tagline', '')}</p>
+    </div>
+    <dl class="proj-meta" data-enter="2">{rows}</dl>
+    <div class="hero-actions" data-enter="3">{btns}</div>
+  </div>
+</header>
+<div class="wrap proj-hero" data-vt="{p['slug']}">{hero_media}</div>
+<div class="wrap proj-grid">
+  <div class="prose">{p['body']}</div>
+  <aside class="proj-aside" aria-label="{T('{{Project details||Détails du projet}}')}">
+    <div class="aside-block"><h2>{T('{{Tech stack||Stack technique}}')}</h2>{stack_html(p.get('stack', ''))}</div>
+    {glance_block}
+    {link_block}
+  </aside>
+</div>
+<nav class="wrap pager" aria-label="{T('{{More projects||Autres projets}}')}">
+  <a href="{root}/projects/{prev_p['slug']}/" rel="prev"><small>← {T('{{Previous||Précédent}}')}</small><b>{prev_p['title']}</b></a>
+  <a class="pager-all" href="{root}/projects/"><svg aria-hidden="true"><use href="#i-grid"/></svg>{T('{{All projects||Tous les projets}}')}</a>
+  <a href="{root}/projects/{next_p['slug']}/" rel="next"><small>{T('{{Next||Suivant}}')} →</small><b>{next_p['title']}</b></a>
+</nav>
+</article>
+{T(CTA_BAND).replace('@@root', root)}"""
+
+
+SOON = """<article class="pcard pcard--soon">
+  <div class="media media--gen media--soon" aria-hidden="true"><span class="gen-path">~/projects/<b>next</b><i class="caret"></i></span><span class="gen-title">{{coming soon||bientôt}}</span></div>
+  <div class="pcard-body">
+    <div class="pcard-top"><span class="card-line">{{From January 2027||Dès janvier 2027}}</span><span class="status is-build"><span class="dot" aria-hidden="true"></span>{{Open||Ouvert}}</span></div>
+    <h3><a class="stretched" href="@@root/#contact">{{This could be your project||Ce projet pourrait être le vôtre}}</a></h3>
+    <p>{{My PFE is still unwritten. If your team needs DevSecOps, identity, cloud or network security work for 4–6 months, this card is yours.||Mon PFE reste à écrire. Si votre équipe a besoin de DevSecOps, d'identité, de cloud ou de sécurité réseau pendant 4 à 6 mois, cette carte est pour vous.}}</p>
+    <div class="pcard-foot"><span class="card-cta">{{Propose a topic||Proposer un sujet}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+  </div>
+</article>"""
+
+
+def grid_html(projects: list[dict], root: str, lang: str) -> str:
+    out = []
+    for key, name, blurb in GROUPS:
+        items = [p for p in projects if p["group"] == key]
+        if not items:
+            continue
+        cards = "".join(card_html(p, root) for p in items)
+        if key == "personal":
+            cards += pick(SOON, lang).replace("@@root", root)
+        out.append(f'<section class="pgroup" id="{key}" aria-labelledby="g-{key}"><div class="pgroup-head"><h2 id="g-{key}"><span class="mono">{len(items):02d}</span>{pick(name, lang)}</h2><p>{pick(blurb, lang)}</p></div><div class="pgrid{' pgrid--one' if len(items) == 1 else ''}">{cards}</div></section>')
+    return "\n".join(out)
+
+
+def featured_html(projects: list[dict], root: str) -> str:
+    feats = sorted((p for p in projects if p.get("featured")), key=lambda p: int(p["featured"]))
+    return "\n".join(feat_html(p, root, int(p["featured"])) for p in feats)
+
+
+def site_data(projects: list[dict], root: str) -> str:
+    data = [{"t": plain(p["title"]), "u": f"{root}/projects/{p['slug']}/", "k": plain(p.get("kind", ""))} for p in projects]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def render(layout: str, meta: dict, body: str, path: str, lang: str, extra: dict) -> str:
+    root = "" if lang == "en" else "/fr"
     values = {
-        "lang": lang,
-        "url": f"{SITE}/" if lang == "en" else f"{SITE}/fr/",
-        "alt": "/fr/" if lang == "en" else "/",
+        "lang": lang, "root": root, "path": path, "url": SITE + root + path,
+        "alt": ("/fr" + path) if lang == "en" else path,
+        "en-url": SITE + path, "fr-url": SITE + "/fr" + path,
         "locale": "en_US" if lang == "en" else "fr_FR",
+        "title": meta.get("title_tag", meta.get("title", "")),
+        "description": meta.get("description", ""),
+        "cur-projects": ' aria-current="page"' if meta.get("section") == "projects" else "",
+        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
+        "body": body,
+        **extra,
     }
-    out = VAR.sub(lambda m: values[m.group(1)], out)
+    if path == "/404.html":
+        values["alt"] = "/fr/"
+    out = pre(layout, lang)
+    for _ in range(3):
+        out = VAR.sub(lambda m: values.get(m.group(1), m.group(0)), out)
+    out = pick(out, lang)
     left = re.findall(r"\{\{.{0,60}", out)
     if left:
-        sys.exit(f"[{lang}] unbuilt markers left: {left[:3]}")
-    return stamp(out)
+        sys.exit(f"[{lang} {path}] unbuilt markers left: {left[:3]}")
+    return stamp(macros(out))
+
+
+def write(path: str, lang: str, text: str) -> Path:
+    rel = ("" if lang == "en" else "fr/") + path.strip("/")
+    dest = (ROOT / rel / "index.html") if path.endswith("/") else (ROOT / rel)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8", newline="\n")
+    return dest
+
+
+def vt_css(slugs: list[str]) -> None:
+    """One view-transition name per project, so a card morphs into its page."""
+    css = ROOT / "assets/css/site.css"
+    s = css.read_text(encoding="utf-8")
+    block = "/* @vt:start (generated by tools/build.py) */\n" + "\n".join(
+        f'[data-vt="{x}"] {{ view-transition-name: p-{x}; }}' for x in slugs) + "\n/* @vt:end */"
+    if "@vt:start" in s:
+        s = re.sub(r"/\* @vt:start.*?@vt:end \*/", lambda m: block, s, flags=re.S)
+    else:
+        s = s.rstrip() + "\n\n" + block + "\n"
+    css.write_text(s, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
-    src = SRC.read_text(encoding="utf-8")
-    pairs = PAIR.findall(src)
-    for lang, dest in (("en", ROOT / "index.html"), ("fr", ROOT / "fr" / "index.html")):
-        dest.parent.mkdir(exist_ok=True)
-        dest.write_text(render(src, lang), encoding="utf-8", newline="\n")
-        print(f"wrote {dest.relative_to(ROOT)}  ({dest.stat().st_size // 1024} KB)")
-    nf = ROOT / "404.html"
-    nf.write_text(stamp(re.sub(r"(/assets/(?:css|js)/[\w.-]+\.(?:css|js))\?v=\w+", r"\1", nf.read_text(encoding="utf-8"))), encoding="utf-8", newline="\n")
-    print(f"{len(pairs)} translated strings")
+    raw_layout = (SRC / "layout.html").read_text(encoding="utf-8")
+    pages = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "pages").glob("*.html")}
+    slugs = sorted(f.stem for f in (SRC / "projects").glob("*.html"))
+    vt_css(slugs)
+    urls: list[str] = []
+    count = 0
+    for lang in ("en", "fr"):
+        root = "" if lang == "en" else "/fr"
+        projects = load_projects(lang)
+        extra = {"site-data": site_data(projects, root), "featured": featured_html(projects, root),
+                 "grid": grid_html(projects, root, lang), "nproj": str(len(projects))}
+        for name, path in (("home", "/"), ("projects", "/projects/"), ("thanks", "/thanks/"), ("404", "/404.html")):
+            if name == "404" and lang == "fr":
+                continue
+            meta, body = parse(pick(pre(pages[name], lang, len(projects)), lang))
+            write(path, lang, render(raw_layout, meta, body, path, lang, extra))
+            count += 1
+            if name in ("home", "projects"):
+                urls.append(path)
+        for p in projects:
+            path = f"/projects/{p['slug']}/"
+            meta = {"title_tag": f"{plain(p['title'])} · Mohamed Ben Naima",
+                    "description": plain(p.get("summary", "")), "section": "projects"}
+            write(path, lang, render(raw_layout, meta, project_page(p, projects, root, lang), path, lang, extra))
+            count += 1
+            if lang == "en":
+                urls.append(path)
+    urls = list(dict.fromkeys(urls))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u in urls:
+        alts = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}{u}"/>'
+                f'<xhtml:link rel="alternate" hreflang="fr" href="{SITE}/fr{u}"/>')
+        for loc in (SITE + u, SITE + "/fr" + u):
+            sm.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {count} pages ({len(slugs)} projects x 2 languages), sitemap with {len(urls) * 2} URLs")
 
 
 if __name__ == "__main__":

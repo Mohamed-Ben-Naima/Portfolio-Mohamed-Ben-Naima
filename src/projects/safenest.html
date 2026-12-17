@@ -1,0 +1,32 @@
+<!--meta
+title: SafeNest
+kind: {{Mobile &amp; IoT||Mobile &amp; IoT}}
+accent: cloud
+group: intern
+order: 4
+period: {{Summer 2024||Été 2024}}
+role: {{Team lead||Chef d'équipe}}
+team: {{3: two mobile developers, one IoT||3 : deux développeurs mobiles, un IoT}}
+context: {{Internship at Alfa Computers, Mahdia||Stage chez Alfa Computers, Mahdia}}
+status: done
+status_label: {{Delivered||Livré}}
+summary: {{A smart-home app that streams live Arduino sensor data to the phone and controls devices. I led a team of three.||Une app de maison connectée qui affiche en direct les capteurs Arduino sur le téléphone et pilote les appareils. J'ai dirigé une équipe de trois.}}
+tagline: {{A smart-home app with live sensor data, built by a team of three I led.||Une app de maison connectée avec des capteurs en direct, construite par une équipe de trois que j'ai dirigée.}}
+teamline: {{Team of 3 · team lead||Équipe de 3 · chef d'équipe}}
+cover: gen
+stack: React Native, Expo, Node.js, Express, MongoDB
+tags: mobile, iot
+link: repo|https://github.com/Mohamed-Ben-Naima/SafeNest|{{Repository||Dépôt}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{SafeNest shows what is happening at home on the phone: sensor readings from an Arduino arrive live, and devices can be switched from the app. My first internship at Alfa Computers was also my first time leading people: two mobile developers and one IoT developer. I split the work, kept the API contract between the app and the hardware stable, and built the Express and MongoDB API with JWT sign-in.||SafeNest affiche sur le téléphone ce qui se passe à la maison : les mesures des capteurs Arduino arrivent en direct, et les appareils se pilotent depuis l'app. Mon premier stage chez Alfa Computers a aussi été ma première fois à la tête d'une équipe : deux développeurs mobiles et un développeur IoT. J'ai réparti le travail, gardé stable le contrat d'API entre l'app et le matériel, et construit l'API Express et MongoDB avec connexion JWT.}}</p>
+  <figure class="arch" aria-label="{{SafeNest: Arduino sensors, an Express and MongoDB API, and a React Native app||SafeNest : capteurs Arduino, une API Express et MongoDB, et une app React Native}}">
+    <div class="arch-col"><span class="arch-zone">{{home||maison}}</span><div class="arch-node wr"><b>Arduino</b><small>{{sensors, relays||capteurs, relais}}</small></div></div>
+    <div class="arch-wire"><span>{{readings||mesures}}</span></div>
+    <div class="arch-col"><span class="arch-zone">API</span><div class="arch-node mine"><b>Express</b><small>JWT · bcrypt</small></div><div class="arch-node"><b>MongoDB</b></div></div>
+    <div class="arch-wire"><span>REST</span></div>
+    <div class="arch-col"><span class="arch-zone">{{phone||téléphone}}</span><div class="arch-node"><b>React Native</b><small>Expo</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">{{my part||ma part}}</span><span class="lg-team">{{team||équipe}}</span></p>
+</section>

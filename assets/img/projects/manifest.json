@@ -1,0 +1,352 @@
+{
+ "hermes/storefront": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "hermes/catalog": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "hermes/product": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "hermes/admin": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "hermes/grafana": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "medlink/agenda": {
+  "w": [
+   800,
+   1400
+  ],
+  "ratio": [
+   1400,
+   788
+  ]
+ },
+ "medlink/slots": {
+  "w": [
+   800,
+   1400
+  ],
+  "ratio": [
+   1400,
+   788
+  ]
+ },
+ "medlink/report": {
+  "w": [
+   800,
+   1400
+  ],
+  "ratio": [
+   1400,
+   788
+  ]
+ },
+ "medlink/stats": {
+  "w": [
+   800,
+   1400
+  ],
+  "ratio": [
+   1400,
+   788
+  ]
+ },
+ "medlink/login": {
+  "w": [
+   800,
+   1252
+  ],
+  "ratio": [
+   1252,
+   704
+  ]
+ },
+ "medlink/home": {
+  "w": [
+   800,
+   1264
+  ],
+  "ratio": [
+   1264,
+   790
+  ]
+ },
+ "microtiss/stock": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "microtiss/sales": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "microtiss/home": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "microtiss/admin": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "microtiss/modulith": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   1600,
+   766
+  ]
+ },
+ "alfa-erp/invoices": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "alfa-erp/rights": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "alfa-erp/matching": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "alfa-erp/vat": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "alfa-erp/stock": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "alfa-erp/poster": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   640
+  ]
+ },
+ "sentinel/topology": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   1903,
+   905
+  ]
+ },
+ "sentinel/fw-rules": {
+  "w": [
+   800,
+   908
+  ],
+  "ratio": [
+   908,
+   558
+  ]
+ },
+ "sentinel/fw-routes": {
+  "w": [
+   800,
+   950
+  ],
+  "ratio": [
+   950,
+   851
+  ]
+ },
+ "sentinel/redesign": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   1822
+  ]
+ },
+ "data-center/campus": {
+  "w": [
+   800,
+   1400
+  ],
+  "ratio": [
+   1400,
+   840
+  ]
+ },
+ "data-center/aerial": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   1920,
+   1080
+  ]
+ },
+ "data-center/power": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   1920,
+   1080
+  ]
+ },
+ "data-center/gns3": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   1900,
+   868
+  ]
+ },
+ "data-center/carp": {
+  "w": [
+   800,
+   1280
+  ],
+  "ratio": [
+   1280,
+   800
+  ]
+ },
+ "aurum/overview": {
+  "w": [
+   800,
+   1440
+  ],
+  "ratio": [
+   1440,
+   900
+  ]
+ },
+ "green-cloud/iaas": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   3600,
+   2340
+  ]
+ },
+ "green-cloud/native": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   3600,
+   2340
+  ]
+ },
+ "green-cloud/dashboard": {
+  "w": [
+   800,
+   1600
+  ],
+  "ratio": [
+   3200,
+   860
+  ]
+ }
+}

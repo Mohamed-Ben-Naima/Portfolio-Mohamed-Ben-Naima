@@ -1,0 +1,79 @@
+<!--meta
+title: Sentinel
+kind: {{Network security &amp; SOC||Sécurité réseau &amp; SOC}}
+accent: sec
+group: academic
+order: 2
+featured: 5
+period: {{Spring 2026||Printemps 2026}}
+role: {{The whole GNS3 infrastructure and the SOC||Toute l'infrastructure GNS3 et le SOC}}
+team: {{5 students||5 étudiants}}
+context: {{ESPRIM · nominated at ESPRIT's Projects Ball 2026||ESPRIM · nominé au Bal des Projets ESPRIT 2026}}
+status: done
+status_label: {{Defended||Soutenu}}
+summary: {{A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.||Une plateforme bancaire sécurisée sur un réseau segmenté : deux pfSense, quatre zones VLAN, et un SOC Wazuh que j'ai remis en marche quand il s'est tu.}}
+tagline: {{A bank's network in four zones behind two firewalls, and a SIEM brought back to life.||Le réseau d'une banque en quatre zones derrière deux pare-feux, et un SIEM remis en vie.}}
+teamline: {{Team of 5 · my part: network &amp; SOC||Équipe de 5 · ma part : réseau et SOC}}
+cover: sentinel/topology
+cover_alt: {{Sentinel network topology in GNS3 with four security zones||Topologie réseau de Sentinel dans GNS3, avec quatre zones de sécurité}}
+cover_label: GNS3 · {{topology||topologie}}
+stack: pfSense, Cisco NX-OS, Wazuh, Grafana, Prometheus, Loki, OpenStack, Docker, Linux
+tags: network, soc, cloud
+fact: {{Two pfSense firewalls in depth around four VLAN zones||Deux pfSense en profondeur autour de quatre zones VLAN}}
+fact: {{SIEM restored: 4 of 4 Wazuh agents reporting again||SIEM rétabli : 4 agents Wazuh sur 4 de nouveau actifs}}
+fact: {{Bastion host, BIND9 DNS, hardened SSH||Bastion, DNS BIND9, SSH durci}}
+glance: {{Nominated at ESPRIT's Projects Ball 2026||Nominé au Bal des Projets ESPRIT 2026}}
+glance: {{I wrote the SIEM restoration up as a technical supplement||J'ai documenté la remise en marche du SIEM dans un complément technique}}
+glance: {{I also wrote the OpenStack redesign document||J'ai aussi rédigé le document de refonte OpenStack}}
+private_note: {{The repositories hold lab credentials, so they stay private. I'm happy to walk through the topology and the configs in an interview.||Les dépôts contiennent des identifiants de lab, ils restent donc privés. Je présente volontiers la topologie et les configurations en entretien.}}
+-->
+<section>
+  <h2>{{Overview||En bref}}</h2>
+  <p>{{Sentinel is a secured banking platform built by five students. The application side is seven Spring Boot services and an Angular app; underneath sits a private infrastructure that has to behave like a bank's: segmented, filtered, watched.||Sentinel est une plateforme bancaire sécurisée construite par cinq étudiants. Côté application, sept services Spring Boot et une app Angular ; en dessous, une infrastructure privée qui doit se comporter comme celle d'une banque : segmentée, filtrée, surveillée.}}</p>
+  <p>{{I built all of that infrastructure in GNS3, set up the SOC, deployed the team's Docker images and did the final integration. A teammate wrote the services and their CI; another built the OpenStack image and VM; the others handled tests and the report.||J'ai construit toute cette infrastructure dans GNS3, monté le SOC, déployé les images Docker de l'équipe et assuré l'intégration finale. Un coéquipier a écrit les services et leur CI ; une autre a construit l'image et la VM OpenStack ; les autres ont pris en charge les tests et le rapport.}}</p>
+</section>
+
+<section>
+  <h2>{{Architecture||Architecture}}</h2>
+  <p>{{The network has four security zones. An external pfSense guards the perimeter and the DMZ; an internal pfSense filters east-west traffic and protects the application zone. A Cisco NX-OSv core switch routes between the VLANs. The DMZ holds the bastion and BIND9 DNS; the application zone runs the Docker host; the data zone holds MySQL; the management zone holds the SOC.||Le réseau compte quatre zones de sécurité. Un pfSense externe garde le périmètre et la DMZ ; un pfSense interne filtre le trafic est-ouest et protège la zone applicative. Un switch cœur Cisco NX-OSv route entre les VLAN. La DMZ héberge le bastion et le DNS BIND9 ; la zone applicative, l'hôte Docker ; la zone données, MySQL ; la zone de gestion, le SOC.}}</p>
+  <figure class="arch" aria-label="{{Sentinel network: Internet, external pfSense, DMZ, core switch, internal pfSense, then the application, data and SOC zones||Réseau de Sentinel : Internet, pfSense externe, DMZ, switch cœur, pfSense interne, puis les zones application, données et SOC}}">
+    <div class="arch-col"><span class="arch-zone">{{outside||extérieur}}</span><div class="arch-node"><b>Internet</b><small>NAT</small></div></div>
+    <div class="arch-wire alert"><span>{{perimeter||périmètre}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{edge||bordure}}</span><div class="arch-node mine sec"><b>pfSense {{external||externe}}</b><small>{{default deny||refus par défaut}}</small></div><div class="arch-node mine"><b>DMZ · VLAN 10</b><small>{{bastion, BIND9 DNS||bastion, DNS BIND9}}</small></div></div>
+    <div class="arch-wire"><span>{{core||cœur}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{core||cœur}}</span><div class="arch-node mine cl"><b>Cisco NX-OSv</b><small>{{L3 switch, SVIs||switch L3, SVI}}</small></div><div class="arch-node mine sec"><b>pfSense {{internal||interne}}</b><small>{{east-west filter||filtrage est-ouest}}</small></div></div>
+    <div class="arch-wire"><span>{{filtered||filtré}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{inside||intérieur}}</span><div class="arch-node"><b>APP · VLAN 20</b><small>{{Docker host: 7 services + Angular||hôte Docker : 7 services + Angular}}</small></div><div class="arch-node"><b>DATA · VLAN 30</b><small>MySQL</small></div><div class="arch-node mine wr"><b>MGMT/SOC · VLAN 99</b><small>Wazuh · Grafana · Loki</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">{{built by me||construit par moi}}</span><span class="lg-team">{{team's services, deployed by me||services de l'équipe, déployés par moi}}</span></p>
+</section>
+
+<section>
+  <h2>{{Main modules||Modules principaux}}</h2>
+  <ul class="modules">
+    <li class="mine"><b>{{Segmentation||Segmentation}}</b><p>{{Four VLAN tiers, inter-VLAN routing on the core switch, and the firewall rules between every pair of zones.||Quatre niveaux de VLAN, le routage inter-VLAN sur le switch cœur, et les règles de pare-feu entre chaque paire de zones.}}</p></li>
+    <li class="mine"><b>{{Access &amp; naming||Accès et nommage}}</b><p>{{A bastion SSH host, SSH hardened to SSHv2 and RSA-2048, BIND9 DNS zones, DHCP and NAT.||Un bastion SSH, SSH durci en SSHv2 et RSA-2048, zones DNS BIND9, DHCP et NAT.}}</p></li>
+    <li class="mine"><b>SOC</b><p>{{Wazuh manager and agents, Filebeat, Prometheus, Grafana and Loki, plus Shuffle for automated response.||Manager et agents Wazuh, Filebeat, Prometheus, Grafana et Loki, plus Shuffle pour la réponse automatisée.}}</p></li>
+    <li class="mine"><b>{{Integration||Intégration}}</b><p>{{The team's Spring Boot services and Angular app, deployed as Docker images in the application zone.||Les services Spring Boot et l'app Angular de l'équipe, déployés en images Docker dans la zone applicative.}}</p></li>
+    <li><b>{{Private cloud||Cloud privé}}</b><p>{{An OpenStack (MicroStack) golden image and VM, built by a teammate. I wrote the redesign document for the next version.||Une image de référence et une VM OpenStack (MicroStack), construites par une coéquipière. J'ai rédigé le document de refonte pour la version suivante.}}</p></li>
+    <li><b>{{Services &amp; CI||Services et CI}}</b><p>{{Seven Spring Boot services, one Angular app, their Dockerfiles and GitLab CI, written by a teammate.||Sept services Spring Boot, une app Angular, leurs Dockerfiles et leur GitLab CI, écrits par un coéquipier.}}</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{What I had to fix||Ce que j'ai dû réparer}}</h2>
+  <ul class="ticks">
+    <li>{{The application zone was unreachable: the core switch had no VLAN 20 interface and the static routes were missing. I added both and completed the DNS zones.||La zone applicative était injoignable : le switch cœur n'avait pas d'interface VLAN 20 et les routes statiques manquaient. J'ai ajouté les deux et complété les zones DNS.}}</li>
+    <li>{{The SIEM went silent. Spanning tree was suspending the host ports, and Filebeat 8 refused the OpenSearch-based indexer. Edge port types fixed the first, the OSS build of Filebeat the second, and <strong>all four Wazuh agents came back</strong>.||Le SIEM s'est tu. Le spanning tree suspendait les ports hôtes, et Filebeat 8 refusait l'indexeur basé sur OpenSearch. Les ports en mode edge ont réglé le premier problème, la version OSS de Filebeat le second, et <strong>les quatre agents Wazuh sont revenus</strong>.}}</li>
+    <li>{{I wrote the restoration up as a technical supplement, so the next team doesn't lose a day to the same faults.||J'ai documenté la remise en marche dans un complément technique, pour que la prochaine équipe ne perde pas une journée sur les mêmes pannes.}}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{Screens||Écrans}}</h2>
+  <div class="gallery">
+    <x-shot src="sentinel/fw-rules" alt="{{pfSense firewall rules between zones||Règles de pare-feu pfSense entre les zones}}" label="pfSense · {{rules||règles}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="sentinel/fw-routes" alt="{{pfSense static routes||Routes statiques pfSense}}" label="pfSense · {{routes||routes}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="sentinel/redesign" alt="{{Target architecture from the OpenStack redesign document||Architecture cible du document de refonte OpenStack}}" label="{{OpenStack redesign||refonte OpenStack}}" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
+</section>
