@@ -1,0 +1,5 @@
+# Removed projects: send old links to the project list
+/projects/dental-clinic/*     /projects/     301
+/projects/dental-clinic       /projects/     301
+/fr/projects/dental-clinic/*  /fr/projects/  301
+/fr/projects/dental-clinic    /fr/projects/  301

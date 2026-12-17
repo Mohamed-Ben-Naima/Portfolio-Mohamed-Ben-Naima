@@ -268,6 +268,112 @@ def feat_html(meta: dict, root: str, n: int) -> str:
 </article>"""
 
 
+# ---------------------------------------------------------------- SEO
+NAME = "Mohamed Ben Naima"
+PERSON_ID, SITE_ID = SITE + "/#person", SITE + "/#website"
+TITLE_MAX, DESC_MAX = 70, 160
+
+
+def person(lang: str) -> dict:
+    fr = lang == "fr"
+    return {
+        "@type": "Person", "@id": PERSON_ID, "name": NAME, "givenName": "Mohamed", "familyName": "Ben Naima",
+        "jobTitle": "Élève ingénieur Cybersécurité & Cloud" if fr else "Cybersecurity & Cloud Engineering Student",
+        "url": SITE + "/", "image": SITE + "/assets/img/profile.webp", "email": "mailto:medbennaima2021@gmail.com",
+        "address": {"@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN"},
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)"},
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"},
+                     {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}],
+        "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "OAuth 2.0",
+                       "Kubernetes", "Jenkins", "Network security", "pfSense", "Wazuh", "Spring Boot", ".NET"],
+        "knowsLanguage": ["ar", "fr", "en", "de"],
+        "sameAs": ["https://github.com/Mohamed-Ben-Naima", "https://www.linkedin.com/in/mohamed-ben-naima",
+                   "https://tryhackme.com/p/medbennaima2021"],
+    }
+
+
+def website() -> dict:
+    return {"@type": "WebSite", "@id": SITE_ID, "url": SITE + "/", "name": NAME,
+            "alternateName": f"{NAME} portfolio", "inLanguage": ["en", "fr"], "publisher": {"@id": PERSON_ID}}
+
+
+def crumbs(items: list[tuple[str, str]], url: str) -> dict:
+    return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def jsonld(kind: str, lang: str, url: str, meta: dict, projects: list[dict], root: str) -> str:
+    T = lambda s: pick(s, lang)  # noqa: E731
+    home = SITE + root + "/"
+    page = {"@id": url + "#page", "url": url, "name": plain(meta.get("title_tag", meta.get("title", ""))),
+            "description": plain(meta.get("description", "")), "inLanguage": lang,
+            "isPartOf": {"@id": SITE_ID}, "dateModified": TODAY}
+    graph: list[dict] = [website(), person(lang)]
+    if kind == "home":
+        graph.append({"@type": "ProfilePage", **page, "mainEntity": {"@id": PERSON_ID}, "about": {"@id": PERSON_ID}})
+    elif kind == "projects":
+        graph.append({"@type": "CollectionPage", **page, "about": {"@id": PERSON_ID}, "breadcrumb": {"@id": url + "#breadcrumb"},
+                      "mainEntity": {"@type": "ItemList", "numberOfItems": len(projects), "itemListElement": [
+                          {"@type": "ListItem", "position": i + 1, "url": f"{SITE}{root}/projects/{p['slug']}/", "name": plain(p["title"])}
+                          for i, p in enumerate(projects)]}})
+        graph.append(crumbs([(NAME, home), (T("{{Projects||Projets}}"), url)], url))
+    elif kind == "project":
+        p = meta["project"]
+        solo = plain(p.get("role", "")).lower() in ("solo", "seul")
+        work = {"@type": "CreativeWork", "@id": url + "#project", "name": plain(p["title"]), "headline": plain(p.get("tagline", "")),
+                "description": plain(p.get("summary", "")), "url": url, "image": meta["og-image"], "inLanguage": lang,
+                "keywords": ", ".join(plain(x).strip() for x in p.get("stack", "").split(",") if x.strip()),
+                "genre": plain(p.get("kind", "")), ("creator" if solo else "contributor"): {"@id": PERSON_ID}}
+        same = [u for k, u, _ in links(p) if k in ("live", "repo")]
+        if same:
+            work["sameAs"] = same
+        graph.append({"@type": "WebPage", **page, "breadcrumb": {"@id": url + "#breadcrumb"},
+                      "primaryImageOfPage": {"@type": "ImageObject", "url": meta["og-image"], "width": 1200, "height": 630},
+                      "mainEntity": {"@id": url + "#project"}, "author": {"@id": PERSON_ID}})
+        graph.append(work)
+        graph.append(crumbs([(NAME, home), (T("{{Projects||Projets}}"), f"{SITE}{root}/projects/"), (plain(p["title"]), url)], url))
+    else:
+        graph = [website()]
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def seo_title(p: dict) -> str:
+    t, d = plain(p["title"]), plain(p.get("seo", ""))
+    full = f"{t} · {d} · {NAME}" if d else f"{t} · {NAME}"
+    return full if len(full) <= TITLE_MAX else f"{t} · {d}"
+
+
+def og_image(slug: str, lang: str) -> str:
+    rel = f"assets/img/og/{slug}-{lang}.jpg"
+    return f"{SITE}/{rel}" if (ROOT / rel).exists() else f"{SITE}/assets/img/og.jpg"
+
+
+def llms_txt(projects: list[dict]) -> str:
+    """A plain summary for AI assistants and search tools (llmstxt.org)."""
+    feat = sorted((p for p in projects if p.get("featured")), key=lambda p: int(p["featured"]))
+    rest = [p for p in projects if not p.get("featured")]
+    line = lambda p: f"- [{plain(p['title'])}]({SITE}/projects/{p['slug']}/): {plain(p.get('summary', ''))}"  # noqa: E731
+    return "\n".join([
+        f"# {NAME}", "",
+        "> Final-year cybersecurity and cloud engineering student at ESPRIM Monastir (ESPRIT group), Tunisia. "
+        "Builds secure backends, identity and access (Keycloak, OAuth 2.0, MFA), DevSecOps pipelines and segmented networks. "
+        "Looking for a 4 to 6 month end-of-study internship (PFE) from January 2027, on site or remote.", "",
+        "Education: Baccalaureate in Mathematics (Lycée Tahar Sfar, Mahdia, 2021); BSc in Software Engineering "
+        "(ISIMa, 2021–2024); Engineering degree in Cybersecurity & Cloud Computing (ESPRIM, 2024–2027, expected June 2027).",
+        "Languages: Arabic (native), French (fluent), English (professional), German (basic).", "",
+        "## Contact", "",
+        f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
+        "- [LinkedIn](https://www.linkedin.com/in/mohamed-ben-naima)", "- [GitHub](https://github.com/Mohamed-Ben-Naima)",
+        f"- [CV in English (PDF)]({SITE}/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf)",
+        f"- [CV en français (PDF)]({SITE}/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)", "",
+        "## Featured projects", "", *[line(p) for p in feat], "",
+        "## Other projects", "", *[line(p) for p in rest], "",
+        "## Optional", "",
+        f"- [All projects, grouped by context]({SITE}/projects/)", f"- [Version française]({SITE}/fr/)", "",
+    ])
+
+
 # ---------------------------------------------------------------- pages
 def load_projects(lang: str) -> list[dict]:
     out = []
@@ -394,15 +500,22 @@ def render(layout: str, meta: dict, body: str, path: str, lang: str, extra: dict
         "title": meta.get("title_tag", meta.get("title", "")),
         "description": meta.get("description", ""),
         "cur-projects": ' aria-current="page"' if meta.get("section") == "projects" else "",
-        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
+        "robots": ('<meta name="robots" content="noindex, follow">' if meta.get("noindex") else
+                   '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'),
+        "og-image": meta.get("og-image", SITE + "/assets/img/og.jpg"),
+        "og-alt": attr(meta.get("og-alt", "")) or pick("{{Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student||Mohamed Ben Naima, élève ingénieur cybersécurité, cloud et DevSecOps}}", lang),
         "body": body,
         **extra,
     }
     if path == "/404.html":
         values["alt"] = "/fr/"
+    values["head-links"] = "" if meta.get("noindex") else (
+        f'<link rel="canonical" href="{values["url"]}">\n<link rel="alternate" hreflang="en" href="{values["en-url"]}">\n'
+        f'<link rel="alternate" hreflang="fr" href="{values["fr-url"]}">\n<link rel="alternate" hreflang="x-default" href="{values["en-url"]}">')
+    values["jsonld"] = jsonld(meta.get("kind", "other"), lang, values["url"], meta, extra.get("projects", []), root)
     out = pre(layout, lang)
     for _ in range(3):
-        out = VAR.sub(lambda m: values.get(m.group(1), m.group(0)), out)
+        out = VAR.sub(lambda m: str(values.get(m.group(1), m.group(0))), out)
     out = pick(out, lang)
     left = re.findall(r"\{\{.{0,60}", out)
     if left:
@@ -437,24 +550,29 @@ def main() -> None:
     slugs = sorted(f.stem for f in (SRC / "projects").glob("*.html"))
     vt_css(slugs)
     urls: list[str] = []
+    seo_checks: list[tuple[str, dict]] = []
     count = 0
     for lang in ("en", "fr"):
         root = "" if lang == "en" else "/fr"
         projects = load_projects(lang)
         extra = {"site-data": site_data(projects, root), "featured": featured_html(projects, root),
-                 "grid": grid_html(projects, root, lang), "nproj": str(len(projects))}
+                 "grid": grid_html(projects, root, lang), "nproj": str(len(projects)), "projects": projects}
         for name, path in (("home", "/"), ("projects", "/projects/"), ("thanks", "/thanks/"), ("404", "/404.html")):
             if name == "404" and lang == "fr":
                 continue
             meta, body = parse(pick(pre(pages[name], lang, len(projects)), lang))
+            meta["kind"] = name
             write(path, lang, render(raw_layout, meta, body, path, lang, extra))
+            seo_checks.append((lang + path, meta))
             count += 1
             if name in ("home", "projects"):
                 urls.append(path)
         for p in projects:
             path = f"/projects/{p['slug']}/"
-            meta = {"title_tag": f"{plain(p['title'])} · Mohamed Ben Naima",
-                    "description": plain(p.get("summary", "")), "section": "projects"}
+            meta = {"title_tag": seo_title(p), "description": plain(p.get("seo_desc") or p.get("summary", "")),
+                    "section": "projects", "kind": "project", "project": p, "og-image": og_image(p["slug"], lang),
+                    "og-alt": f"{plain(p['title'])}: {plain(p.get('tagline', ''))}"}
+            seo_checks.append((lang + path, meta))
             write(path, lang, render(raw_layout, meta, project_page(p, projects, root, lang), path, lang, extra))
             count += 1
             if lang == "en":
@@ -469,6 +587,13 @@ def main() -> None:
             sm.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
+    (ROOT / "llms.txt").write_text(llms_txt(load_projects("en")), encoding="utf-8", newline="\n")
+    for where, m in seo_checks:
+        if m.get("noindex"):
+            continue
+        t, d = plain(m.get("title_tag", m.get("title", ""))), plain(m.get("description", ""))
+        if len(t) > TITLE_MAX or not 70 <= len(d) <= DESC_MAX:
+            print(f"  seo: {where} title {len(t)} / description {len(d)} characters")
     print(f"wrote {count} pages ({len(slugs)} projects x 2 languages), sitemap with {len(urls) * 2} URLs")
 
 

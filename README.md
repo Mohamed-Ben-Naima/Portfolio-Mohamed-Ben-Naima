@@ -25,7 +25,7 @@ Commit the source and the generated pages together. Never edit a generated `inde
 
 1. Copy any file in `src/projects/` to `src/projects/<slug>.html` and edit its `<!--meta … -->` block: `group`
    (`pro`, `intern`, `academic`, `personal`), `order`, `featured` (1–5 puts it on the home page), `status`
-   (`live`, `deploy`, `done`, `build`), `stack`, `link: live|Label|URL` or `link: repo|Label|URL`.
+   (`live`, `deploy`, `done`, `build`), `stack`, `link: live|URL|Label` or `link: repo|URL|Label`, `seo:` (what it is, in a few words).
 2. Put screenshots in `assets/img/projects/<slug>/`, list them in `manifest.json`, and use them with
    `<x-shot src="<slug>/<key>" label="…" alt="…">`.
 3. Run the build. The page, its card, its place in the command palette and the sitemap all follow.
@@ -48,6 +48,39 @@ Commit the source and the generated pages together. Never edit a generated `inde
 | `_headers` | CSP, HSTS, framing, permissions and cache rules |
 | `robots.txt` · `sitemap.xml` · `site.webmanifest` · `.well-known/security.txt` | The rest of a proper site |
 | `oldest_version/` | The first design, archived (`noindex`). The CSP blocks its inline styles, so it no longer renders as it did |
+
+## Search engines and link previews
+
+`build.py` writes the SEO layer with the pages:
+
+- A title and description per page. Each project sets `seo:` (a few words that say what it is) and, when its
+  summary runs past 160 characters, `seo_desc:`. The build warns when a title passes 70 characters or a
+  description falls outside 70 to 160.
+- Structured data (JSON-LD): `WebSite` and `Person` everywhere, plus `ProfilePage` on the home page,
+  `CollectionPage` with an `ItemList` on the projects page, and `WebPage`, `CreativeWork` and a
+  `BreadcrumbList` on each project. Check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results)
+  or the [Schema validator](https://validator.schema.org/).
+- `canonical` and `hreflang` (English, French, `x-default`) on indexable pages, `noindex` on the thanks and 404 pages,
+  and `sitemap.xml` with both languages.
+- `llms.txt`: a plain summary of the site for AI assistants.
+
+Link previews (LinkedIn, WhatsApp, Slack, X) use `assets/img/og.jpg` for the home and project list, and one card per
+project and language in `assets/img/og/`. After adding or renaming a project, run:
+
+```
+python tools/og.py      # needs Chrome and Pillow
+python tools/build.py
+```
+
+The `<key>.txt` file at the root is the site's [IndexNow](https://www.indexnow.org/) key. After a deploy that adds or
+changes pages, tell Bing and Yandex about them with:
+
+```
+curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" \
+  -d '{"host":"mohamed-ben-naima.netlify.app","key":"<key>","urlList":["https://mohamed-ben-naima.netlify.app/projects/<slug>/"]}'
+```
+
+Removed pages get a 301 in `_redirects`, so old links land on the project list.
 
 ## Contact form
 

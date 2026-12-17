@@ -3,62 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DevOps lab · student-management · Mohamed Ben Naima</title>
+<title>DevOps lab · student-management · Jenkins to Kubernetes pipeline</title>
 <meta name="description" content="Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.">
 <meta name="author" content="Mohamed Ben Naima">
 <meta name="theme-color" content="#07090c">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mohamed-ben-naima.netlify.app/projects/devops-lab/">
 <link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/projects/devops-lab/">
 <link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/projects/devops-lab/">
 <link rel="alternate" hreflang="x-default" href="https://mohamed-ben-naima.netlify.app/projects/devops-lab/">
+<link rel="me" href="https://github.com/Mohamed-Ben-Naima">
+<link rel="me" href="https://www.linkedin.com/in/mohamed-ben-naima">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=9ba96f0375">
+<link rel="stylesheet" href="/assets/css/site.css?v=6b53dc9a0c">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
 <script src="/assets/js/site.js?v=d246429e10" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://mohamed-ben-naima.netlify.app/projects/devops-lab/">
-<meta property="og:title" content="DevOps lab · student-management · Mohamed Ben Naima">
+<meta property="og:title" content="DevOps lab · student-management · Jenkins to Kubernetes pipeline">
 <meta property="og:description" content="Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.">
-<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og.jpg">
+<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/devops-lab-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student">
+<meta property="og:image:alt" content="DevOps lab · student-management: Continuous delivery from a commit to a container, as a lab I led.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/devops-lab-en.jpg">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/",
-  "inLanguage": "en",
-  "dateModified": "2026-12-17",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "Mohamed Ben Naima",
-    "jobTitle": "Cybersecurity &amp; Cloud Engineering Student",
-    "url": "https://mohamed-ben-naima.netlify.app/",
-    "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
-    "email": "mailto:medbennaima2021@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)" },
-      { "@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)" }
-    ],
-    "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "Kubernetes", "Jenkins", "Network security", "pfSense", "Wazuh", "Spring Boot", ".NET"],
-    "knowsLanguage": ["ar", "fr", "en", "de"],
-    "sameAs": ["https://github.com/Mohamed-Ben-Naima", "https://www.linkedin.com/in/mohamed-ben-naima", "https://tryhackme.com/p/medbennaima2021"]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://mohamed-ben-naima.netlify.app/#website",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "name": "Mohamed Ben Naima",
+   "alternateName": "Mohamed Ben Naima portfolio",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "publisher": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mohamed-ben-naima.netlify.app/#person",
+   "name": "Mohamed Ben Naima",
+   "givenName": "Mohamed",
+   "familyName": "Ben Naima",
+   "jobTitle": "Cybersecurity & Cloud Engineering Student",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
+   "email": "mailto:medbennaima2021@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mahdia",
+    "addressCountry": "TN"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "ESPRIM Monastir (ESPRIT group)"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"
+    },
+    {
+     "@type": "HighSchool",
+     "name": "Lycée Tahar Sfar, Mahdia"
+    }
+   ],
+   "knowsAbout": [
+    "DevSecOps",
+    "Application security",
+    "Identity and access management",
+    "Keycloak",
+    "OAuth 2.0",
+    "Kubernetes",
+    "Jenkins",
+    "Network security",
+    "pfSense",
+    "Wazuh",
+    "Spring Boot",
+    ".NET"
+   ],
+   "knowsLanguage": [
+    "ar",
+    "fr",
+    "en",
+    "de"
+   ],
+   "sameAs": [
+    "https://github.com/Mohamed-Ben-Naima",
+    "https://www.linkedin.com/in/mohamed-ben-naima",
+    "https://tryhackme.com/p/medbennaima2021"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/#page",
+   "url": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/",
+   "name": "DevOps lab · student-management · Jenkins to Kubernetes pipeline",
+   "description": "Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#website"
+   },
+   "dateModified": "2026-12-17",
+   "breadcrumb": {
+    "@id": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/#breadcrumb"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://mohamed-ben-naima.netlify.app/assets/img/og/devops-lab-en.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "mainEntity": {
+    "@id": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/#project"
+   },
+   "author": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/#project",
+   "name": "DevOps lab · student-management",
+   "headline": "Continuous delivery from a commit to a container, as a lab I led.",
+   "description": "Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.",
+   "url": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/",
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/og/devops-lab-en.jpg",
+   "inLanguage": "en",
+   "keywords": "Spring Boot, MySQL, Jenkins, Docker, Nexus, Kubernetes",
+   "genre": "DevOps",
+   "contributor": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   },
+   "sameAs": [
+    "https://github.com/Mohamed-Ben-Naima/student-management"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mohamed Ben Naima",
+     "item": "https://mohamed-ben-naima.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://mohamed-ben-naima.netlify.app/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "DevOps lab · student-management",
+     "item": "https://mohamed-ben-naima.netlify.app/projects/devops-lab/"
+    }
+   ]
   }
+ ]
 }
 </script>
-<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Dental clinic website", "u": "/projects/dental-clinic/", "k": "Web"}]</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}]</script>
 </head>
 <body>
 <!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->

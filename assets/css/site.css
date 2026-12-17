@@ -776,7 +776,6 @@ dialog.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: c
 [data-vt="alfa-erp"] { view-transition-name: p-alfa-erp; }
 [data-vt="aurum"] { view-transition-name: p-aurum; }
 [data-vt="data-center"] { view-transition-name: p-data-center; }
-[data-vt="dental-clinic"] { view-transition-name: p-dental-clinic; }
 [data-vt="devops-lab"] { view-transition-name: p-devops-lab; }
 [data-vt="green-cloud"] { view-transition-name: p-green-cloud; }
 [data-vt="hermes"] { view-transition-name: p-hermes; }

@@ -10,10 +10,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{@robots}}
-<link rel="canonical" href="{{@url}}">
-<link rel="alternate" hreflang="en" href="{{@en-url}}">
-<link rel="alternate" hreflang="fr" href="{{@fr-url}}">
-<link rel="alternate" hreflang="x-default" href="{{@en-url}}">
+{{@head-links}}
+<link rel="me" href="https://github.com/Mohamed-Ben-Naima">
+<link rel="me" href="https://www.linkedin.com/in/mohamed-ben-naima">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -25,38 +24,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="{{@locale}}">
+<meta property="og:locale:alternate" content="{{fr_FR||en_US}}">
 <meta property="og:url" content="{{@url}}">
 <meta property="og:title" content="{{@title}}">
 <meta property="og:description" content="{{@description}}">
-<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og.jpg">
+<meta property="og:image" content="{{@og-image}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student||Mohamed Ben Naima, élève ingénieur cybersécurité, cloud et DevSecOps}}">
+<meta property="og:image:alt" content="{{@og-alt}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{@og-image}}">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "{{@url}}",
-  "inLanguage": "{{@lang}}",
-  "dateModified": "2026-12-17",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "Mohamed Ben Naima",
-    "jobTitle": "{{Cybersecurity &amp; Cloud Engineering Student||Élève ingénieur Cybersécurité &amp; Cloud}}",
-    "url": "https://mohamed-ben-naima.netlify.app/",
-    "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
-    "email": "mailto:medbennaima2021@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)" },
-      { "@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)" }
-    ],
-    "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "Kubernetes", "Jenkins", "Network security", "pfSense", "Wazuh", "Spring Boot", ".NET"],
-    "knowsLanguage": ["ar", "fr", "en", "de"],
-    "sameAs": ["https://github.com/Mohamed-Ben-Naima", "https://www.linkedin.com/in/mohamed-ben-naima", "https://tryhackme.com/p/medbennaima2021"]
-  }
-}
+{{@jsonld}}
 </script>
 <script type="application/json" id="site-data">{{@site-data}}</script>
 </head>
