@@ -196,9 +196,9 @@
     const light = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) <= 2;
     function start() { if (running || reduced.matches || light || document.hidden) return; running = true; requestAnimationFrame(step); }
     function stop() { running = false; }
-    build();
-    draw(false);
-    start();
+    // Start after the first screen has painted: the network is decoration, so it never competes with content.
+    const boot = () => { build(); draw(false); canvas.classList.add("is-on"); start(); };
+    if ("requestIdleCallback" in window) requestIdleCallback(boot, { timeout: 1500 }); else setTimeout(boot, 400);
     let rt;
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(false); }, 150); });
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));

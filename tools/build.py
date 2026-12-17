@@ -285,12 +285,51 @@ def person(lang: str) -> dict:
         "affiliation": {"@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)"},
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"},
                      {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}],
-        "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "OAuth 2.0",
-                       "Kubernetes", "Jenkins", "Network security", "pfSense", "Wazuh", "Spring Boot", ".NET"],
+        "description": ("Élève ingénieur tunisien en cybersécurité et cloud computing à l'ESPRIM (diplôme en juin 2027), "
+                        "co-développeur freelance d'Alfa ERP. Identité et accès, DevSecOps, sécurité réseau." if fr else
+                        "Tunisian engineering student in cybersecurity and cloud computing at ESPRIM (graduating June 2027) "
+                        "and freelance co-developer of Alfa ERP. Identity and access, DevSecOps, network security."),
+        "nationality": {"@type": "Country", "name": "Tunisie" if fr else "Tunisia"},
+        "homeLocation": {"@type": "Place", "name": "Mahdia, Tunisie" if fr else "Mahdia, Tunisia"},
+        "hasOccupation": {"@type": "Occupation", "name": "Développeur logiciel freelance" if fr else "Freelance software developer",
+                          "occupationLocation": {"@type": "Country", "name": "Tunisie" if fr else "Tunisia"}},
+        "hasCredential": [
+            {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree",
+             "name": "Licence en génie logiciel" if fr else "Bachelor's degree in software engineering",
+             "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"}},
+            {"@type": "EducationalOccupationalCredential", "credentialCategory": "high school diploma",
+             "name": "Baccalauréat mathématiques" if fr else "Baccalaureate in mathematics",
+             "recognizedBy": {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}}],
+        "seeks": {"@type": "Demand", "name": ("Stage de fin d'études (PFE) de 4 à 6 mois dès janvier 2027" if fr else
+                                              "4 to 6 month end-of-study internship (PFE) from January 2027")},
+        "knowsAbout": ["Cybersecurity", "Cloud security", "Cloud computing", "DevSecOps", "Application security",
+                       "Identity and access management", "Keycloak", "OAuth 2.0", "Multi-factor authentication",
+                       "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "Trivy", "SonarQube", "Prometheus", "Grafana",
+                       "Network security", "Network segmentation", "pfSense", "Wazuh", "SIEM", "GNS3",
+                       "Spring Boot", ".NET", "Model Context Protocol"],
         "knowsLanguage": ["ar", "fr", "en", "de"],
         "sameAs": ["https://github.com/Mohamed-Ben-Naima", "https://www.linkedin.com/in/mohamed-ben-naima",
                    "https://tryhackme.com/p/medbennaima2021"],
     }
+
+
+_DATES: dict[str, str] = {}
+
+
+def src_date(*paths: Path) -> str:
+    """Last commit date of the given sources; today if any of them has uncommitted changes."""
+    import subprocess
+    best = ""
+    for f in paths:
+        key = str(f)
+        if key not in _DATES:
+            rel = f.relative_to(ROOT).as_posix()
+            dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            day = TODAY if dirty else subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT,
+                                                     capture_output=True, text=True).stdout.strip() or TODAY
+            _DATES[key] = day
+        best = max(best, _DATES[key])
+    return best or TODAY
 
 
 def website() -> dict:
@@ -308,10 +347,14 @@ def jsonld(kind: str, lang: str, url: str, meta: dict, projects: list[dict], roo
     home = SITE + root + "/"
     page = {"@id": url + "#page", "url": url, "name": plain(meta.get("title_tag", meta.get("title", ""))),
             "description": plain(meta.get("description", "")), "inLanguage": lang,
-            "isPartOf": {"@id": SITE_ID}, "dateModified": TODAY}
+            "isPartOf": {"@id": SITE_ID}, "dateModified": meta.get("modified", TODAY)}
     graph: list[dict] = [website(), person(lang)]
     if kind == "home":
         graph.append({"@type": "ProfilePage", **page, "mainEntity": {"@id": PERSON_ID}, "about": {"@id": PERSON_ID}})
+    elif kind == "about":
+        graph.append({"@type": "AboutPage", **page, "mainEntity": {"@id": PERSON_ID}, "about": {"@id": PERSON_ID},
+                      "breadcrumb": {"@id": url + "#breadcrumb"}})
+        graph.append(crumbs([(NAME, home), (T("{{About||À propos}}"), url)], url))
     elif kind == "projects":
         graph.append({"@type": "CollectionPage", **page, "about": {"@id": PERSON_ID}, "breadcrumb": {"@id": url + "#breadcrumb"},
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(projects), "itemListElement": [
@@ -379,7 +422,7 @@ def llms_txt(projects: list[dict], writeups: list[dict]) -> str:
         "(ISIMa, 2021–2024); Engineering degree in Cybersecurity & Cloud Computing (ESPRIM, 2024–2027, expected June 2027).",
         "Languages: Arabic (native), French (fluent), English (professional), German (basic).", "",
         "## Contact", "",
-        f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
+        f"- [About Mohamed Ben Naima]({SITE}/about/)", f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
         "- [LinkedIn](https://www.linkedin.com/in/mohamed-ben-naima)", "- [GitHub](https://github.com/Mohamed-Ben-Naima)",
         f"- [CV in English (PDF)]({SITE}/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf)",
         f"- [CV en français (PDF)]({SITE}/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)",
@@ -388,9 +431,43 @@ def llms_txt(projects: list[dict], writeups: list[dict]) -> str:
         "## Featured projects", "", *[line(p) for p in feat], "",
         "## Other projects", "", *[line(p) for p in rest], "",
         "## Writeups", "", *[f"- [{plain(w['title'])}]({SITE}/writeups/{w['slug']}/): {plain(w.get('summary', ''))}" for w in writeups], "",
-        "## Optional", "",
+        "## Optional", "", f"- [Full text of every project page, for AI tools]({SITE}/llms-full.txt)",
         f"- [All projects, grouped by context]({SITE}/projects/)", f"- [Version française]({SITE}/fr/)", "",
     ])
+
+
+def text_of(fragment: str) -> str:
+    """Readable plain text from a page fragment: headings and list items on their own lines."""
+    t = re.sub(r"<(script|style|svg|figure|nav)\b.*?</\1>", "", fragment, flags=re.S)
+    t = re.sub(r"<x-[a-z]+\b[^>]*>", "", t)
+    t = re.sub(r"<h[23][^>]*>(.*?)</h[23]>", lambda m: "\n### " + plain(m.group(1)) + "\n", t, flags=re.S)
+    t = re.sub(r"<li[^>]*>", "\n- ", t)
+    t = re.sub(r"</(p|li|ul|ol|section|div)>", "\n", t)
+    t = plain(re.sub(r"<[^>]+>", " ", t).replace("\n", " \x00 ")).replace(" \x00 ", "\n").replace("\x00", "\n")
+    lines = [re.sub(r"[ \t]+", " ", x).strip() for x in t.split("\n")]
+    t = re.sub(r" +([,.;:!?)])(?=\s|$)", r"\1", "\n".join(lines))
+    t = re.sub(r"\n\n+(?=- )", "\n", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def llms_full(projects: list[dict], writeups: list[dict], about: str) -> str:
+    out = [f"# {NAME}: full profile and project pages", "",
+           f"> Source: {SITE}/ (every fact here is also on the site, and teammates' work is credited on each project).", "",
+           "## About", "", text_of(about), ""]
+    for p in projects:
+        out += [f"## {plain(p['title'])}", "", f"URL: {SITE}/projects/{p['slug']}/"]
+        for k, label in (("kind", "Area"), ("period", "Period"), ("role", "My role"), ("team", "Team"), ("context", "Context"), ("stack", "Stack")):
+            if p.get(k):
+                out.append(f"{label}: {plain(p[k])}")
+        out += ["", plain(p.get("summary", ""))]
+        for k in ("fact", "glance"):
+            v = p.get(k)
+            for x in (v if isinstance(v, list) else [v] if v else []):
+                out.append(f"- {plain(x)}")
+        out += ["", text_of(macros(p["body"])), ""]
+    for w in writeups:
+        out += [f"## Writeup: {plain(w['title'])}", "", f"URL: {SITE}/writeups/{w['slug']}/", "", text_of(w["body"]), ""]
+    return "\n".join(out) + "\n"
 
 
 # ---------------------------------------------------------------- pages
@@ -529,8 +606,8 @@ def cv_dialog() -> str:
   <div class="cvd-tabs" aria-label="{{{{CV versions||Versions du CV}}}}">{tabs}</div>
   <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="{{{{CV pages||Pages du CV}}}}"></div>
   <div class="cvd-foot">
-    <a class="btn btn--primary" data-cvd-dl download>{{{{Download the PDF||Télécharger le PDF}}}}<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
-    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="{{{{Open the PDF in a new tab||Ouvrir le PDF dans un onglet}}}}"><span class="cvd-open-txt">{{{{Open in a new tab||Ouvrir dans un onglet}}}}</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="btn btn--primary" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cvd-dl download>{{{{Download the PDF||Télécharger le PDF}}}}<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cvd-open target="_blank" rel="noopener" aria-label="{{{{Open the PDF in a new tab||Ouvrir le PDF dans un onglet}}}}"><span class="cvd-open-txt">{{{{Open in a new tab||Ouvrir dans un onglet}}}}</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
   </div>
 </dialog>"""
 
@@ -655,6 +732,7 @@ def render(layout: str, meta: dict, body: str, path: str, lang: str, extra: dict
         "description": meta.get("description", ""),
         "cur-projects": ' aria-current="page"' if meta.get("section") == "projects" else "",
         "cur-writeups": ' aria-current="page"' if meta.get("section") == "writeups" else "",
+        "cur-about": ' aria-current="page"' if meta.get("section") == "about" else "",
         "robots": ('<meta name="robots" content="noindex, follow">' if meta.get("noindex") else
                    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'),
         "og-image": meta.get("og-image", SITE + "/assets/img/og.jpg"),
@@ -708,6 +786,7 @@ def main() -> None:
     vt_css(slugs)
     urls: list[str] = []
     seo_checks: list[tuple[str, dict]] = []
+    lastmod: dict[str, str] = {}
     count = 0
     for lang in ("en", "fr"):
         root = "" if lang == "en" else "/fr"
@@ -719,22 +798,27 @@ def main() -> None:
         extra = {"site-data": site_data(projects, root, writeups), "writeups-list": "\n".join(wu_card(w, by_slug, root, lang) for w in writeups),
                  "nwu": str(len(writeups)), "featured": featured_html(projects, root),
                  "grid": grid_html(projects, root, lang), "nproj": str(len(projects)), "projects": projects}
-        for name, path in (("home", "/"), ("projects", "/projects/"), ("writeups", "/writeups/"), ("thanks", "/thanks/"), ("404", "/404.html")):
+        for name, path in (("home", "/"), ("about", "/about/"), ("projects", "/projects/"), ("writeups", "/writeups/"), ("thanks", "/thanks/"), ("404", "/404.html")):
             if name == "404" and lang == "fr":
                 continue
             meta, body = parse(pick(pre(pages[name], lang, len(projects)), lang))
             meta["kind"] = name
             meta["writeups"] = writeups
+            meta["modified"] = src_date(SRC / "pages" / f"{name}.html", *((SRC / "projects").glob("*.html") if name in ("home", "projects") else ()),
+                                        *((SRC / "writeups").glob("*.html") if name == "writeups" else ()))
+            lastmod[path] = max(lastmod.get(path, ""), meta["modified"])
             write(path, lang, render(raw_layout, meta, body, path, lang, extra))
             seo_checks.append((lang + path, meta))
             count += 1
-            if name in ("home", "projects", "writeups"):
+            if name in ("home", "about", "projects", "writeups"):
                 urls.append(path)
         for p in projects:
             path = f"/projects/{p['slug']}/"
             meta = {"title_tag": seo_title(p), "description": plain(p.get("seo_desc") or p.get("summary", "")),
                     "section": "projects", "kind": "project", "project": p, "og-image": og_image(p["slug"], lang),
-                    "og-alt": f"{plain(p['title'])}: {plain(p.get('tagline', ''))}"}
+                    "og-alt": f"{plain(p['title'])}: {plain(p.get('tagline', ''))}",
+                    "modified": src_date(SRC / "projects" / f"{p['slug']}.html")}
+            lastmod[path] = meta["modified"]
             seo_checks.append((lang + path, meta))
             write(path, lang, render(raw_layout, meta, project_page(p, projects, root, lang), path, lang, extra))
             count += 1
@@ -744,7 +828,9 @@ def main() -> None:
             path = f"/writeups/{w['slug']}/"
             meta = {"title_tag": f"{plain(w['title'])} · {NAME}" if len(plain(w['title'])) + len(NAME) + 3 <= TITLE_MAX else plain(w["title"]),
                     "description": plain(w.get("seo_desc") or w.get("summary", "")), "section": "writeups", "kind": "writeup",
-                    "writeup": w, "og-image": og_image(w["project"], lang), "og-alt": plain(w["title"])}
+                    "writeup": w, "og-image": og_image(w["project"], lang), "og-alt": plain(w["title"]),
+                    "modified": src_date(SRC / "writeups" / f"{w['slug']}.html")}
+            lastmod[path] = meta["modified"]
             seo_checks.append((lang + path, meta))
             write(path, lang, render(raw_layout, meta, writeup_page(w, writeups, by_slug, root, lang), path, lang, extra))
             count += 1
@@ -757,10 +843,12 @@ def main() -> None:
         alts = (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}{u}"/>'
                 f'<xhtml:link rel="alternate" hreflang="fr" href="{SITE}/fr{u}"/>')
         for loc in (SITE + u, SITE + "/fr" + u):
-            sm.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
+            sm.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod.get(u, TODAY)}</lastmod>{alts}</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
     (ROOT / "llms.txt").write_text(llms_txt(load_projects("en"), load_writeups("en")), encoding="utf-8", newline="\n")
+    about_en = parse(pick(pre(pages["about"], "en"), "en"))[1].replace("{{@root}}", "")
+    (ROOT / "llms-full.txt").write_text(llms_full(load_projects("en"), load_writeups("en"), about_en), encoding="utf-8", newline="\n")
     for where, m in seo_checks:
         if m.get("noindex"):
             continue

@@ -1,0 +1,550 @@
+# Mohamed Ben Naima: full profile and project pages
+
+> Source: https://mohamed-ben-naima.netlify.app/ (every fact here is also on the site, and teammates' work is credited on each project).
+
+## About
+
+Mohamed Ben Naima
+I'm a Tunisian engineering student in my final year of cybersecurity and cloud computing at ESPRIM, in Monastir, and I graduate in June 2027. I also co-develop Alfa ERP, an accounting product, as a freelancer. I'm looking for a 4 to 6 month end-of-study internship (PFE) from January 2027.
+
+Based in Mahdia, Tunisia
+
+Studies ESPRIM, Monastir
+
+Graduates June 2027
+
+Looking for A PFE from January 2027
+
+### What I work on
+
+Most of my work sits where software meets security: who can log in, what a pipeline lets through, and which machine can talk to which.
+- Identity and access. I own sign-in on MedLink, a healthcare portal for three clinics that is now in production: Keycloak behind a backend-for-frontend, so the browser never holds a token, with staff MFA and account lockout.
+- DevSecOps and cloud. On Hermes I owned the delivery stages of a 14-stage Jenkins pipeline: images pinned by digest, Kubernetes deploys, smoke tests and an automatic rollback.
+- Network security and SOC. I built the segmented GNS3 network and the Wazuh SOC of Sentinel, and the network, security and monitoring of Data Center Casablanca.
+- Secure backends. Spring Boot on Microtiss Confect ERP, .NET on Alfa ERP, where I built the MCP server that lets AI agents read the books and propose entries that an accountant approves.
+
+### Experience
+- Alfa Computers & Consulting, Mahdia · August 2026 to now · freelance co-developer of Alfa ERP, a .NET 10 accounting suite sold in Tunisia, Morocco, Algeria, France and Belgium.
+- Polymaille, Ksar Hellal · from July 2026 · engineering internship on Microtiss Confect ERP, as main contributor and owner of the Stock and Sales modules.
+- Alfa Computers, Mahdia · March to June 2024 · bachelor's final-project internship, where I built Hermes, an e-commerce platform, on my own.
+
+### Education
+- ESPRIM, Monastir (ESPRIT group) · 2024 to 2027 · engineering degree in cybersecurity and cloud computing, expected June 2027.
+- ISIMa, Mahdia · 2021 to 2024 · bachelor's degree in software engineering.
+- Lycée Tahar Sfar, Mahdia · 2021 · baccalaureate in mathematics.
+
+### What I'm looking for
+
+A 4 to 6 month PFE from January 2027, on site or remote, in cloud security, DevSecOps, application security or network security. I write and speak Arabic, French and English, and some German.
+
+The fastest way to reach me is the contact form. My CVs, including versions for cloud, DevSecOps, software engineering and network roles, are on the home page.
+
+### Elsewhere
+- GitHub
+- LinkedIn
+- TryHackMe
+
+### CV
+- CV in English (PDF)
+- CV in French (PDF)
+
+## Alfa ERP
+
+URL: https://mohamed-ben-naima.netlify.app/projects/alfa-erp/
+Area: Shipped software · AI
+Period: Aug 2026 – now
+My role: Co-developer, freelance
+Team: 2 developers
+Context: Alfa Computers & Consulting, Mahdia
+Stack: .NET 10, WPF, PostgreSQL, SQLite, EF Core, MCP, xUnit
+
+A .NET 10 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.
+- An MCP server with 19 tools, read-only at the database itself
+- Backups signed with HMAC-SHA256, checked before any restore
+- 175 of the project's 367 commits
+- Sold in Tunisia, Morocco, Algeria, France and Belgium
+- One binary: SQLite for small firms, PostgreSQL for larger ones
+- More than 2,300 automated tests gate every sprint
+
+### Overview
+
+Alfa ERP is a Windows desktop accounting and commercial suite, sold by Alfa Computers & Consulting to firms in Tunisia, Morocco, Algeria, France and Belgium. Accounting data is unforgiving: money is decimal, the Tunisian dinar has three decimals, and nothing reaches the books without a person signing off.
+
+I co-develop it as a freelancer with its lead developer, who set up the base architecture. The parts below are the ones I designed and own.
+
+### Architecture
+
+The ERP follows a clean architecture on .NET 10: a domain core, an application layer, an infrastructure layer on EF Core, and a WPF desktop client. The same binary runs on SQLite for small firms or PostgreSQL for larger ones. Next to it, the MCP server I built gives AI agents a narrow door into the data: it connects with a database role that can only read, and anything an agent wants to write goes into a separate proposal buffer.
+
+my part existing product
+
+### What I own
+- MCP server Any AI agent can read the chart of accounts, partners, entries and reports through 19 tools, on a connection that is read-only at the database itself.
+- Human in the loop The AI proposes an entry or a document; a chief accountant lists, corrects, approves or refuses it with a reason. An approved proposal enters the books once, even from two desks at the same time.
+- Signed backups Backup and restore for both editions, with an HMAC-SHA256 manifest checked by recomputation before any restore. The old dossier is always kept.
+- Access rights Module-level rights in the Sage style: a permissions matrix, an effective-rights screen, and a guard that never lets the last super-admin disappear.
+- Installer & licences The per-user installer and licence checks, with the installer's SHA-256 published on the download page.
+- Product website The public website with the demo video and downloads. Its code is public.
+
+### How we work
+
+Sprint gates run the real build and the whole test suite, and refuse a commit with a single warning or a red test. Acceptance testing once caught the MCP server ignoring its environment overrides; I fixed it and added the test that would have caught it.
+
+### The AI assistant, running
+
+Captured on 17 December 2026 on a demo dossier for an invented hardware shop. An agent sends an entry through the MCP server; it waits as a proposal until a person approves, corrects or refuses it.
+
+### Screens
+
+## Microtiss Confect ERP
+
+URL: https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/
+Area: Backend & AppSec
+Period: From July 2026
+My role: Main contributor; owner of Stock and Sales
+Team: 2 engineers
+Context: Engineering internship at Polymaille, Ksar Hellal
+Stack: Spring Boot, Spring Modulith, Java, Angular, Keycloak, MySQL, Redis, Jenkins
+
+One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.
+- 6 modules, boundaries enforced at build time, 15 domain events
+- OWASP Top 10 review of 575 endpoints: 8 critical, 14 high
+- 28 month-start deadlocks removed
+- About 545 commits, roughly 85% of the project
+- Shared by warehouse, production and finance teams, each with its own rights
+
+### Overview
+
+Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I became the main contributor to the ERP that replaces them, and I kept working on it after the internship ended.
+
+### Architecture
+
+It is a modular monolith on Spring Boot and Spring Modulith. Each business area is a module with its own package, and a boundary test fails the build if one module reaches into another's internals. Modules talk through 15 domain events instead of calling each other. Keycloak issues the tokens and the API checks them as an OAuth2 resource server; the Angular frontend works on the same rights.
+
+my modules teammate or shared
+
+### What I built
+- Stock Lots, movements, reservations, warehouses and locations, and a live stock dashboard.
+- Sales Quotes, orders, delivery notes, invoices, credit notes and payments, with amounts in millimes so rounding never creates money.
+- Production Taken over later: bills of materials, work orders, MRP planning and quality control.
+- Fixed a transaction bug where six listeners meant stock never moved while the audit log said OK, and made event consumers idempotent.
+- Removed 28 month-start deadlocks. Closed double-billing and overpayment races with row locks; a double click is recorded once.
+
+### Security review
+
+I reviewed all 575 endpoints against the OWASP Top 10. AI agents worked through them in parallel, and I checked every finding by hand before it counted. The result was 8 critical and 14 high findings, turned into a remediation roadmap. I fixed two of them myself: the refresh token moved into an HttpOnly cookie, and an anonymous user endpoint was closed.
+
+### Screens
+
+## Hermes
+
+URL: https://mohamed-ben-naima.netlify.app/projects/hermes/
+Area: DevSecOps
+Period: Mar 2024 – Nov 2026
+My role: Product: alone. Pipeline: owner of delivery
+Team: Solo, then 3 for the DevSecOps pipeline
+Context: Bachelor's final project at Alfa Computers, then an ESPRIM DevSecOps project
+Stack: React, Node.js, Express, MongoDB, Jenkins, SonarQube, Trivy, Nexus, Docker, Kubernetes, Prometheus, Grafana
+
+An e-commerce platform I built alone in 2024, then put behind a 14-stage DevSecOps pipeline with two teammates. I owned the delivery stages.
+- All 14 stages green in 6.6 minutes, deployed by image digest
+- SonarQube: 40 bugs and 4 vulnerabilities down to zero
+- Trivy blocked a push that carried 9 fixable high and critical CVEs
+- Storefront and admin in English, French and Arabic
+- 82 unit tests and 108 integration tests
+- 32 of 32 requests answered HTTP 200 during a broken release, thanks to the rollback
+
+### Overview
+
+Hermes started in 2024 as my bachelor's final project, during my internship at Alfa Computers: a React storefront and admin in English, French and Arabic, an Express and MongoDB API, carts, promo codes and PDF invoices. I built it alone and it worked, but every release was a leap of faith. Nothing stopped me from shipping a leaked secret, a broken test or a vulnerable base image.
+
+In 2026, at ESPRIM, two teammates and I put it behind a DevSecOps pipeline where every gate can stop a release.
+
+### Architecture
+
+The product is a React and Vite frontend talking to an Express API backed by MongoDB. Before the pipeline, I hardened it: fixed an IDOR on orders, made stock reservation atomic with rollback, added Helmet, rate limits, Joi validation and caching.
+
+my part teammates
+
+One teammate owned Jenkins as code, the test stages and the SonarQube gate; the other owned observability and the security scans. I owned delivery: publishing to Nexus, building and pushing the images, the Kubernetes deployment and the live server.
+
+### Main modules
+- Storefront Catalogue, product pages, cart and checkout, in three languages with right-to-left Arabic.
+- Admin back office Products, stock, orders, promo codes and PDF invoices.
+- Release delivery Write-once releases in Nexus: republishing is refused and anonymous reads get a 401.
+- Kubernetes deploy Deploys pinned by image digest, NetworkPolicies, smoke tests and automatic rollback.
+- Quality gates Gitleaks, unit and integration tests, SonarQube with a custom gate: a failing test stops the run.
+- Scans & monitoring Dependency-Check, Trivy before the push, CycloneDX SBOMs, Prometheus alerts that e-mail and resolve.
+
+### Results
+- Final run: all 14 stages green in 6.6 minutes, and the pods run exactly the pushed digests.
+- SonarQube went from 40 bugs, 4 vulnerabilities and 33 code smells to zero. Dependency-Check: 424 dependencies, none blocking.
+- When Trivy found 9 fixable high and critical CVEs in an outdated base image, the push and the deploy were skipped.
+- Two releases hit start-up races at deploy. I wrote them up as incidents and fixed both.
+
+Next, I'd sign images with cosign, verify them at admission, and move from Minikube to a managed cluster with Terraform.
+
+### From the pipeline
+
+From the pipeline's own evidence runs, 26 and 27 November 2026. My teammates built the quality gate, the scans and the alerting; the deploy, the smoke tests and the rollback are mine.
+
+### Screens
+
+## Tea & Hive
+
+URL: https://mohamed-ben-naima.netlify.app/projects/tea-and-hive/
+Area: Backend
+Period: Summer 2025
+My role: Backend developer
+Context: Internship at Alfa Computers, Mahdia
+Stack: FastAPI, Python, React Native, Expo
+
+The FastAPI backend of a trading-community platform, with authenticated REST endpoints, plus the login flow of its React Native app.
+
+### Overview
+
+Tea & Hive is a platform for a trading community, with a web client and a React Native app. During my 2025 summer internship I built its backend in FastAPI: REST endpoints behind JWT and OAuth2, documented with OpenAPI and Swagger, and covered by Postman test suites. I also wrote the sign-in flow of the mobile app. The backend was live on Render three weeks after I started.
+
+my part team
+
+## SafeNest
+
+URL: https://mohamed-ben-naima.netlify.app/projects/safenest/
+Area: Mobile & IoT
+Period: Summer 2024
+My role: Team lead
+Team: 3: two mobile developers, one IoT
+Context: Internship at Alfa Computers, Mahdia
+Stack: React Native, Expo, Node.js, Express, MongoDB
+
+A smart-home app that streams live Arduino sensor data to the phone and controls devices. I led a team of three.
+
+### Overview
+
+SafeNest shows what is happening at home on the phone: sensor readings from an Arduino arrive live, and devices can be switched from the app. My first internship at Alfa Computers was also my first time leading people: two mobile developers and one IoT developer. I split the work, kept the API contract between the app and the hardware stable, and built the Express and MongoDB API with JWT sign-in.
+
+my part team
+
+## MedLink
+
+URL: https://mohamed-ben-naima.netlify.app/projects/medlink/
+Area: Identity & AppSec
+Period: Oct 2026 – now
+My role: Owner of identity and authentication
+Team: 6 students, Scrum
+Context: ESPRIM team project, now in production
+Stack: Spring Boot, Java, Keycloak, PostgreSQL, MinIO, React, GitHub Actions, Terraform, Prometheus
+
+A healthcare portal for three clinics, in production. I own the login: a backend-for-frontend, so the browser never holds a token.
+- The browser only ever holds an HttpOnly cookie and an XSRF token
+- TOTP MFA for staff, lock after 5 failed logins
+- 259 commits, 2nd of 6 contributors
+- In production since 26 November 2026, release 1.3.0
+- 259 commits, second of six contributors
+- Main author of the architecture document
+
+### Overview
+
+Patients, practitioners and reception staff across three clinics share one portal: appointments, agendas, medical reports and documents. With health data, a stolen token, a guessable account or a session left open on a reception desk would expose patient records.
+
+We are six students working in Scrum. My job is everything between the login screen and a valid session: authentication, sessions, MFA and account protection.
+
+### Architecture
+
+MedLink uses a backend-for-frontend design. Keycloak owns identity, but the browser never talks to it: the Spring Boot API is the only component that does, server to server. The browser gets a session cookie (HttpOnly, SameSite=Strict, Secure) and an XSRF token, so there is no access token in JavaScript for an XSS to steal. We wrote that choice down as ADR 0001, with the options we turned down.
+
+my part team
+
+Medical documents are encrypted before they reach MinIO. Prometheus scrapes the API on a separate management port, and the access rules map to ISO 27001 controls in the architecture document, which I wrote most of.
+
+### Main modules
+- Login & sessions The BFF flow, the session cookie, a 15-minute idle timeout on both sides. The API refuses an old session whatever Keycloak says.
+- Staff MFA TOTP (RFC 6238) with secrets encrypted in AES-256-GCM, and one-time enrolment links sent by e-mail.
+- Account protection A 15-minute lock after the 5th failed login, password history, and sign-up that never reveals whether an e-mail exists.
+- Rate limits & audit Limits stored in PostgreSQL so every API instance shares them; failures, lockouts and account changes are logged.
+- Appointments & agenda Booking, practitioner slots and the weekly agenda.
+- Reports & statistics Medical reports, documents and the clinic dashboards.
+
+### Security decisions
+- In code review I found that an account holding two roles could see across both. Login now fails closed for dual-role accounts.
+- Every change landed test-first: a red test, then the fix, with Testcontainers running a real Keycloak and PostgreSQL.
+- API documentation is switched off in staging and production, and a test proves it stays off.
+- I contributed to the CI the team built together: CodeQL, OWASP Dependency-Check, Trivy, Gitleaks and OWASP ZAP, signed images with an SBOM attestation, Terraform environments.
+
+### From the pipeline
+
+Captured from the public repository on 17 December 2026. The pipeline is team work; sign-in and staff MFA are my part of the code.
+
+### Screens
+
+## Sentinel
+
+URL: https://mohamed-ben-naima.netlify.app/projects/sentinel/
+Area: Network security & SOC
+Period: Spring 2026
+My role: The whole GNS3 infrastructure and the SOC
+Team: 5 students
+Context: ESPRIM · nominated at ESPRIT's Projects Ball 2026
+Stack: pfSense, Cisco NX-OS, Wazuh, Grafana, Prometheus, Loki, OpenStack, Docker, Linux
+
+A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.
+- Two pfSense firewalls in depth around four VLAN zones
+- SIEM restored: 4 of 4 Wazuh agents reporting again
+- Bastion host, BIND9 DNS, hardened SSH
+- Nominated at ESPRIT's Projects Ball 2026
+- I wrote the SIEM restoration up as a technical supplement
+- I also wrote the OpenStack redesign document
+
+### Overview
+
+Sentinel is a secured banking platform built by five students. The application side is seven Spring Boot services and an Angular app; underneath sits a private infrastructure that has to behave like a bank's: segmented, filtered, watched.
+
+I built all of that infrastructure in GNS3, set up the SOC, deployed the team's Docker images and did the final integration. A teammate wrote the services and their CI; another built the OpenStack image and VM; the others handled tests and the report.
+
+### Architecture
+
+The network has four security zones. An external pfSense guards the perimeter and the DMZ; an internal pfSense filters east-west traffic and protects the application zone. A Cisco NX-OSv core switch routes between the VLANs. The DMZ holds the bastion and BIND9 DNS; the application zone runs the Docker host; the data zone holds MySQL; the management zone holds the SOC.
+
+built by me team's services, deployed by me
+
+### Main modules
+- Segmentation Four VLAN tiers, inter-VLAN routing on the core switch, and the firewall rules between every pair of zones.
+- Access & naming A bastion SSH host, SSH hardened to SSHv2 and RSA-2048, BIND9 DNS zones, DHCP and NAT.
+- SOC Wazuh manager and agents, Filebeat, Prometheus, Grafana and Loki, plus Shuffle for automated response.
+- Integration The team's Spring Boot services and Angular app, deployed as Docker images in the application zone.
+- Private cloud An OpenStack (MicroStack) golden image and VM, built by a teammate. I wrote the redesign document for the next version.
+- Services & CI Seven Spring Boot services, one Angular app, their Dockerfiles and GitLab CI, written by a teammate.
+
+### What I had to fix
+- The application zone was unreachable: the core switch had no VLAN 20 interface and the static routes were missing. I added both and completed the DNS zones.
+- The SIEM went silent. Spanning tree was suspending the host ports, and Filebeat 8 refused the OpenSearch-based indexer. Edge port types fixed the first, the OSS build of Filebeat the second, and all four Wazuh agents came back.
+- I wrote the restoration up as a technical supplement, so the next team doesn't lose a day to the same faults.
+
+### Screens
+
+## Data Center Casablanca
+
+URL: https://mohamed-ben-naima.netlify.app/projects/data-center/
+Area: Network & infrastructure
+Period: Sep – Nov 2026
+My role: Main contributor: network, security, monitoring, 3D
+Team: ESPRIM team · 113 of 117 commits
+Context: ESPRIM 5th-year project, defended November 2026
+Stack: Cisco IOS, pfSense, Python, Grafana, Linux
+
+A Tier III data-center campus, designed end to end: a 32-node network lab, a pfSense HA pair, configs generated from one inventory, and 105 of 107 checks passing.
+- 32 network nodes and 14 servers in the lab
+- 105 of 107 verification checks passing
+- Every design choice recorded as an ADR
+
+### Overview
+
+The brief: design a data-center campus in Casablanca to TIA-942 Rated-3. The site, the power, the buildings, the network and the services, and proof that it survives the failures it was designed for. I was the main contributor, with 113 of the project's 117 commits.
+
+### Architecture
+
+The network has three layers. Edge routers speak eBGP to two ISPs, with local preference and prepending to choose the path. The core runs OSPF and HSRP, tuned to 1 s / 3 s so it stops flapping, with Rapid PVST+ roots aligned on the HSRP active routers and LACP bundles down to the leaves. A pfSense pair with CARP and pfsync sits in front of the servers.
+
+my part team
+
+### Main modules
+- Infrastructure as code One YAML inventory, and Python generators that produce the device configs, firewall rules, topology, server deployment and monitoring.
+- Security Default deny, a DMZ, a management VRF, a bastion behind TOTP MFA and a written access matrix.
+- Monitoring & backups Zabbix over SNMPv3 and Grafana: the alarm fires within 10 seconds of a power-path failure. TrueNAS snapshots restore with a SHA-256 check.
+- The campus in 3D Modelled in Blender with photoreal Cycles renders and a 34-second drone fly-through, plus a scripted pipeline that edits the demo video.
+
+### Decisions & results
+
+Tier III over Tier IV for cost, two high-voltage feeds, three buildings: each choice is an ADR with the option we turned down. The verification guide has 107 checks and 105 pass. The failover scenarios beyond those checks were planned but not all run, and the report says so.
+
+### Gallery
+
+## Green Cloud
+
+URL: https://mohamed-ben-naima.netlify.app/projects/green-cloud/
+Area: Cloud & FinOps
+Period: Dec 2026
+Team: ESPRIM team
+Context: Sustainable-development course, ESPRIM
+Stack: AWS, Python
+
+The same shop on two AWS designs, priced in euros and in CO2: €621 a month for classic IaaS, €297 for a sober cloud-native one.
+- Classic IaaS: €621 a month, 48.4 kgCO2e a year
+- Cloud-native: €297 a month, 8.3 kgCO2e a year
+
+### The question
+
+Same e-commerce workload, two AWS designs in the Paris region at on-demand prices: classic IaaS on virtual machines, and a sober cloud-native one. Which is cheaper, which emits less, and what does it take to get there?
+
+### The two designs
+
+### Results
+- Classic IaaS: €621 a month and 48.4 kgCO2e a year. Right-sized, it drops to €334.
+- Cloud-native with five green practices: €297 a month and 8.3 kgCO2e a year.
+- Recommendation: right-size the IaaS first, then migrate after a load test, with peak sizing modelled for a Black Friday day.
+
+## DevOps lab · student-management
+
+URL: https://mohamed-ben-naima.netlify.app/projects/devops-lab/
+Area: DevOps
+Period: Oct 2026
+My role: Team lead
+Team: ESPRIM lab group
+Context: ESPRIM DevOps course
+Stack: Spring Boot, MySQL, Jenkins, Docker, Nexus, Kubernetes
+
+Coursework I led: a Spring Boot app shipped by a Jenkins pipeline to Docker Hub, then through Nexus and onto Kubernetes.
+
+### Overview
+
+A small Spring Boot 3.2 application backed by MySQL, used as the subject of the DevOps course labs. The labs were about delivery: every commit goes through a five-stage Jenkins pipeline that builds and tests it in a Maven container, then builds an image and pushes it to Docker Hub. The later labs added Nexus for artefacts and a Kubernetes deployment. I led our group through them.
+
+## MiraviaSpace
+
+URL: https://mohamed-ben-naima.netlify.app/projects/miraviaspace/
+Area: Full-stack
+Period: 2025
+My role: Owner of the whole client side
+Team: 6 students
+Context: ESPRIT Projects Ball 2025: 2nd place
+Stack: Symfony, JavaFX, Oracle
+
+A travel and social platform built by six students, runner-up at ESPRIT's Projects Ball 2025. I owned the whole client side.
+
+### Overview
+
+MiraviaSpace lets travellers search flights, hotels, cars and offers, and book local-immersion experiences, with an in-house chatbot to help. It has a Symfony web app and a JavaFX desktop client on an Oracle database.
+
+I owned the entire client side: account creation and login, the client dashboard, search across flights, hotels, cars and offers, and the local-immersion flows. The project finished second at ESPRIT's Projects Ball 2025.
+
+## Aurum
+
+URL: https://mohamed-ben-naima.netlify.app/projects/aurum/
+Area: Applied cryptography
+Period: Sep 2026
+My role: Solo
+Stack: JavaScript, Web Crypto, HTML & CSS
+
+A personal finance ledger in one offline HTML file: AES-256-GCM encryption, a key that can't be extracted, and a CSP that lets no request leave.
+
+### The idea
+
+Track where money comes from, where it goes and whether the month is on pace, without handing the data to anyone. It is one file you open with a double-click, and it never talks to a server.
+
+### Security decisions
+- AES-256-GCM with a fresh IV on every save. The key comes from PBKDF2-SHA256 at 600,000 iterations with a 16-byte salt, and it can't be extracted.
+- A Content-Security-Policy of default-src 'none': the one script and style are pinned by hash, and no network call can leave.
+- Atomic writes, auto-lock, a growing pause after wrong passcodes, and a lock when another tab changes the file. CSV export is protected against formula injection.
+
+## HQ
+
+URL: https://mohamed-ben-naima.netlify.app/projects/hq/
+Area: AI agents
+Period: Nov 2026
+My role: Solo
+Stack: TypeScript, Node.js, Fastify, SQLite
+
+A local app that runs a 33-agent company on Claude Code, with an approval inbox so nothing leaves my PC without my click.
+
+### What it is
+
+33 agents on Claude Code, organised as a CEO and eight departments, each with a lead and three specialists. I talk only to the CEO. Work moves down and up the org chart as tasks on a shared board, with per-project budgets, and the agents live in a pixel-art office you can watch.
+
+### Safety design
+- An approval inbox: e-mails, posts, proposals and deployments stop there with the CEO's recommendation.
+- Agents run with a stripped environment and no credentials. Outbound shell commands are blocked by a denylist, and the README says plainly that a denylist is not airtight.
+- A localhost-only API that checks the origin of every request. The pentester role writes plans and reports, never exploits.
+
+## Writeup: Why our SIEM showed nothing: two faults on two layers
+
+URL: https://mohamed-ben-naima.netlify.app/writeups/silent-siem/
+
+### The symptom
+
+Sentinel is a banking platform built by five students. I owned the network and the SOC: a Wazuh manager, indexer and dashboard on one machine in the management VLAN, and Wazuh agents on the hosts in the application, data and management zones, with pfSense routing between them.
+
+Everything was installed and every service said it was running, yet the Security Events dashboard was empty. A SIEM that shows nothing looks exactly like a network where nothing happens, which is why this kind of failure is dangerous.
+
+An alert travels through five hops: the host, the agent, the manager, the shipper (Filebeat), the indexer. I checked them from the end of the chain backwards.
+
+### Fault 1: the shipper refused the indexer
+
+The indexer had no wazuh-alerts index at all, so alerts were dying between the manager and the indexer. Filebeat's log showed an invalid_index_name_exception on a _license endpoint.
+
+The installed Filebeat was version 8.11.1. From version 8, Elastic's own build checks that it is talking to a genuine Elasticsearch cluster. The Wazuh indexer is built on OpenSearch, a fork of Elasticsearch 7.10.2, so Filebeat 8 refused to send it anything.
+
+The fix was to match versions instead of fighting the check: remove 8.11.1 and install the open-source build of Filebeat 7.10.2, keeping the existing configuration with its certificate paths and the Wazuh index template.
+
+# remove the incompatible shipper, install the OSS build
+sudo apt-get remove filebeat
+sudo dpkg -i filebeat-oss-7.10.2-amd64.deb
+# then prove each hop
+sudo filebeat test output # talk to server... OK
+curl -k -u admin https://127.0.0.1:9200/_cat/indices?v | grep wazuh-alerts
+To prove it end to end, I failed six logins on purpose on a monitored host and watched the authentication failures reach the dashboard. Alerts were indexed again, but only two of the planned nodes were reporting: the manager itself and the DNS server.
+
+### Fault 2: switch ports suspended by spanning tree
+
+The other agents never reached the manager. On the cloud host, the network interface counters showed RX: 0: the machine was receiving nothing at all, so the problem sat below Wazuh entirely.
+
+On the Cisco NX-OS access switches, spanning tree had put the host-facing ports into a suspended state. To the switch, a port with a server behind it looked like a possible loop. I declared every host port as an edge port, kept BPDU guard on so a real loop would still shut the port, fixed the 802.1Q trunks on the core switch for the three VLANs, and saved the configuration so it would survive a reboot.
+
+interface Ethernet2/1
+switchport mode access
+switchport access vlan 99
+spanning-tree port type edge
+spanning-tree bpduguard enable
+copy running-config startup-config
+Two smaller faults appeared once traffic flowed. The manager's internal database daemon, wazuh-db, had crashed and refused connections, which an ordered restart of the stack fixed. The agents still held stale registration keys from earlier attempts, so I removed them and enrolled each agent again.
+
+### Result
+- All four agents active: the manager, the cloud host, the database server and the Docker host, across three VLANs.
+- Alerts indexed daily and visible on the dashboard, checked with a deliberate login failure.
+- Both fixes written up as a technical supplement with the commands and the checks, so the next team doesn't lose a day to the same faults.
+
+### What I'd do differently
+
+Check the lower layer first. I started from the application because the error was in a log. The interface counters would have shown the second fault in one command. A quick pass from layer 2 upward is now my first step when a pipeline goes quiet.
+
+Pin versions to the vendor's compatibility list before installing. The Filebeat fault was decided the moment the latest version was installed by default.
+
+Automate the checks and the hardening. The verification steps belong in a script that runs after every change, the same package versions should be pushed to every node by a tool like Ansible, and the default passwords of the Wazuh API and indexer should be changed on day one, not listed as a later step as they were in our report.
+
+## Writeup: Keeping tokens out of the browser: MedLink's login
+
+URL: https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/
+
+### The question
+
+MedLink is a portal for three clinics: patients, practitioners and administrative staff, built by a team of six. I own identity and authentication. The first design question was simple to ask: where do the tokens live?
+
+In a typical single-page app, the browser receives the access and refresh tokens and keeps them in memory or storage. Any script that runs in the page, including one injected through a cross-site scripting bug, can read them and replay them from elsewhere. For medical records, I didn't want the browser to hold anything worth stealing.
+
+### The design: a backend-for-frontend
+
+my part shared or configured
+
+The API is the only component that talks to Keycloak. A login goes like this:
+- The browser first asks for a CSRF token, then sends the email and password to the API.
+- The API checks the CSRF token and a per-IP rate limit (429 past the limit), then calls Keycloak server to server as a confidential client.
+- Keycloak applies the lockout (5 failures, 15 minutes) and the password check. The API verifies the returned tokens (signature, issuer, authorised party) and stores them in a new server session.
+- The browser gets back the user and an HttpOnly, SameSite=Strict session cookie, marked Secure in staging and production. That cookie is its only credential.
+
+A wrong email and a wrong password get the same answer, so the login doesn't reveal who has an account; registration follows the same rule. Sessions end after 15 idle minutes. While a session lives, the API renews the 5-minute access token itself, and if Keycloak refuses (account disabled, password reset), the session ends on the next call.
+
+### A second factor for staff
+
+Practitioners and staff see other people's medical data, so they need more than a password. I built TOTP (RFC 6238): the first time, the API mails a 30-minute enrolment link to the account's own address, which leads to a QR code for an authenticator app. The secret is stored encrypted with AES-256-GCM, each code works once, and five wrong codes lock the code step for 15 minutes and end the Keycloak session. Neither the secret nor the codes are ever logged.
+
+### What it costs
+
+State on the server. Tokens in a server session mean the API is no longer stateless. That's why the rate limits are counted in PostgreSQL, which we already ran, instead of an in-memory map that would be wrong as soon as a second instance started. Sessions themselves will need a shared store before we scale out; it's listed as a known gap.
+
+The password grant. The team had a hard rule: the frontend never talks to Keycloak and never shows a Keycloak page. The only standard way to log in under that rule is the OAuth password grant, and the current OAuth security best practice (RFC 9700) says it must not be used; OAuth 2.1 removes it. A teammate wrote the decision record with the options. The code owner and I chose to keep the grant as a consciously accepted exception, and wrote down what that obliged us to build: per-IP rate limits on every public endpoint, staff MFA, a hardened cookie, API docs off in production, no default database password and least-privilege accounts.
+
+### What I'd do differently
+
+I'd challenge the "no Keycloak page" rule earlier. With Authorization Code and PKCE, the same backend-for-frontend would still keep tokens out of the browser, and the API would never see a password. The exception made sense for our deadline, but it moved work onto us that Keycloak already does well.
+
+I'd also write the access matrix first. A code review found that an account holding two MedLink roles could reach data meant for only one of them. I closed it by refusing any login with more than one role, but a test listing every role against every route, written before the endpoints, would have caught it earlier.
+

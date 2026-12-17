@@ -92,13 +92,19 @@ for passwords, tokens, client data and real personal data, and blur anything lik
 - A title and description per page. Each project sets `seo:` (a few words that say what it is) and, when its
   summary runs past 160 characters, `seo_desc:`. The build warns when a title passes 70 characters or a
   description falls outside 70 to 160.
-- Structured data (JSON-LD): `WebSite` and `Person` everywhere, plus `ProfilePage` on the home page,
+- Structured data (JSON-LD): `WebSite` and `Person` everywhere, plus `ProfilePage` on the home page, `AboutPage` on
+  `/about/` (the page that answers searches for the name and the role),
   `CollectionPage` with an `ItemList` on the projects page, and `WebPage`, `CreativeWork` and a
   `BreadcrumbList` on each project. Check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results)
   or the [Schema validator](https://validator.schema.org/).
 - `canonical` and `hreflang` (English, French, `x-default`) on indexable pages, `noindex` on the thanks and 404 pages,
-  and `sitemap.xml` with both languages.
-- `llms.txt`: a plain summary of the site for AI assistants.
+  and `sitemap.xml` with both languages. Each URL's `lastmod` and `dateModified` is the last commit date of its source
+  file (today when the file has uncommitted changes), so search engines can trust it.
+- `llms.txt`: a plain summary of the site for AI assistants. `llms-full.txt`: the About page and every project and
+  writeup as plain text, generated from the same sources.
+- `robots.txt` allows everything and names the AI search crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+  Google-Extended and others) explicitly. `rel="me"` links in the head and on `/about/` tie the site to GitHub,
+  LinkedIn and TryHackMe; keep the same name and title on those profiles.
 
 Link previews (LinkedIn, WhatsApp, Slack, X) use `assets/img/og.jpg` for the home and project list, and one card per
 project and language in `assets/img/og/`. After adding or renaming a project, run:
