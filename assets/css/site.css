@@ -358,19 +358,32 @@ a.cert span { color: var(--pass); }
 .awards span { font-size: .8438rem; color: var(--muted); }
 
 /* ---------- contact & form ---------- */
-.contact-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
-.contact-copy { display: grid; gap: 22px; }
+/* Contact: pitch and availability, then the form (the main action), then direct channels, then the CVs.
+   Desktop puts the form in its own column beside the first two; phones read it top to bottom in that order. */
+.contact-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-areas: "head form" "direct form" "cv cv"; column-gap: clamp(32px, 5vw, 72px); row-gap: clamp(28px, 4vw, 44px); align-items: start; }
+.contact-head { grid-area: head; display: grid; gap: 20px; }
+.contact-grid > .form-card { grid-area: form; align-self: stretch; display: flex; flex-direction: column; }
+.contact-direct { grid-area: direct; display: grid; gap: 12px; align-self: end; }
+.cv-band { grid-area: cv; display: grid; gap: 18px; padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid var(--line); }
+.avail { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 4px 0 0; border: 1px solid var(--line); border-radius: 14px; background: rgba(15, 19, 25, .7); overflow: hidden; }
+.avail div { display: grid; gap: 6px; padding: 14px 16px; }
+.avail div:nth-child(odd) { border-right: 1px solid var(--line); }
+.avail div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.avail dt { font: 500 .6875rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.avail dd { margin: 0; color: var(--ink); font-weight: 500; font-size: .9688rem; }
+.contact-kicker { font: 500 .75rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .contact .h2 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); }
-.me { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); width: fit-content; }
-.me img { width: 64px; height: 80px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line-2); }
+.me { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.me img { width: 52px; height: 64px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line-2); }
 .me div { display: grid; gap: 4px; padding-right: 8px; }
 .me b { color: var(--ink); font-weight: 600; }
 .me span:not(.status):not(.dot) { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--muted); }
 .me svg { width: 14px; height: 14px; }
-.channels { display: grid; gap: 8px; }
-.channel { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 10px 16px 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(15, 19, 25, .85); text-align: left; transition: border-color .2s, transform .25s var(--ease-out), background .2s; }
+.channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr)); gap: 8px; }
+.channel-wide { grid-column: 1 / -1; }
+.channel { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 58px; padding: 9px 14px 9px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(15, 19, 25, .85); text-align: left; transition: border-color .2s, transform .25s var(--ease-out), background .2s; }
 @media (hover: hover) { .channel:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateY(-2px); } }
-.channel-ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line-2); }
+.channel-ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line-2); }
 .channel-ico img, .channel-ico svg { width: 20px; height: 20px; }
 .channel b { display: block; color: var(--ink); font-weight: 500; font-size: .9375rem; }
 .channel > span:not(.channel-ico) { min-width: 0; }
@@ -382,7 +395,9 @@ a.cert span { color: var(--pass); }
 .form-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 400 .8125rem/1 var(--mono); color: var(--muted); }
 .form-bar .enc { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--pass); }
 .form-bar .enc svg { width: 13px; height: 13px; }
-.cform { display: grid; gap: 18px; padding: clamp(20px, 3vw, 30px); }
+.cform { display: flex; flex-direction: column; gap: 18px; flex: 1; padding: clamp(20px, 3vw, 30px); }
+.cform .field--msg { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.cform .field--msg textarea { flex: 1; min-height: 150px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: grid; gap: 8px; }
 .field label, .field legend { font: 500 .78rem/1 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; padding: 0; }
@@ -746,7 +761,9 @@ dialog.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: c
   .header-actions .btn { display: none; }
   .bento { grid-template-columns: 1fr; }
   .feat--1, .feat--2, .feat--3, .feat--4, .feat--5 { grid-column: auto; }
-  .rec, .contact-grid { grid-template-columns: 1fr; }
+  .rec { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "form" "direct" "cv"; }
+  .contact-direct { align-self: auto; }
   .about-grid { grid-template-columns: 1fr; }
   .badge { width: min(360px, 100%); margin-inline: auto; }
   .pgrid--one .pcard { grid-template-columns: 1fr; }
@@ -785,6 +802,7 @@ dialog.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: c
   .form-foot .btn { width: 100%; }
   .media--hero { aspect-ratio: 4 / 3; }
   .me { width: 100%; }
+  .avail dd { font-size: .9375rem; }
 }
 
 /* ---------- motion preferences ---------- */
@@ -817,7 +835,13 @@ h1, h2, h3, .h1, .h2 { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 
 /* ---------- CV shelf (contact) ---------- */
+.cv-band-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.cv-band-head h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.02em; }
+.cv-band-head p { color: var(--muted); font-size: .9375rem; }
+.cv-list { list-style: none; margin: 0; padding: 0; }
+.cv-band .cv-shelf-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cv-shelf-wrap { display: grid; gap: 10px; margin-top: 4px; }
+.cv-band .cv-shelf-wrap { margin: 0; }
 .cv-shelf-label { font: 500 .75rem/1.4 var(--mono); color: var(--muted); }
 .cv-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .cv-card { display: grid; gap: 3px; align-content: start; padding: 8px 8px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color .2s, transform .2s var(--ease-out); }
@@ -834,6 +858,13 @@ p, li, dd { text-wrap: pretty; }
   .cv-card:hover .cv-eye { opacity: 1; transform: none; }
 }
 @media (min-width: 480px) { .cv-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 359px) {
+  .avail { grid-template-columns: minmax(0, 1fr); }
+  .avail div:nth-child(odd) { border-right: 0; }
+  .avail div:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .avail div { grid-template-columns: 84px minmax(0, 1fr); align-items: baseline; padding: 12px 14px; }
+}
+@media (min-width: 1100px) { .cv-band .cv-shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } }
 
 /* ---------- CV preview window: a full-screen sheet on phones, a centred window from 760 px ---------- */
 dialog.cvd { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--bg-2); color: var(--ink); overflow: hidden; opacity: 0; transition: opacity .2s, transform .25s var(--ease-out), display .25s allow-discrete, overlay .25s allow-discrete; transform: translateY(12px); }

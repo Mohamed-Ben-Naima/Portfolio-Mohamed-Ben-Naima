@@ -354,21 +354,16 @@ section: home
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
-    <div class="contact-copy reveal">
+    <div class="contact-head reveal">
       <span class="eyebrow" data-scramble><b>// 05</b> contact</span>
       <h2 class="h2" id="contact-title">{{Let's build something <em>that holds.</em>||Construisons quelque chose <em>de solide.</em>}}</h2>
-      <p class="lede">{{A PFE topic, a job, a freelance project or a question about one of my projects: write to me. I usually reply within a day.||Un sujet de PFE, un poste, une mission freelance ou une question sur un projet : écrivez-moi. Je réponds en général sous 24 heures.}}</p>
-      <div class="me">
-        <img src="/assets/img/profile-128.webp" width="128" height="160" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia}}" loading="lazy" decoding="async">
-        <div><b>Mohamed Ben Naima</b><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Mahdia, {{Tunisia · UTC+1||Tunisie · UTC+1}}</span><span class="status is-live"><span class="dot" aria-hidden="true"></span>{{open to a PFE||disponible pour un PFE}}</span></div>
-      </div>
-      <ul class="channels">
-        <li><button class="channel" type="button" data-copy-email><span class="channel-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>E-mail</b><span>medbennaima2021@gmail.com</span></span><svg aria-hidden="true"><use href="#i-copy"/></svg></button></li>
-        <li><a class="channel" href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/linkedin-icon.svg" alt="" width="20" height="20" loading="lazy"></span><span><b>LinkedIn</b><span>in/mohamed-ben-naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="channel" href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/github-icon.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy"></span><span><b>GitHub</b><span>Mohamed-Ben-Naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="channel" href="tel:+21625577542"><span class="channel-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>{{Phone||Téléphone}}</b><span>+216 25 577 542</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        {{@cv-shelf}}
-      </ul>
+      <p class="lede">{{A PFE topic, a job, a freelance project or a question about one of my projects: write to me.||Un sujet de PFE, un poste, une mission freelance ou une question sur un projet : écrivez-moi.}}</p>
+      <dl class="avail">
+        <div><dt>{{Start||Début}}</dt><dd>{{January 2027||Janvier 2027}}</dd></div>
+        <div><dt>{{Length||Durée}}</dt><dd>{{4 to 6 months||4 à 6 mois}}</dd></div>
+        <div><dt>{{Where||Où}}</dt><dd>{{On site or remote||Sur site ou à distance}}</dd></div>
+        <div><dt>{{Reply||Réponse}}</dt><dd>{{Usually within a day||En général sous 24 h}}</dd></div>
+      </dl>
     </div>
 
     <div class="form-card reveal">
@@ -391,13 +386,38 @@ section: home
             <label><input type="radio" name="topic" value="Other"><span>{{Other||Autre}}</span></label>
           </div>
         </fieldset>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="e-msg c-msg"></textarea><div class="field-foot"><p class="err" id="e-msg"></p><span class="count" id="c-msg" aria-live="off">0 / 4000</span></div></div>
+        <div class="field field--msg"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required minlength="20" maxlength="4000" aria-describedby="e-msg c-msg"></textarea><div class="field-foot"><p class="err" id="e-msg"></p><span class="count" id="c-msg" aria-live="off">0 / 4000</span></div></div>
         <div class="form-foot">
           <p class="fine">{{A small mail function I wrote for this site sends it straight to my inbox. I use your address only to reply.||Une petite fonction d'envoi que j'ai écrite pour ce site l'envoie directement dans ma boîte. Votre adresse sert uniquement à vous répondre.}}</p>
           <button class="btn btn--primary" type="submit"><span class="send-l">{{Send message||Envoyer}}</span><svg class="go" aria-hidden="true"><use href="#i-send"/></svg></button>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+    </div>
+
+    <div class="contact-direct reveal">
+      <p class="contact-kicker">{{Or reach me directly||Ou directement}}</p>
+      <div class="me">
+        <img src="/assets/img/profile-128.webp" width="128" height="160" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia}}" loading="lazy" decoding="async">
+        <div><b>Mohamed Ben Naima</b><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Mahdia, {{Tunisia · UTC+1||Tunisie · UTC+1}}</span><span class="status is-live"><span class="dot" aria-hidden="true"></span>{{open to a PFE||disponible pour un PFE}}</span></div>
+      </div>
+      <ul class="channels">
+        <li class="channel-wide"><button class="channel" type="button" data-copy-email><span class="channel-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>E-mail</b><span>medbennaima2021@gmail.com</span></span><svg aria-hidden="true"><use href="#i-copy"/></svg></button></li>
+        <li><a class="channel" href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/linkedin-icon.svg" alt="" width="20" height="20" loading="lazy"></span><span><b>LinkedIn</b><span>mohamed-ben-naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="channel" href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/github-icon.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy"></span><span><b>GitHub</b><span>Mohamed-Ben-Naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="channel" href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/tryhackme.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy"></span><span><b>TryHackMe</b><span>medbennaima2021</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="channel" href="tel:+21625577542"><span class="channel-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>{{Phone||Téléphone}}</b><span>+216 25 577 542</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div class="cv-band reveal">
+      <div class="cv-band-head">
+        <h3>{{Rather read a CV?||Plutôt un CV ?}}</h3>
+        <p>{{Six versions, one per role. Open one to preview it, then download the PDF.||Six versions, une par poste. Ouvrez-en une pour l'aperçu, puis téléchargez le PDF.}}</p>
+      </div>
+      <ul class="cv-list">
+        {{@cv-shelf}}
+      </ul>
     </div>
   </div>
 </section>
