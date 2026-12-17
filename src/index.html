@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{Mohamed Ben Naima — Cybersecurity, Cloud &amp; DevSecOps||Mohamed Ben Naima — Cybersécurité, Cloud &amp; DevSecOps}}</title>
+<meta name="description" content="{{Final-year cybersecurity &amp; cloud engineering student. I build secure backends, DevSecOps pipelines and networks. Open to a 4–6 month PFE internship from January 2027.||Élève ingénieur en dernière année, cybersécurité et cloud. Backends sécurisés, pipelines DevSecOps, réseaux. Disponible pour un stage de fin d'études (PFE) de 4 à 6 mois dès janvier 2027.}}">
+<meta name="author" content="Mohamed Ben Naima">
+<meta name="theme-color" content="#090b0f">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{@url}}">
+<link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/">
+<link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-ben-naima.netlify.app/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/boot.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mohamed Ben Naima">
+<meta property="og:locale" content="{{@locale}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:title" content="{{Mohamed Ben Naima — I build secure systems, then try to break them||Mohamed Ben Naima — Je construis des systèmes sûrs, puis j'essaie de les casser}}">
+<meta property="og:description" content="{{Cybersecurity &amp; cloud engineering student. DevSecOps pipelines, hardened auth, networks. Open to a PFE from January 2027.||Élève ingénieur cybersécurité &amp; cloud. Pipelines DevSecOps, authentification durcie, réseaux. Disponible pour un PFE dès janvier 2027.}}">
+<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student||Mohamed Ben Naima, élève ingénieur cybersécurité, cloud et DevSecOps}}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{@url}}",
+  "inLanguage": "{{@lang}}",
+  "dateModified": "2026-12-17",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mohamed Ben Naima",
+    "jobTitle": "{{Cybersecurity &amp; Cloud Engineering Student — Secure Backend &amp; DevSecOps||Élève ingénieur Cybersécurité &amp; Cloud — Backend sécurisé &amp; DevSecOps}}",
+    "url": "https://mohamed-ben-naima.netlify.app/",
+    "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
+    "email": "mailto:medbennaima2021@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "ESPRIM Monastir (ESPRIT group)" },
+      { "@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)" }
+    ],
+    "knowsAbout": ["DevSecOps", "Application security", "Identity and access management", "Keycloak", "Kubernetes", "Jenkins", "Cloud security", "Network security", "pfSense", "Spring Boot", ".NET", "LLM security"],
+    "knowsLanguage": ["ar", "fr", "en", "de"],
+    "sameAs": [
+      "https://github.com/Mohamed-Ben-Naima",
+      "https://www.linkedin.com/in/mohamed-ben-naima",
+      "https://tryhackme.com/p/medbennaima2021"
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. Nothing else is coloured. -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6 4-11 7.8"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4m-4 3h8l-1-3H9z"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></g></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">{{Skip to content||Aller au contenu}}</a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="{{Mohamed Ben Naima, back to top||Mohamed Ben Naima, retour en haut}}">
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-text">Mohamed Ben Naima<small>{{security · cloud · devsecops||sécurité · cloud · devsecops}}</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="{{Main||Principale}}">
+      <a href="#work">{{Work||Projets}}</a>
+      <a href="#experience">{{Experience||Parcours}}</a>
+      <a href="#skills">{{Skills||Compétences}}</a>
+      <a href="#about">{{About||À propos}}</a>
+      <a href="#contact">Contact</a>
+      <a href="{{@alt}}" hreflang="{{fr||en}}" lang="{{fr||en}}">{{Français||English}}</a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-cmdk aria-label="{{Open the command menu||Ouvrir le menu de commandes}}"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl">{{Search||Chercher}}</span><kbd>/</kbd></button>
+      <a class="btn btn--primary btn--sm" href="#contact">{{Hire me for a PFE||Me proposer un PFE}}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{{Open menu||Ouvrir le menu}}"><span></span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-ground" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <a class="avail" href="#contact" data-enter="0"><span class="dot" aria-hidden="true"></span>{{Open to a 4–6 month PFE · from January 2027||Disponible pour un PFE de 4 à 6 mois · dès janvier 2027}}</a>
+      <h1 class="h1" id="hero-title" data-enter="1">{{I build secure systems, then <em>try to break them.</em>||Je construis des systèmes sûrs, puis <em>j'essaie de les casser.</em>}}</h1>
+      <p class="hero-sub" data-enter="2">{{I'm Mohamed, a final-year <strong>cybersecurity &amp; cloud engineering</strong> student at ESPRIM, first in my class. I hardened the login of a healthcare portal that's now in production, and I built a 14-stage DevSecOps pipeline that refuses to ship when a scan fails.||Je m'appelle Mohamed, élève ingénieur en dernière année <strong>cybersécurité &amp; cloud</strong> à l'ESPRIM, major de promotion. J'ai durci l'authentification d'un portail de santé aujourd'hui en production, et construit un pipeline DevSecOps de 14 étapes qui refuse de livrer quand un scan échoue.}}</p>
+      <div class="hero-actions" data-enter="3">
+        <a class="btn btn--primary" href="#work">{{See my work||Voir mes projets}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="cv-pick">
+          <button class="btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="cv-menu">{{Download CV||Télécharger le CV}}<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="cv-menu" id="cv-menu">
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>{{English||Anglais}} <small>PDF</small></a>
+            <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download>{{French||Français}} <small>PDF</small></a>
+          </div>
+        </div>
+      </div>
+      <dl class="proof" data-enter="4">
+        <div><dt>{{in my class, engineering cycle||de ma promo, cycle ingénieur}}</dt><dd>{{1st||1<sup>er</sup>}}</dd></div>
+        <div><dt>{{products I worked on, live now||produits auxquels j'ai contribué, en ligne}}</dt><dd data-count="3">3</dd></div>
+        <div><dt>{{internships since 2024||stages depuis 2024}}</dt><dd data-count="4">4</dd></div>
+        <div><dt>{{podiums in CTFs &amp; hackathons||podiums en CTF et hackathons}}</dt><dd data-count="5">5</dd></div>
+      </dl>
+    </div>
+
+    <figure class="console" data-enter="2" aria-labelledby="console-cap">
+      <figcaption id="console-cap" class="sr-only">{{A replay of the real Jenkins run behind Hermes: 14 stages, from secret scanning to a Kubernetes deploy, finished in 6.6 minutes.||Relecture du vrai build Jenkins de Hermes : 14 étapes, du scan de secrets au déploiement Kubernetes, terminé en 6,6 minutes.}}</figcaption>
+      <div class="console-bar" aria-hidden="true">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="repo">jenkins / hermes</span>
+        <span class="branch"><svg><use href="#i-branch"/></svg>develop #6</span>
+      </div>
+      <div class="console-body" aria-hidden="true">
+        <div class="run-head">
+          <span class="commit">ci: deploy by digest <span>· PR #68</span></span>
+          <span class="run-state" data-state="run"><span>{{running||en cours}}</span></span>
+        </div>
+        <ol class="stages">
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Install</b></span><span class="res">19 s</span></li>
+          <li class="stage" data-s="wait" data-dur="19"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Lint &amp; secrets</b> · gitleaks</span></span><span class="res">{{0 leaks||0 fuite}}</span></li>
+          <li class="stage" data-s="wait" data-dur="25"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/jest.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>{{Unit tests||Tests unitaires}}</b></span><span class="res">{{82 passed||82 OK}}</span></li>
+          <li class="stage" data-s="wait" data-dur="52"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/mongodb.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>{{Integration tests||Tests d'intégration}}</b></span><span class="res">{{108 passed||108 OK}}</span></li>
+          <li class="stage" data-s="wait" data-dur="139"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>SonarQube</b></span><span class="res">139 s</span></li>
+          <li class="stage" data-s="wait" data-dur="5"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/sonarqube.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Quality gate</b> · “Hermes way”</span></span><span class="res">{{passed||validé}}</span></li>
+          <li class="stage" data-s="wait" data-dur="17"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/owasp.svg" alt="" width="16" height="16" class="ic-ink" loading="lazy" decoding="async"><b>Dependency-Check</b></span><span class="res">{{424 deps · 0 block||424 dép. · 0 bloq.}}</span></li>
+          <li class="stage" data-s="wait" data-dur="0"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/git-icon.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Version</b> · semver</span></span><span class="res">0 s</span></li>
+          <li class="stage" data-s="wait" data-dur="3"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/react.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>{{Build||Build}}</b> · frontend</span></span><span class="res">3 s</span></li>
+          <li class="stage" data-s="wait" data-dur="6"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><svg class="glyph" aria-hidden="true"><use href="#i-box"/></svg><span><b>{{Publish to Nexus||Publication Nexus}}</b> · write-once</span></span><span class="res">6 s</span></li>
+          <li class="stage" data-s="wait" data-dur="40"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><b>Docker images</b></span><span class="res">40 s</span></li>
+          <li class="stage" data-s="wait" data-dur="23"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/trivy.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>Trivy</b> · {{image scan||scan d'image}}</span></span><span class="res">{{0 vulns||0 vuln.}}</span></li>
+          <li class="stage" data-s="wait" data-dur="11"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>{{Push images||Push des images}}</b> · {{by digest||par digest}}</span></span><span class="res">11 s</span></li>
+          <li class="stage" data-s="wait" data-dur="37"><span class="ico"><svg><use href="#i-check"/></svg></span><span class="tool"><img src="/assets/icons/kubernetes.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span><b>{{Deploy to Kubernetes||Déploiement Kubernetes}}</b> · smoke tests</span></span><span class="res">36 s</span></li>
+        </ol>
+      </div>
+      <div class="console-foot" aria-hidden="true">
+        <div>{{Duration||Durée}}<b data-elapsed>0m 00s</b></div>
+        <div>{{Stages||Étapes}}<b>14 / 14</b></div>
+        <div>{{Blocking gates||Portes bloquantes}}<b class="ok">5</b></div>
+      </div>
+      <button class="console-pause" type="button" aria-pressed="false" aria-label="{{Pause the pipeline animation||Mettre l'animation en pause}}"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true" hidden><use href="#i-play"/></svg></button>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ STACK STRIP ============ -->
+<div class="trust" aria-label="{{Tools I use in real projects||Outils utilisés dans de vrais projets}}">
+  <div class="wrap">
+    <p>{{Used in shipped work||Utilisés en production}}</p>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span><img src="/assets/icons/terraform.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Terraform</span>
+        <span><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco IOS</span>
+        <span><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span><img src="/assets/icons/aws.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">AWS</span>
+        <span><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+        <span aria-hidden="true"><img src="/assets/icons/keycloak.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">Keycloak</span>
+        <span aria-hidden="true"><img src="/assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Kubernetes</span>
+        <span aria-hidden="true"><img src="/assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Jenkins</span>
+        <span aria-hidden="true"><img src="/assets/icons/github-actions.svg" alt="" width="22" height="22" loading="lazy" decoding="async">GitHub Actions</span>
+        <span aria-hidden="true"><img src="/assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" decoding="async">SonarQube</span>
+        <span aria-hidden="true"><img src="/assets/icons/trivy.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Trivy</span>
+        <span aria-hidden="true"><img src="/assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span>
+        <span aria-hidden="true"><img src="/assets/icons/terraform.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Terraform</span>
+        <span aria-hidden="true"><img src="/assets/icons/pfsense.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">pfSense</span>
+        <span aria-hidden="true"><img src="/assets/icons/cisco.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Cisco IOS</span>
+        <span aria-hidden="true"><img src="/assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Grafana</span>
+        <span aria-hidden="true"><img src="/assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Prometheus</span>
+        <span aria-hidden="true"><img src="/assets/icons/aws.svg" alt="" width="22" height="22" class="ic-ink" loading="lazy" decoding="async">AWS</span>
+        <span aria-hidden="true"><img src="/assets/icons/springboot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Spring Boot</span>
+        <span aria-hidden="true"><img src="/assets/icons/dotnet.svg" alt="" width="22" height="22" loading="lazy" decoding="async">.NET 9</span>
+        <span aria-hidden="true"><img src="/assets/icons/postgres.svg" alt="" width="22" height="22" loading="lazy" decoding="async">PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="section-head section-head--flush">
+        <span class="eyebrow"><b>01</b> {{Selected work||Projets choisis}}</span>
+        <h2 class="h2" id="work-title">{{Four builds I'd walk you through <em>first.</em>||Quatre projets que je vous montrerais <em>en premier.</em>}}</h2>
+        <p class="lede">{{Ranked by what they prove. Each one has a full case study: the problem, what I owned, the security decisions and the results.||Classés selon ce qu'ils prouvent. Chacun a son étude de cas : le problème, ma part, les choix de sécurité et les résultats.}}</p>
+      </div>
+      <div class="filters" role="group" aria-label="{{Filter projects||Filtrer les projets}}">
+        <button type="button" data-filter="all" aria-pressed="true">{{All||Tous}}</button>
+        <button type="button" data-filter="sec" aria-pressed="false">{{Security||Sécurité}}</button>
+        <button type="button" data-filter="cloud" aria-pressed="false">{{Cloud &amp; infra||Cloud &amp; infra}}</button>
+        <button type="button" data-filter="dev" aria-pressed="false">{{Software||Logiciel}}</button>
+      </div>
+    </div>
+
+    <div class="flagships work-group">
+
+      <!-- 1. HERMES -->
+      <article class="spot" data-cat="sec cloud dev" aria-labelledby="p-hermes">
+        <div class="spot-copy">
+          <div class="spot-meta"><span class="rank">01</span><span class="tag tag--dev">DevSecOps</span><span>{{Solo product · team of 3 for the pipeline||Produit solo · équipe de 3 pour le pipeline}}</span><span class="status is-live"><span class="dot"></span>{{Live||En ligne}}</span></div>
+          <h3 id="p-hermes">Hermes<small>{{An e-commerce platform I built alone, then shipped through a pipeline that blocks bad releases.||Une plateforme e-commerce construite seul, puis livrée par un pipeline qui bloque les mauvaises versions.}}</small></h3>
+          <ul class="spot-bullets">
+            <li>{{<strong>14 blocking stages</strong> in Jenkins: Gitleaks, 190 tests, a SonarQube gate, Dependency-Check, Trivy, then a deploy to Kubernetes pinned by image digest.||<strong>14 étapes bloquantes</strong> dans Jenkins : Gitleaks, 190 tests, une porte SonarQube, Dependency-Check, Trivy, puis un déploiement Kubernetes figé par digest d'image.}}</li>
+            <li>{{Trivy caught an outdated base image with <strong>9 high and critical CVEs</strong>. The pipeline skipped the push and the deploy on its own.||Trivy a détecté une image de base obsolète avec <strong>9 CVE hautes et critiques</strong>. Le pipeline a annulé seul le push et le déploiement.}}</li>
+            <li>{{During a broken release, the rollback kept the shop up: <strong>25 of 25 requests</strong> answered HTTP 200.||Pendant une version cassée, le rollback a gardé la boutique en ligne : <strong>25 requêtes sur 25</strong> ont répondu HTTP 200.}}</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>{{full run, all 14 stages||build complet, 14 étapes}}</dt><dd>{{6.6||6,6}}<small> min</small></dd></div>
+            <div><dt>{{Sonar bugs, vulns &amp; smells left||bugs, vulnérabilités et smells restants}}</dt><dd>77 → 0</dd></div>
+            <div><dt>{{automated tests||tests automatisés}}</dt><dd>190</dd></div>
+          </dl>
+          <div class="spot-foot">
+            <a class="btn btn--sm" href="#case-hermes" data-case="hermes">{{Read the case study||Lire l'étude de cas}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="https://hermes-eshop.netlify.app/" target="_blank" rel="noopener">{{Visit the live shop||Voir la boutique en ligne}}<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <div class="spot-visual">
+          <div class="shot">
+            <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>grafana · hermes</span></div>
+            <img src="/assets/img/work/hermes-grafana-800.webp" srcset="/assets/img/work/hermes-grafana-800.webp 800w, /assets/img/work/hermes-grafana-1440.webp 1440w" sizes="(max-width: 1080px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="{{Grafana dashboard for Hermes: request rate, availability, error rate and p95 latency per route.||Tableau de bord Grafana de Hermes : débit, disponibilité, taux d'erreur et latence p95 par route.}}">
+          </div>
+          <div class="note note--a" aria-hidden="true"><span class="note-ico al"><svg><use href="#i-x"/></svg></span><span><b>{{Trivy blocked the release||Trivy a bloqué la version}}</b>{{9 HIGH/CRITICAL · push skipped||9 HIGH/CRITICAL · push annulé}}</span></span></div>
+          <div class="note note--b" aria-hidden="true"><span class="note-ico ok"><svg><use href="#i-check"/></svg></span><span><b>{{Auto-rollback||Rollback auto}}</b>{{25/25 requests · HTTP 200||25/25 requêtes · HTTP 200}}</span></span></div>
+        </div>
+      </article>
+
+      <!-- 2. MEDLINK -->
+      <article class="spot" data-cat="sec dev" aria-labelledby="p-medlink">
+        <div class="spot-copy">
+          <div class="spot-meta"><span class="rank">02</span><span class="tag tag--sec">{{Identity &amp; AppSec||Identité &amp; AppSec}}</span><span>{{Team of 6 · I owned auth||Équipe de 6 · l'auth, c'était moi}}</span><span class="status is-live"><span class="dot"></span>{{In production||En production}}</span></div>
+          <h3 id="p-medlink">MedLink<small>{{A patient portal for three clinics. Its browser never holds a token.||Un portail patient pour trois cliniques. Le navigateur n'y détient jamais de jeton.}}</small></h3>
+          <ul class="spot-bullets">
+            <li>{{I designed the <strong>backend-for-frontend</strong> login: only the API talks to Keycloak; the browser keeps an HttpOnly cookie and an XSRF token.||J'ai conçu la connexion en <strong>backend-for-frontend</strong> : seule l'API parle à Keycloak ; le navigateur garde un cookie HttpOnly et un jeton XSRF.}}</li>
+            <li>{{Built test-first: lockout after 5 failures, 15-minute idle sessions, <strong>TOTP MFA for staff</strong>, no account enumeration, rate limits shared by every instance.||Développé en test-first : verrouillage après 5 échecs, sessions de 15 minutes, <strong>MFA TOTP pour le personnel</strong>, aucune énumération de comptes, limites de débit partagées entre instances.}}</li>
+            <li>{{Found a cross-role leak in review and made login <strong>fail closed</strong> for dual-role accounts.||J'ai trouvé une fuite entre rôles en revue de code et fait <strong>échouer la connexion par défaut</strong> pour les comptes à double rôle.}}</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>{{commits, 2nd of 6 contributors||commits, 2<sup>e</sup> sur 6 contributeurs}}</dt><dd>259</dd></div>
+            <div><dt>{{security scanners in CI||scanners de sécurité en CI}}</dt><dd>5</dd></div>
+            <div><dt>{{in production since||en production depuis}}</dt><dd>{{Nov<small> 2026</small>||nov.<small> 2026</small>}}</dd></div>
+          </dl>
+          <div class="spot-foot">
+            <a class="btn btn--sm" href="#case-medlink" data-case="medlink">{{Read the case study||Lire l'étude de cas}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="https://github.com/assali-mohamed-ali/api-MedLink" target="_blank" rel="noopener">{{API repository||Dépôt de l'API}}<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <div class="spot-visual">
+          <svg class="dg" viewBox="0 0 520 410" role="img" aria-labelledby="dg-med-t dg-med-d">
+            <title id="dg-med-t">{{MedLink authentication flow||Flux d'authentification MedLink}}</title>
+            <desc id="dg-med-d">{{The browser sends only an HttpOnly cookie and an XSRF token to the MedLink API. The API alone talks to Keycloak over OIDC and keeps sessions and rate limits in PostgreSQL. A direct path from the browser to Keycloak does not exist.||Le navigateur n'envoie qu'un cookie HttpOnly et un jeton XSRF à l'API MedLink. Seule l'API parle à Keycloak en OIDC et garde sessions et limites de débit dans PostgreSQL. Aucun chemin direct du navigateur vers Keycloak.}}</desc>
+            <rect class="zone" x="176" y="54" width="336" height="222" rx="14"/>
+            <text class="zone-l" x="192" y="266">{{trust boundary · server side||frontière de confiance · côté serveur}}</text>
+            <path class="flow a slow" d="M70 122 C 70 40, 220 14, 300 14 S 440 30, 452 62" stroke-dasharray="3 7"/>
+            <circle cx="236" cy="18" r="9" fill="#241413" stroke="#ff7a6e"/>
+            <path d="M232 14l8 8M240 14l-8 8" stroke="#ff7a6e" stroke-width="1.6" stroke-linecap="round"/>
+            <text class="lbl no" x="88" y="46">{{no direct token access||aucun accès direct au jeton}}</text>
+            <path class="wire" d="M146 160 H206"/><path class="flow" d="M146 160 H206"/>
+            <text class="lbl" x="150" y="150">cookie</text>
+            <text class="lbl" x="150" y="178">+ XSRF</text>
+            <path class="wire" d="M356 140 C 380 140, 380 96, 404 96"/><path class="flow c" d="M356 140 C 380 140, 380 96, 404 96"/>
+            <path class="wire" d="M356 182 C 380 182, 380 222, 404 222"/><path class="flow" d="M356 182 C 380 182, 380 222, 404 222"/>
+            <g class="node"><rect x="10" y="122" width="136" height="76" rx="12"/><text class="t" x="24" y="148">{{Browser||Navigateur}}</text><text class="s" x="24" y="166">React dashboard</text><text class="s" x="24" y="182">{{no token stored||aucun jeton stocké}}</text></g>
+            <g class="node hl"><rect x="206" y="104" width="150" height="112" rx="12"/><text class="t" x="222" y="132">MedLink API</text><text class="s" x="222" y="150">Spring Boot 4.1 · BFF</text><text x="222" y="176">{{sessions · CSRF||sessions · CSRF}}</text><text x="222" y="194">{{lockout · MFA||verrouillage · MFA}}</text><circle class="pulse" cx="338" cy="122" r="4" fill="#46d88c"/></g>
+            <g class="node cl"><rect x="404" y="62" width="100" height="62" rx="12"/><image href="/assets/icons/keycloak.svg" x="416" y="74" width="16" height="16" class="ic-ink"/><text class="t" x="438" y="87">Keycloak</text><text class="s" x="416" y="108">OIDC · 26.8</text></g>
+            <g class="node"><rect x="404" y="192" width="100" height="62" rx="12"/><image href="/assets/icons/postgres.svg" x="416" y="204" width="16" height="16"/><text class="t" x="438" y="217">Postgres</text><text class="s" x="416" y="238">{{rate limits||limites débit}}</text></g>
+            <g class="ctl">
+              <rect x="10" y="290" width="502" height="112" rx="14" fill="#0e1218" stroke="#222932"/>
+              <text class="zone-l" x="26" y="312">{{controls I built, each pinned by a test||contrôles que j'ai codés, chacun couvert par un test}}</text>
+              <g fill="#46d88c"><circle cx="31" cy="334" r="3"/><circle cx="31" cy="358" r="3"/><circle cx="31" cy="382" r="3"/><circle cx="273" cy="334" r="3"/><circle cx="273" cy="358" r="3"/><circle cx="273" cy="382" r="3"/></g>
+              <text class="cl-t" x="42" y="338">{{15-min lock after 5 failed logins||Verrou 15 min après 5 échecs}}</text>
+              <text class="cl-t" x="42" y="362">{{15-min idle timeout, both sides||Inactivité 15 min, des deux côtés}}</text>
+              <text class="cl-t" x="42" y="386">{{TOTP MFA, AES-GCM secrets||MFA TOTP, secrets AES-GCM}}</text>
+              <text class="cl-t" x="284" y="338">{{No account enumeration||Aucune énumération de comptes}}</text>
+              <text class="cl-t" x="284" y="362">{{Rate limits shared by instances||Limites partagées entre instances}}</text>
+              <text class="cl-t" x="284" y="386">{{Fails closed on dual roles||Refus par défaut si double rôle}}</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 3. DATA CENTER -->
+      <article class="spot" data-cat="cloud sec" aria-labelledby="p-dc">
+        <div class="spot-copy">
+          <div class="spot-meta"><span class="rank">03</span><span class="tag tag--cloud">{{Network &amp; infrastructure||Réseau &amp; infrastructure}}</span><span>{{Team project · main contributor||Projet d'équipe · contributeur principal}}</span><span class="status is-done"><span class="dot"></span>{{Defended Nov 2026||Soutenu nov. 2026}}</span></div>
+          <h3 id="p-dc">{{Data Center Casablanca||Data Center Casablanca}}<small>{{A Tier III data-center campus, from the power feeds to the firewall rules.||Un campus de data center Tier III, de l'alimentation électrique aux règles du pare-feu.}}</small></h3>
+          <ul class="spot-bullets">
+            <li>{{A <strong>32-node GNS3 lab</strong>: eBGP to two ISPs, OSPF, HSRP, a pfSense HA pair with CARP, 14 VLANs and a bastion behind TOTP MFA.||Un <strong>lab GNS3 de 32 nœuds</strong> : eBGP vers deux FAI, OSPF, HSRP, une paire pfSense HA en CARP, 14 VLAN et un bastion protégé par MFA TOTP.}}</li>
+            <li>{{<strong>Infrastructure as code</strong>: one YAML inventory and Python generators write every device config, the firewall, the topology and the monitoring.||<strong>Infrastructure as code</strong> : un inventaire YAML et des générateurs Python écrivent chaque config d'équipement, le pare-feu, la topologie et la supervision.}}</li>
+            <li>{{Zabbix over SNMPv3 raises the alarm <strong>within 10 seconds</strong> of a power-path failure. Snapshots restore with a SHA-256 check.||Zabbix en SNMPv3 lève l'alarme <strong>en moins de 10 secondes</strong> après une panne d'alimentation. Les snapshots se restaurent avec contrôle SHA-256.}}</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>{{verification checks passing||contrôles de vérification réussis}}</dt><dd>105<small>/107</small></dd></div>
+            <div><dt>{{VLANs, default-deny||VLAN, refus par défaut}}</dt><dd>14</dd></div>
+            <div><dt>{{commits, of 117 in the repo||commits, sur 117 au total}}</dt><dd>113</dd></div>
+          </dl>
+          <div class="spot-foot">
+            <a class="btn btn--sm" href="#case-datacenter" data-case="datacenter">{{Read the case study||Lire l'étude de cas}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="spot-visual spot-visual--photo">
+          <img src="/assets/img/work/datacenter-800.webp" srcset="/assets/img/work/datacenter-800.webp 800w, /assets/img/work/datacenter-1400.webp 1400w" sizes="(max-width: 1080px) 100vw, 620px" width="800" height="480" loading="lazy" decoding="async" alt="{{Blender render of the ESPRIM data-center campus: the main building, generators and fuel tanks under a clear sky.||Rendu Blender du campus du data center : le bâtiment principal, les groupes électrogènes et les cuves sous un ciel dégagé.}}">
+          <div class="photo-chips" aria-hidden="true"><span class="chip">eBGP · 2 ISP</span><span class="chip">pfSense CARP</span><span class="chip">HSRP · OSPF</span><span class="chip">Zabbix · SNMPv3</span></div>
+        </div>
+      </article>
+
+      <!-- 4. ALFA ERP -->
+      <article class="spot" data-cat="dev sec" aria-labelledby="p-alfa">
+        <div class="spot-copy">
+          <div class="spot-meta"><span class="rank">04</span><span class="tag tag--dev">{{Shipped software · AI guardrails||Logiciel livré · garde-fous IA}}</span><span>{{Freelance · team of 2||Freelance · équipe de 2}}</span><span class="status is-live"><span class="dot"></span>v0.3.6</span></div>
+          <h3 id="p-alfa">Alfa ERP<small>{{Accounting software for five countries, where the AI proposes and the accountant decides.||Un logiciel comptable pour cinq pays, où l'IA propose et le comptable décide.}}</small></h3>
+          <ul class="spot-bullets">
+            <li>{{I designed and own the <strong>MCP server</strong>: AI agents read the books through 19 tools on a read-only connection. They can't write a single line.||J'ai conçu et je maintiens le <strong>serveur MCP</strong> : les agents IA lisent la comptabilité via 19 outils, sur une connexion en lecture seule. Ils ne peuvent rien écrire.}}</li>
+            <li>{{AI proposals wait in a buffer until a <strong>chief accountant approves them</strong>. Every step is logged, and approval holds even from two desks at once.||Les propositions de l'IA attendent dans une zone tampon jusqu'à <strong>validation par le chef comptable</strong>. Chaque étape est journalisée, et la validation tient même depuis deux postes à la fois.}}</li>
+            <li>{{Backups carry an <strong>HMAC-signed manifest</strong>, verified before any restore. Module-level access rights follow Sage conventions.||Les sauvegardes portent un <strong>manifeste signé HMAC</strong>, vérifié avant toute restauration. Les droits d'accès par module suivent les conventions Sage.}}</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>{{tests green at every sprint gate||tests au vert à chaque fin de sprint}}</dt><dd>{{2,300||2 300}}<small>+</small></dd></div>
+            <div><dt>{{of the 367 commits are mine||des 367 commits sont les miens}}</dt><dd>175</dd></div>
+            <div><dt>{{public installer releases||versions publiques de l'installeur}}</dt><dd>6</dd></div>
+          </dl>
+          <div class="spot-foot">
+            <a class="btn btn--sm" href="#case-alfa" data-case="alfa">{{Read the case study||Lire l'étude de cas}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="https://alfa-erp-website-0wgx.onrender.com" target="_blank" rel="noopener">{{Product website &amp; demo||Site du produit et démo}}<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <div class="spot-visual">
+          <div class="shot">
+            <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>Alfa ERP · {{sales invoices||factures clients}}</span></div>
+            <img src="/assets/img/work/alfa-erp-720.webp" srcset="/assets/img/work/alfa-erp-720.webp 720w, /assets/img/work/alfa-erp-1280.webp 1280w" sizes="(max-width: 1080px) 92vw, 560px" width="720" height="360" loading="lazy" decoding="async" alt="{{Alfa ERP desktop app: the sales-invoice list of a demo company, with the quote, order, delivery and invoice steps above it.||Application Alfa ERP : la liste des factures clients d'une société de démonstration, avec les étapes devis, commande, livraison et facture.}}">
+          </div>
+          <ol class="flow-strip" aria-label="{{How an AI proposal reaches the books||Le chemin d'une proposition de l'IA jusqu'aux livres}}">
+            <li><span>{{AI agent||Agent IA}}</span><small>MCP · {{read-only||lecture seule}}</small></li>
+            <li><span>{{Proposal buffer||Zone tampon}}</span><small>{{isolated||isolée}}</small></li>
+            <li class="hl"><span>{{Accountant||Comptable}}</span><small>{{approves or refuses||valide ou refuse}}</small></li>
+            <li><span>{{The books||Les livres}}</span><small>{{written once||écrit une fois}}</small></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+
+    <!-- tier 2 -->
+    <div class="work-group">
+      <div class="subhead">
+        <h3>{{More builds worth a look||D'autres projets qui valent le détour}}</h3>
+        <p>{{Internship work, a SOC, cloud cost modelling and a few things I built for myself.||Un stage, un SOC, de la modélisation de coûts cloud et quelques outils construits pour moi.}}</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-cat="dev sec">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 300 84"><g font-family="Geist Mono, monospace" font-size="8.5">
+              <path class="flow" d="M12 66 H288" stroke="#46d88c" stroke-width="1.4" stroke-dasharray="3 9" fill="none"/>
+              <text x="12" y="80" fill="#5f6b78">{{domain events · 15||événements · 15}}</text>
+              <g fill="#161b22" stroke="#2e3742"><rect x="12" y="16" width="42" height="36" rx="6"/><rect x="60" y="16" width="42" height="36" rx="6"/><rect x="108" y="16" width="42" height="36" rx="6" stroke="#46d88c" fill="#10201a"/><rect x="156" y="16" width="42" height="36" rx="6"/><rect x="204" y="16" width="42" height="36" rx="6" stroke="#46d88c" fill="#10201a"/><rect x="252" y="16" width="36" height="36" rx="6"/></g>
+              <g fill="#c3ccd5" text-anchor="middle"><text x="33" y="37">Auth</text><text x="81" y="37">{{Buy||Achat}}</text><text x="129" y="37">Stock</text><text x="177" y="37">Prod.</text><text x="225" y="37">{{Sales||Vente}}</text><text x="270" y="37">Core</text></g>
+              <g stroke="#2e3742"><path d="M33 52v14M81 52v14M129 52v14M177 52v14M225 52v14M270 52v14"/></g>
+            </g></svg>
+          </div>
+          <div class="card-top"><span class="card-line">{{Internship · Jul–Sep 2026||Stage · juil.–sept. 2026}}</span><span class="status is-deploy"><span class="dot"></span>NDA</span></div>
+          <h4>{{Polymaille industrial ERP||ERP industriel Polymaille}}</h4>
+          <p>{{Purchasing, stock, production and sales for a garment maker, in a Spring Modulith. I owned Stock and Sales, ran an <strong>OWASP Top 10 review of 575 endpoints</strong> and fixed races that double-billed invoices.||Achats, stock, production et ventes pour un fabricant textile, en Spring Modulith. J'ai porté Stock et Vente, mené une <strong>revue OWASP Top 10 de 575 endpoints</strong> et corrigé des accès concurrents qui facturaient deux fois.}}</p>
+          <div class="chips"><span class="chip">Spring Modulith</span><span class="chip">Angular</span><span class="chip">Keycloak</span><span class="chip">Redis</span></div>
+          <a class="card-cta stretched" href="#case-polymaille" data-case="polymaille">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-cat="sec cloud">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 300 84"><g font-family="Geist Mono, monospace" font-size="8.5">
+              <path d="M40 42 H262" stroke="#2e3742" fill="none"/><path class="flow c" d="M40 42 H262" stroke="#62b6ff" stroke-width="1.4" stroke-dasharray="3 9" fill="none"/>
+              <g fill="#161b22" stroke="#2e3742"><rect x="6" y="30" width="40" height="24" rx="6"/><rect x="62" y="30" width="44" height="24" rx="6" stroke="#ff7a6e" fill="#241413"/><rect x="122" y="30" width="36" height="24" rx="6"/><rect x="174" y="30" width="44" height="24" rx="6" stroke="#ff7a6e" fill="#241413"/><rect x="234" y="30" width="60" height="24" rx="6"/></g>
+              <g fill="#c3ccd5" text-anchor="middle"><text x="26" y="45">WAN</text><text x="84" y="45">pfSense</text><text x="140" y="45">DMZ</text><text x="196" y="45">pfSense</text><text x="264" y="45">APP · DATA</text></g>
+              <rect x="110" y="64" width="84" height="16" rx="5" fill="#10201a" stroke="#46d88c"/><text x="152" y="75" fill="#46d88c" text-anchor="middle">Wazuh SOC</text>
+              <path d="M152 64V56" stroke="#46d88c" stroke-dasharray="2 3"/>
+              <text x="6" y="16" fill="#5f6b78">{{4 VLAN tiers · defence in depth||4 niveaux de VLAN · défense en profondeur}}</text>
+            </g></svg>
+          </div>
+          <div class="card-top"><span class="card-line">{{Team of 5 · spring 2026||Équipe de 5 · printemps 2026}}</span><span class="status is-done"><span class="dot"></span>{{Nominated||Nominé}}</span></div>
+          <h4>{{Sentinel: banking infrastructure &amp; SOC||Sentinel : infra bancaire et SOC}}</h4>
+          <p>{{I owned the whole GNS3 network and the SOC: two pfSense firewalls, four VLAN tiers, a bastion. I <strong>brought a dead SIEM back</strong> by tracing it to spanning tree and a Filebeat mismatch: 4 of 4 agents reporting.||J'ai porté tout le réseau GNS3 et le SOC : deux pfSense, quatre niveaux de VLAN, un bastion. J'ai <strong>ressuscité un SIEM en panne</strong> en remontant au spanning tree et à une incompatibilité Filebeat : 4 agents sur 4 remontent.}}</p>
+          <div class="chips"><span class="chip">pfSense</span><span class="chip">Wazuh</span><span class="chip">OpenStack</span><span class="chip">Cisco</span></div>
+          <a class="card-cta stretched" href="#case-sentinel" data-case="sentinel">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-cat="cloud">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 300 84"><g font-family="Geist Mono, monospace" font-size="8.5">
+              <text x="6" y="16" fill="#5f6b78">€ / {{month||mois}}</text>
+              <rect x="70" y="8" width="200" height="10" rx="3" fill="#2e3742"/><text x="276" y="16" fill="#8e9aa7">621</text>
+              <rect x="70" y="22" width="96" height="10" rx="3" fill="#46d88c"/><text x="172" y="30" fill="#46d88c">297</text>
+              <text x="6" y="56" fill="#5f6b78">kgCO2e/{{yr||an}}</text>
+              <rect x="70" y="48" width="200" height="10" rx="3" fill="#2e3742"/><text x="276" y="56" fill="#8e9aa7">{{48.4||48,4}}</text>
+              <rect x="70" y="62" width="35" height="10" rx="3" fill="#62b6ff"/><text x="111" y="70" fill="#62b6ff">{{8.3||8,3}}</text>
+              <text x="6" y="80" fill="#5f6b78">{{IaaS vs cloud-native||IaaS vs cloud-native}}</text>
+            </g></svg>
+          </div>
+          <div class="card-top"><span class="card-line">{{ESPRIM · Dec 2026||ESPRIM · déc. 2026}}</span><span class="status is-build"><span class="dot"></span>{{Public repo||Dépôt public}}</span></div>
+          <h4>{{Green Cloud: AWS cost and carbon||Green Cloud : coût et carbone sur AWS}}</h4>
+          <p>{{Two AWS architectures for the same shop, priced in Paris region. The cloud-native one with five sober practices costs <strong>€297 a month instead of €621</strong> and emits 8.3 kgCO2e a year instead of 48.4.||Deux architectures AWS pour la même boutique, chiffrées en région Paris. La version cloud-native avec cinq pratiques sobres coûte <strong>297 € par mois au lieu de 621 €</strong> et émet 8,3 kgCO2e par an au lieu de 48,4.}}</p>
+          <div class="chips"><span class="chip">AWS</span><span class="chip">FinOps</span><span class="chip">Python</span></div>
+          <a class="card-cta stretched" href="#case-greencloud" data-case="greencloud">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-cat="sec dev">
+          <div class="mini mini--img"><img src="/assets/img/work/aurum-420.webp" srcset="/assets/img/work/aurum-420.webp 420w, /assets/img/work/aurum-720.webp 720w" sizes="(max-width: 640px) 90vw, 360px" width="420" height="292" loading="lazy" decoding="async" alt="{{Aurum's month view: spending drawn as a watch dial, one tick per day.||La vue mensuelle d'Aurum : les dépenses dessinées comme un cadran de montre, un trait par jour.}}"></div>
+          <div class="card-top"><span class="card-line">{{Solo · Sep 2026||Solo · sept. 2026}}</span><span class="status is-live"><span class="dot"></span>{{Shipped||Livré}}</span></div>
+          <h4>{{Aurum: an encrypted offline ledger||Aurum : un registre chiffré hors ligne}}</h4>
+          <p>{{A money tracker in one HTML file, with no server and no account. <strong>AES-256-GCM</strong> with a PBKDF2 key at 600,000 rounds, and a CSP that blocks every network call.||Un suivi de budget dans un seul fichier HTML, sans serveur ni compte. <strong>AES-256-GCM</strong> avec une clé PBKDF2 à 600 000 itérations, et une CSP qui bloque tout appel réseau.}}</p>
+          <div class="chips"><span class="chip">Web Crypto</span><span class="chip">CSP</span><span class="chip">{{0 dependencies||0 dépendance}}</span></div>
+          <a class="card-cta stretched" href="#case-aurum" data-case="aurum">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-cat="dev sec">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 300 84"><g font-family="Geist Mono, monospace" font-size="8.5">
+              <g stroke="#2e3742"><path d="M150 42 L40 14M150 42 L40 42M150 42 L40 70M150 42 L100 76M150 42 L200 76M150 42 L260 14M150 42 L260 42M150 42 L260 70"/></g>
+              <g fill="#62b6ff"><circle cx="40" cy="14" r="5"/><circle cx="40" cy="42" r="5"/><circle cx="40" cy="70" r="5"/><circle cx="100" cy="76" r="5"/><circle cx="200" cy="76" r="5"/><circle cx="260" cy="14" r="5"/><circle cx="260" cy="42" r="5"/><circle cx="260" cy="70" r="5"/></g>
+              <rect x="124" y="30" width="52" height="24" rx="7" fill="#10201a" stroke="#46d88c"/><text x="150" y="45" fill="#46d88c" text-anchor="middle">CEO</text>
+              <rect x="186" y="4" width="62" height="16" rx="5" fill="#1f1a0f" stroke="#f2bb4b"/><text x="217" y="15" fill="#f2bb4b" text-anchor="middle">{{you approve||vous validez}}</text>
+            </g></svg>
+          </div>
+          <div class="card-top"><span class="card-line">{{Solo · Nov 2026||Solo · nov. 2026}}</span><span class="status is-build"><span class="dot"></span>MVP</span></div>
+          <h4>{{HQ: an office of 33 AI agents||HQ : un bureau de 33 agents IA}}</h4>
+          <p>{{A CEO agent and eight departments share a task board and budgets in a pixel office. <strong>Nothing leaves the PC without my click</strong>, and agents run with no credentials.||Un agent PDG et huit départements partagent un tableau de tâches et des budgets dans un bureau en pixel art. <strong>Rien ne quitte le PC sans mon clic</strong>, et les agents tournent sans aucun identifiant.}}</p>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">Fastify</span><span class="chip">WebSocket</span></div>
+          <a class="card-cta stretched" href="#case-hq" data-case="hq">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-cat="cloud sec">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 300 84"><g font-family="Geist Mono, monospace" font-size="8.5">
+              <g fill="#161b22" stroke="#2e3742"><rect x="6" y="10" width="86" height="22" rx="6"/><rect x="106" y="10" width="86" height="22" rx="6" stroke="#46d88c" fill="#10201a"/><rect x="206" y="10" width="88" height="22" rx="6"/><rect x="6" y="52" width="86" height="22" rx="6" stroke="#62b6ff" fill="#0f1a26"/><rect x="106" y="52" width="86" height="22" rx="6" stroke="#62b6ff" fill="#0f1a26"/><rect x="206" y="52" width="88" height="22" rx="6" stroke="#ff7a6e" fill="#241413"/></g>
+              <g fill="#c3ccd5" text-anchor="middle"><text x="49" y="24">Next.js BFF</text><text x="149" y="24">Modulith</text><text x="250" y="24">Postgres RLS</text><text x="49" y="66">Helm</text><text x="149" y="66">Argo CD</text><text x="250" y="66">{{Kyverno: signed||Kyverno : signées}}</text></g>
+              <path d="M92 21h14M192 21h14M49 32v20M149 32v20" stroke="#2e3742"/>
+            </g></svg>
+          </div>
+          <div class="card-top"><span class="card-line">{{Design · 2026||Conception · 2026}}</span><span class="status is-deploy"><span class="dot"></span>{{In progress||En cours}}</span></div>
+          <h4>{{Hiboun Scouts platform||Plateforme Hiboun Scouts}}</h4>
+          <p>{{The architecture for my scout group's platform: tenants isolated by <strong>PostgreSQL Row-Level Security</strong>, Keycloak realm as code, GitOps with Argo CD and a policy that only admits signed images.||L'architecture de la plateforme de mon groupe scout : locataires isolés par <strong>Row-Level Security PostgreSQL</strong>, realm Keycloak en code, GitOps avec Argo CD et une politique qui n'admet que des images signées.}}</p>
+          <div class="chips"><span class="chip">Java 25</span><span class="chip">Helm</span><span class="chip">Argo CD</span><span class="chip">Kyverno</span></div>
+          <a class="card-cta stretched" href="#case-hiboun" data-case="hiboun">{{Read the case study||Lire l'étude de cas}}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+
+    <!-- tier 3 -->
+    <div class="work-group">
+      <div class="subhead">
+        <h3>{{Labs, client sites and earlier work||Labs, sites clients et premiers projets}}</h3>
+        <p>{{Smaller, older or narrower, and still mine.||Plus petits, plus anciens ou plus ciblés, mais bien à moi.}}</p>
+      </div>
+      <ul class="archive">
+        <li data-cat="dev sec"><a href="https://github.com/Mohamed-Ben-Naima/alfa-erp-website" target="_blank" rel="noopener"><span class="yr">2026</span><span class="nm">{{Alfa ERP website||Site Alfa ERP}}</span><span class="ds">{{Astro site with a hashed CSP and the installer's SHA-256 on the download page||Site Astro avec CSP par empreinte et le SHA-256 de l'installeur sur la page de téléchargement}}</span><span class="st">{{Repo||Dépôt}}<svg aria-hidden="true"><use href="#i-out"/></svg></span></a></li>
+        <li data-cat="cloud"><a href="https://github.com/Mohamed-Ben-Naima/student-management" target="_blank" rel="noopener"><span class="yr">2026</span><span class="nm">{{Jenkins CI/CD lab||Lab CI/CD Jenkins}}</span><span class="ds">{{Five-stage pipeline to Docker Hub, Kubernetes manifests; I led the team||Pipeline en cinq étapes vers Docker Hub, manifestes Kubernetes ; chef d'équipe}}</span><span class="st">{{Repo||Dépôt}}<svg aria-hidden="true"><use href="#i-out"/></svg></span></a></li>
+        <li data-cat="sec dev"><div class="row"><span class="yr">2026</span><span class="nm">{{KYC banking module||Module bancaire KYC}}</span><span class="ds">{{Spring Boot and Angular, Keycloak RBAC, an audit log for every review||Spring Boot et Angular, RBAC Keycloak, un journal d'audit pour chaque revue}}</span><span class="st">{{Team of 5||Équipe de 5}}</span></div></li>
+        <li data-cat="cloud sec"><div class="row"><span class="yr">2026</span><span class="nm">{{Windows Server lab||Lab Windows Server}}</span><span class="ds">{{Active Directory, DNS, DHCP and a second domain controller with Kerberos||Active Directory, DNS, DHCP et un second contrôleur de domaine avec Kerberos}}</span><span class="st">{{Team of 2||Équipe de 2}}</span></div></li>
+        <li data-cat="dev"><div class="row"><span class="yr">2026</span><span class="nm">{{Dental clinic website||Site d'un cabinet dentaire}}</span><span class="ds">{{Static site for a real clinic in Hiboun, Mahdia||Site statique pour un vrai cabinet à Hiboun, Mahdia}}</span><span class="st">Solo</span></div></li>
+        <li data-cat="dev"><div class="row"><span class="yr">2025</span><span class="nm">Tea &amp; Hive</span><span class="ds">{{FastAPI backend and React Native app for a trading community, deployed in three weeks||Backend FastAPI et app React Native pour une communauté de traders, déployés en trois semaines}}</span><span class="st">{{Internship||Stage}}</span></div></li>
+        <li data-cat="dev"><div class="row"><span class="yr">2025</span><span class="nm">MiraviaSpace</span><span class="ds">{{Travel and social platform, I owned the client side; runner-up at ESPRIT's Projects Ball||Plateforme voyage et social, j'ai porté le front ; 2<sup>e</sup> au Bal des Projets ESPRIT}}</span><span class="st">{{Team of 6||Équipe de 6}}</span></div></li>
+        <li data-cat="dev"><div class="row"><span class="yr">2024</span><span class="nm">SafeNest</span><span class="ds">{{Smart-home app with live Arduino data; I led a team of three||App domotique avec données Arduino en direct ; j'ai dirigé une équipe de trois}}</span><span class="st">{{Team lead||Chef d'équipe}}</span></div></li>
+        <li data-cat="sec"><a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener"><span class="yr">{{Ongoing||En continu}}</span><span class="nm">{{CTF practice||Pratique CTF}}</span><span class="ds">{{Web exploitation and OSINT first, then forensics, crypto and reversing||Exploitation web et OSINT d'abord, puis forensics, crypto et reverse}}</span><span class="st">TryHackMe<svg aria-hidden="true"><use href="#i-out"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section section--alt" id="experience" aria-labelledby="xp-title">
+  <div class="wrap xp">
+    <div class="xp-aside">
+      <div class="section-head section-head--flush">
+        <span class="eyebrow"><b>02</b> {{Experience||Parcours}}</span>
+        <h2 class="h2" id="xp-title">{{Real clients, <em>real deadlines.</em>||De vrais clients, <em>de vrais délais.</em>}}</h2>
+        <p class="lede">{{Four internships and a freelance contract since 2024, alongside an engineering degree where I'm first in my class.||Quatre stages et un contrat freelance depuis 2024, en parallèle d'un cycle ingénieur où je suis major de promo.}}</p>
+      </div>
+      <div class="panel pfe">
+        <span class="status is-live"><span class="dot"></span>{{Next: my PFE||Prochaine étape : mon PFE}}</span>
+        <p>{{A 4–6 month end-of-studies internship from <strong>January 2027</strong>, on-site or remote, with an internship agreement from ESPRIM. Topics I'd love:||Un stage de fin d'études de 4 à 6 mois dès <strong>janvier 2027</strong>, sur site ou à distance, avec convention de stage de l'ESPRIM. Les sujets qui me motivent :}}</p>
+        <ul class="topics">
+          <li>{{DevSecOps &amp; software supply chain: SBOMs, signing, policy as code||DevSecOps et chaîne logistique logicielle : SBOM, signature, policy as code}}</li>
+          <li>{{Identity &amp; access: OIDC, MFA, zero trust||Identité et accès : OIDC, MFA, zero trust}}</li>
+          <li>{{Cloud security &amp; Kubernetes hardening with IaC||Sécurité cloud et durcissement Kubernetes en IaC}}</li>
+          <li>{{LLM security: guardrails for AI agents||Sécurité des LLM : garde-fous pour agents IA}}</li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#contact">{{Propose a topic||Proposer un sujet}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl now">
+        <div class="tl-card">
+          <div class="tl-when"><span>{{Aug 2026 – now||Août 2026 – aujourd'hui}}</span><span class="status is-live"><span class="dot"></span>{{Current||En cours}}</span></div>
+          <h3>{{Freelance software developer||Développeur freelance}} <span>· Alfa Computers &amp; Consulting, Mahdia</span></h3>
+          <ul>
+            <li>{{Co-develop <strong>Alfa ERP</strong>, a .NET 9 accounting suite, with its lead developer: 175 of 367 commits.||Co-développement d'<strong>Alfa ERP</strong>, une suite comptable .NET 9, avec son développeur principal : 175 commits sur 367.}}</li>
+            <li>{{Designed the MCP server for AI agents, signed backups and module-level access rights.||Conception du serveur MCP pour agents IA, des sauvegardes signées et des droits d'accès par module.}}</li>
+            <li>{{Built the product website and the per-user installer, validated on a clean Windows 11 machine.||Réalisation du site du produit et de l'installeur par utilisateur, validé sur un Windows 11 vierge.}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tl">
+        <div class="tl-card">
+          <div class="tl-when"><span>{{Jul – Sep 2026||Juil. – sept. 2026}}</span><span>{{Internship||Stage}}</span></div>
+          <h3>{{Software engineering intern||Stagiaire ingénieur logiciel}} <span>· Polymaille, Ksar Hellal</span></h3>
+          <ul>
+            <li>{{Main contributor to an industrial ERP for a garment maker (about 85% of the commits); owned <strong>Stock and Sales</strong> end to end.||Contributeur principal d'un ERP industriel pour un fabricant textile (environ 85 % des commits) ; j'ai porté <strong>Stock et Vente</strong> de bout en bout.}}</li>
+            <li>{{Reviewed 575 endpoints against the OWASP Top 10: <strong>8 critical, 14 high</strong>, turned into a fix plan.||Revue de 575 endpoints face à l'OWASP Top 10 : <strong>8 critiques, 14 hautes</strong>, transformées en plan de correction.}}</li>
+            <li>{{Removed 28 month-start deadlocks and closed double-billing races with row locks.||Suppression de 28 interblocages de début de mois et des doubles facturations grâce aux verrous de ligne.}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tl edu">
+        <div class="tl-card">
+          <div class="tl-when"><span>2024 – 2027</span><span>{{Engineering degree||Diplôme d'ingénieur}}</span></div>
+          <h3>{{Cybersecurity &amp; Cloud Computing||Cybersécurité &amp; Cloud Computing}} <span>· ESPRIM Monastir ({{ESPRIT group||groupe ESPRIT}})</span></h3>
+          <ul>
+            <li>{{<strong>First in my class.</strong> Network and cloud security, DevSecOps, pentesting and ISO 27001, digital forensics, data-center design.||<strong>Major de promotion.</strong> Sécurité réseau et cloud, DevSecOps, pentest et ISO 27001, investigation numérique, conception de data center.}}</li>
+            <li>{{Team projects: MedLink, Data Center Casablanca, Sentinel, the Hermes DevSecOps pipeline.||Projets d'équipe : MedLink, Data Center Casablanca, Sentinel, le pipeline DevSecOps de Hermes.}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tl">
+        <div class="tl-card">
+          <div class="tl-when"><span>{{Mar 2024 – Aug 2025||Mars 2024 – août 2025}}</span><span>{{3 internships||3 stages}}</span></div>
+          <h3>{{Full-stack, backend &amp; mobile intern||Stagiaire full-stack, backend et mobile}} <span>· Alfa Computers, Mahdia</span></h3>
+          <ul>
+            <li>{{<strong>Hermes</strong>, my bachelor's final project, built alone: MERN, Docker, GitLab CI/CD to Render.||<strong>Hermes</strong>, mon projet de fin d'études de licence, construit seul : MERN, Docker, GitLab CI/CD vers Render.}}</li>
+            <li>{{<strong>SafeNest</strong>: led a team of three on a smart-home app with live Arduino data.||<strong>SafeNest</strong> : j'ai dirigé une équipe de trois sur une app domotique avec données Arduino en direct.}}</li>
+            <li>{{<strong>Tea &amp; Hive</strong>: a FastAPI backend and React Native app, live on Render in three weeks.||<strong>Tea &amp; Hive</strong> : un backend FastAPI et une app React Native, en ligne sur Render en trois semaines.}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tl edu">
+        <div class="tl-card">
+          <div class="tl-when"><span>2021 – 2024</span><span>{{Bachelor's||Licence}}</span></div>
+          <h3>{{BSc Software Engineering||Licence en génie logiciel}} <span>· ISIMa, Mahdia</span></h3>
+          <ul><li>{{Graduated with <strong>highest honours</strong>. Algorithms, databases, networks and systems.||Diplômé avec <strong>mention très bien</strong>. Algorithmique, bases de données, réseaux et systèmes.}}</li></ul>
+        </div>
+      </li>
+      <li class="tl">
+        <div class="tl-card">
+          <div class="tl-when"><span>{{2024 – now||2024 – aujourd'hui}}</span><span>{{Community||Associatif}}</span></div>
+          <h3>{{Co-founder, Hunters Club||Cofondateur, Hunters Club}} <span>· ESPRIM</span></h3>
+          <ul>
+            <li>{{Built a 20+ member club that sends CTF teams to competitions across Tunisia; ran its CyberSphere Congress ambassador campaign.||Création d'un club de plus de 20 membres qui envoie des équipes CTF en compétition partout en Tunisie ; campagne d'ambassadeur pour le CyberSphere Congress.}}</li>
+            <li>{{Led the Cyber &amp; Cloud committee at DevTalents (30+ members): LPIC-1 prep and an n8n automation workshop.||Responsable du comité Cyber &amp; Cloud de DevTalents (plus de 30 membres) : préparation LPIC-1 et atelier d'automatisation n8n.}}</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><b>03</b> {{Skills||Compétences}}</span>
+      <h2 class="h2" id="skills-title">{{Every tool here has <em>shipped something.</em>||Chaque outil ici a <em>servi en vrai.</em>}}</h2>
+      <p class="lede">{{No logo wall. Six areas, the tools I reach for, and the project that proves each one.||Pas de mur de logos. Six domaines, les outils que j'utilise, et le projet qui le prouve.}}</p>
+    </div>
+    <div class="caps">
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--sec"><use href="#i-shield"/></svg></span><h3>{{Application &amp; identity security||Sécurité applicative et identité}}</h3></div>
+        <p>{{Login flows that hold up in review: sessions, MFA, lockout, CSRF, and an OWASP eye on every endpoint.||Des flux de connexion qui tiennent en revue : sessions, MFA, verrouillage, CSRF, et un œil OWASP sur chaque endpoint.}}</p>
+        <div class="tools"><span class="tool-i"><img src="/assets/icons/keycloak.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">Keycloak</span><span class="tool-i txt">OAuth2 · OIDC</span><span class="tool-i txt">TOTP MFA</span><span class="tool-i"><img src="/assets/icons/owasp.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">OWASP Top 10</span><span class="tool-i"><img src="/assets/icons/burpsuite.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Burp Suite</span><span class="tool-i"><img src="/assets/icons/kalilinux.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Kali</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> MedLink · Polymaille · Aurum</p>
+      </article>
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--dev"><use href="#i-infinity"/></svg></span><h3>{{DevSecOps &amp; CI/CD||DevSecOps et CI/CD}}</h3></div>
+        <p>{{Pipelines as code where a leaked secret, a failed gate or a critical CVE stops the release.||Des pipelines en code où un secret exposé, une porte échouée ou une CVE critique arrête la livraison.}}</p>
+        <div class="tools"><span class="tool-i"><img src="/assets/icons/jenkins.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Jenkins</span><span class="tool-i"><img src="/assets/icons/github-actions.svg" alt="" width="18" height="18" loading="lazy" decoding="async">GitHub Actions</span><span class="tool-i"><img src="/assets/icons/gitlab.svg" alt="" width="18" height="18" loading="lazy" decoding="async">GitLab CI</span><span class="tool-i"><img src="/assets/icons/sonarqube.svg" alt="" width="18" height="18" loading="lazy" decoding="async">SonarQube</span><span class="tool-i"><img src="/assets/icons/trivy.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Trivy</span><span class="tool-i txt">Gitleaks</span><span class="tool-i"><img src="/assets/icons/codeql.svg" alt="" width="18" height="18" loading="lazy" decoding="async">CodeQL</span><span class="tool-i txt">OWASP ZAP</span><span class="tool-i txt">Nexus</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> Hermes · MedLink · {{Jenkins lab||Lab Jenkins}}</p>
+      </article>
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--cloud"><use href="#i-cloud"/></svg></span><h3>{{Cloud &amp; containers||Cloud et conteneurs}}</h3></div>
+        <p>{{Hardened images, Kubernetes with network policies and rollbacks, and cloud bills I can explain.||Des images durcies, Kubernetes avec network policies et rollbacks, et des factures cloud que je sais expliquer.}}</p>
+        <div class="tools"><span class="tool-i"><img src="/assets/icons/docker.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Docker</span><span class="tool-i"><img src="/assets/icons/kubernetes.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Kubernetes</span><span class="tool-i"><img src="/assets/icons/helm.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Helm</span><span class="tool-i"><img src="/assets/icons/aws.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">AWS</span><span class="tool-i"><img src="/assets/icons/openstack.svg" alt="" width="18" height="18" loading="lazy" decoding="async">OpenStack</span><span class="tool-i"><img src="/assets/icons/terraform.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Terraform</span><span class="tool-i"><img src="/assets/icons/nginx.svg" alt="" width="18" height="18" loading="lazy" decoding="async">NGINX</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> Hermes · Green Cloud · Sentinel</p>
+      </article>
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--cloud"><use href="#i-net"/></svg></span><h3>{{Networks &amp; infrastructure||Réseaux et infrastructure}}</h3></div>
+        <p>{{Segmented, redundant networks where every packet crosses a rule I wrote on purpose.||Des réseaux segmentés et redondants où chaque paquet traverse une règle écrite exprès.}}</p>
+        <div class="tools"><span class="tool-i"><img src="/assets/icons/cisco.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Cisco IOS</span><span class="tool-i"><img src="/assets/icons/pfsense.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">pfSense</span><span class="tool-i txt">GNS3</span><span class="tool-i txt">BGP · OSPF · HSRP</span><span class="tool-i txt">VLAN · 802.1Q</span><span class="tool-i txt">Active Directory</span><span class="tool-i"><img src="/assets/icons/linux-tux.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Linux</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> Data Center Casablanca · Sentinel</p>
+      </article>
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--sec"><use href="#i-radar"/></svg></span><h3>{{Detection &amp; monitoring||Détection et supervision}}</h3></div>
+        <p>{{Alerts that fire, reach a person and resolve, and a SIEM that hears from every agent.||Des alertes qui se déclenchent, atteignent quelqu'un et se résolvent, et un SIEM qui reçoit les logs de chaque agent.}}</p>
+        <div class="tools"><span class="tool-i txt">Wazuh</span><span class="tool-i"><img src="/assets/icons/prometheus.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Prometheus</span><span class="tool-i"><img src="/assets/icons/grafana.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Grafana</span><span class="tool-i txt">Loki</span><span class="tool-i txt">Zabbix</span><span class="tool-i"><img src="/assets/icons/wireshark.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Wireshark</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> Sentinel · Hermes · Data Center</p>
+      </article>
+      <article class="cap">
+        <div class="cap-head"><span class="cap-ico" aria-hidden="true"><svg class="tag--dev"><use href="#i-code"/></svg></span><h3>{{Software engineering||Génie logiciel}}</h3></div>
+        <p>{{Backends with clear boundaries, tests written first, and decisions kept in ADRs.||Des backends aux frontières nettes, des tests écrits d'abord, et des décisions consignées en ADR.}}</p>
+        <div class="tools"><span class="tool-i"><img src="/assets/icons/springboot.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Spring Boot</span><span class="tool-i"><img src="/assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async">.NET · C#</span><span class="tool-i"><img src="/assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Node.js</span><span class="tool-i"><img src="/assets/icons/fastapi.svg" alt="" width="18" height="18" loading="lazy" decoding="async">FastAPI</span><span class="tool-i"><img src="/assets/icons/react.svg" alt="" width="18" height="18" loading="lazy" decoding="async">React</span><span class="tool-i"><img src="/assets/icons/angular.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Angular</span><span class="tool-i"><img src="/assets/icons/postgres.svg" alt="" width="18" height="18" loading="lazy" decoding="async">PostgreSQL</span><span class="tool-i"><img src="/assets/icons/mongodb.svg" alt="" width="18" height="18" loading="lazy" decoding="async">MongoDB</span></div>
+        <p class="proven"><b>{{Proven in||Prouvé dans}}</b> Alfa ERP · Polymaille · Hermes</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOGNITION ============ -->
+<section class="section section--alt" id="recognition" aria-labelledby="rec-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><b>04</b> {{Recognition||Distinctions}}</span>
+      <h2 class="h2" id="rec-title">{{I show up, compete, <em>and place.</em>||Je m'inscris, je concours, <em>je monte sur le podium.</em>}}</h2>
+    </div>
+    <div class="rec">
+      <div class="panel">
+        <h3><svg aria-hidden="true"><use href="#i-trophy"/></svg>{{Competitions||Compétitions}}</h3>
+        <ul class="awards">
+          <li><span class="place">2<sup>{{nd||e}}</sup></span><div><b>{{Insight CyberSecurity Hackathon 2025||Insight CyberSecurity Hackathon 2025}}</b><span>{{Team Phoenix · IEEE ESPRIM Student Branch · Nov 2025||Équipe Phoenix · IEEE ESPRIM Student Branch · nov. 2025}}</span></div></li>
+          <li><span class="place">2<sup>{{nd||e}}</sup> · 4<sup>{{th||e}}</sup></span><div><b>{{Polytech Sousse CTF||CTF Polytech Sousse}}</b><span>{{Two Hunters Club teams on the podium and in the top four||Deux équipes du Hunters Club, sur le podium et dans le top 4}}</span></div></li>
+          <li><span class="place">2<sup>{{nd||e}}</sup></span><div><b>{{ESPRIT Projects Ball 2025||Bal des Projets ESPRIT 2025}}</b><span>{{MiraviaSpace, travel and social platform · team of 6||MiraviaSpace, plateforme voyage et social · équipe de 6}}</span></div></li>
+          <li><span class="place">2<sup>{{nd||e}}</sup></span><div><b>{{Clean &amp; Green Hackathon 2025||Hackathon Clean &amp; Green 2025}}</b><span>BioUnit</span></div></li>
+          <li><span class="place alt">{{Nom.||Nom.}}</span><div><b>{{ESPRIT Projects Ball 2026||Bal des Projets ESPRIT 2026}}</b><span>{{Nominated for Sentinel, the secured banking infrastructure||Nominé pour Sentinel, l'infrastructure bancaire sécurisée}}</span></div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><svg aria-hidden="true"><use href="#i-badge"/></svg>{{Certifications||Certifications}}</h3>
+        <div class="certs">
+          <a class="cert" href="https://courses.redteamleaders.com/exam-completion/3faf9eca16313401" target="_blank" rel="noopener"><b>{{Certified LLM Security Professional (CLLMSP)||Certified LLM Security Professional (CLLMSP)}}</b><span>Red Team Leaders · {{Jun 2026||juin 2026}} · {{verify ↗||vérifier ↗}}</span></a>
+          <a class="cert" href="https://courses.redteamleaders.com/exam-completion/86e6410a42e6a27e" target="_blank" rel="noopener"><b>{{Certified Red Team Operations Management (CRTOM)||Certified Red Team Operations Management (CRTOM)}}</b><span>Red Team Leaders · {{Jan 2026||janv. 2026}} · {{verify ↗||vérifier ↗}}</span></a>
+          <div class="cert prog"><b>Cisco CCNA 200-301</b><span>{{In progress · target 2027||En cours · objectif 2027}}</span></div>
+          <div class="cert"><b>{{Certified Phishing Prevention Specialist||Certified Phishing Prevention Specialist}}</b><span>Hack &amp; Fix Academy · {{Dec 2025||déc. 2025}}</span></div>
+          <div class="cert"><b>{{Cybersecurity Career Starter||Cybersecurity Career Starter}}</b><span>Hack &amp; Fix Academy · {{Dec 2025||déc. 2025}}</span></div>
+          <div class="cert"><b>{{Building AI Agents with Multimodal Models||Building AI Agents with Multimodal Models}}</b><span>DeepLearning.AI</span></div>
+          <div class="cert"><b>{{AI Workflow Automation||Automatisation de workflows IA}}</b><span>n8n · 2026</span></div>
+          <div class="cert"><b>{{Full-Stack MERN, 100 hours||Full-Stack MERN, 100 heures}}</b><span>Alfa Computers · 2024</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <figure class="portrait">
+      <img src="/assets/img/profile-480.webp" srcset="/assets/img/profile-360.webp 360w, /assets/img/profile-480.webp 480w, /assets/img/profile.webp 720w" sizes="(max-width: 860px) 90vw, 420px" width="480" height="600" loading="lazy" decoding="async" alt="{{Illustrated portrait of Mohamed smiling on a sunny street in Mahdia, wearing a dark shirt and a lanyard badge.||Portrait illustré de Mohamed, souriant dans une rue ensoleillée de Mahdia, chemise sombre et badge autour du cou.}}">
+      <figcaption class="portrait-tag"><span>Mahdia, {{Tunisia||Tunisie}}</span><span class="status is-live"><span class="dot"></span>{{open to work||disponible}}</span></figcaption>
+    </figure>
+    <div class="about-copy">
+      <span class="eyebrow"><b>05</b> {{About||À propos}}</span>
+      <h2 class="h2" id="about-title">{{The short version, <em>from me.</em>||La version courte, <em>par moi.</em>}}</h2>
+      <p class="big">{{I got into security through CTFs, and it changed how I write code. Now I look at an endpoint and ask how I'd attack it before I ask how to make it faster.||Je suis arrivé à la sécurité par les CTF, et ça a changé ma façon de coder. Devant un endpoint, je me demande comment je l'attaquerais avant de chercher à le rendre plus rapide.}}</p>
+      <p>{{Before any of this I was a lifeguard at a hotel, a barista, a waiter and a construction worker. Those jobs taught me what calm under pressure looks like, and how much a team depends on the person who says "I'll handle it" and then does.||Avant tout ça, j'ai été maître-nageur dans un hôtel, barista, serveur et ouvrier en bâtiment. Ces jobs m'ont appris ce qu'est le calme sous pression, et combien une équipe compte sur celui qui dit « je m'en occupe » et le fait vraiment.}}</p>
+      <p>{{I like owning a piece end to end: the login of MedLink, the Stock module at Polymaille, the MCP server of Alfa ERP. I write down why I chose something, and I'm happy to be told I'm wrong in a code review.||J'aime porter un sujet de bout en bout : la connexion de MedLink, le module Stock chez Polymaille, le serveur MCP d'Alfa ERP. J'écris pourquoi j'ai fait un choix, et j'accepte volontiers d'avoir tort en revue de code.}}</p>
+      <dl class="facts-row">
+        <div class="fact"><dt>{{Languages||Langues}}</dt><dd>{{Arabic (native), French (C1), English (professional, TOEIC B2), German (A2)||Arabe (maternelle), français (C1), anglais (professionnel, TOEIC B2), allemand (A2)}}</dd></div>
+        <div class="fact"><dt>{{Working style||Façon de travailler}}</dt><dd>{{Test-first, ADRs, small pull requests, and asking early when I'm stuck||Test-first, ADR, petites pull requests, et je demande tôt quand je bloque}}</dd></div>
+      </dl>
+      <div class="offline">
+        <div class="off"><b>{{Kickboxing||Kickboxing}}</b><span>{{Showing up when it hurts.||Venir même quand ça fait mal.}}</span></div>
+        <div class="off"><b>{{Lifting||Musculation}}</b><span>{{Progressive overload, for code too.||La surcharge progressive, aussi pour le code.}}</span></div>
+        <div class="off"><b>{{Chess||Échecs}}</b><span>{{Reading a few moves ahead.||Voir quelques coups à l'avance.}}</span></div>
+        <div class="off"><b>{{Scouts||Scoutisme}}</b><span>{{I run the tech for my group in Hiboun.||Je gère la tech de mon groupe à Hiboun.}}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <span class="eyebrow"><b>06</b> Contact</span>
+        <h2 class="h2" id="contact-title">{{Let's build something <em>that holds.</em>||Construisons quelque chose <em>de solide.</em>}}</h2>
+        <p class="lede">{{I'm looking for a team that ships real software and takes security seriously, for a 4–6 month PFE from January 2027. E-mail is the fastest way to reach me; I reply within a day.||Je cherche une équipe qui livre du vrai logiciel et prend la sécurité au sérieux, pour un PFE de 4 à 6 mois dès janvier 2027. L'e-mail est le plus rapide ; je réponds sous 24 heures.}}</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="mailto:medbennaima2021@gmail.com?subject={{PFE%20internship||Stage%20PFE}}">{{Write to me||M'écrire}}<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="btn" type="button" data-copy-email>{{Copy e-mail||Copier l'e-mail}}<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+      <div class="channels">
+        <a class="channel" href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/linkedin-icon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"></span><span><b>LinkedIn</b><span>in/mohamed-ben-naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="channel" href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/github-icon.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy" decoding="async"></span><span><b>GitHub</b><span>Mohamed-Ben-Naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="channel" href="tel:+21625577542"><span class="channel-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>{{Phone||Téléphone}}</b><span>+216 25 577 542</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="channel" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>{{CV in English||CV en anglais}}</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="channel" href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>{{CV in French||CV en français}}</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <p>© <span data-year>2026</span> Mohamed Ben Naima · Mahdia, {{Tunisia||Tunisie}}</p>
+      <small>{{No framework, no tracker, no cookie. Strict CSP with Trusted Types.||Sans framework, sans traceur, sans cookie. CSP stricte avec Trusted Types.}} <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">{{Read the source||Lire le code}}</a> · <a class="link" href="/.well-known/security.txt">security.txt</a><br>{{Product names and logos belong to their owners.||Les noms et logos de produits appartiennent à leurs propriétaires.}}</small>
+    </div>
+    <nav aria-label="{{Footer||Pied de page}}">
+      <a href="#work">{{Work||Projets}}</a>
+      <a href="#experience">{{Experience||Parcours}}</a>
+      <a href="#skills">{{Skills||Compétences}}</a>
+      <a href="#recognition">{{Recognition||Distinctions}}</a>
+      <a href="#top">{{Back to top||Haut de page}}</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============ CASE-STUDY DIALOG ============ -->
+<dialog class="case" id="case" aria-labelledby="case-title">
+  <div class="case-inner">
+    <div class="case-head"><span class="case-label"></span><button class="case-close" type="button" aria-label="{{Close the case study||Fermer l'étude de cas}}"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="case-body case-slot"></div>
+  </div>
+</dialog>
+
+<dialog class="cmdk" id="cmdk" aria-label="{{Command menu||Menu de commandes}}">
+  <div class="cmdk-in"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="{{Search the site or type a command||Chercher sur le site ou taper une commande}}" placeholder="{{Jump to a project, download the CV, or try whoami…||Aller à un projet, télécharger le CV, ou essayer whoami…}}" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+  <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="{{Results||Résultats}}"></div>
+  <pre class="cmdk-out" hidden></pre>
+  <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> {{move||naviguer}}</span><span><kbd>↵</kbd> {{open||ouvrir}}</span><span><kbd>/</kbd> {{toggle||afficher}}</span></div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ CASE STUDIES ============ -->
+<template id="tpl-hermes" data-title="Hermes" data-label="{{Case study 01 · DevSecOps||Étude de cas 01 · DevSecOps}}">
+  <header><h2>{{Hermes: from a solo shop to a pipeline that says no||Hermes : d'une boutique solo à un pipeline qui sait dire non}}</h2><p class="sub">{{E-commerce platform · built alone since 2024 · DevSecOps project with a team of 3, defended November 2026||Plateforme e-commerce · construite seul depuis 2024 · projet DevSecOps en équipe de 3, soutenu en novembre 2026}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{Product: solo. Pipeline: I owned delivery (Docker, Nexus, Kubernetes)||Produit : solo. Pipeline : j'ai porté la livraison (Docker, Nexus, Kubernetes)}}</dd></div>
+    <div><dt>{{Period||Période}}</dt><dd>{{Mar 2024 – Nov 2026||Mars 2024 – nov. 2026}}</dd></div>
+    <div><dt>Release</dt><dd>v1.0.2</dd></div>
+    <div><dt>{{Status||Statut}}</dt><dd>{{Live demo shop||Boutique de démo en ligne}}</dd></div>
+  </dl>
+  <section><h3>{{The problem||Le problème}}</h3><p>{{Hermes started as my bachelor's final project: a React storefront and admin in English, French and Arabic, an Express and MongoDB API, carts, promo codes, PDF invoices. It worked, but every release was a leap of faith. Nothing stopped me from shipping a leaked secret, a broken test or a vulnerable base image.||Hermes est né comme mon projet de fin de licence : une vitrine et un back-office React en anglais, français et arabe, une API Express et MongoDB, panier, codes promo, factures PDF. Ça marchait, mais chaque livraison était un pari. Rien ne m'empêchait de livrer un secret exposé, un test cassé ou une image de base vulnérable.}}</p></section>
+  <section><h3>{{What I built||Ce que j'ai construit}}</h3><ul>
+    <li>{{Hardened the product first: fixed an IDOR on orders, made stock reservation atomic with rollback, added Helmet, rate limits, Joi validation and caching.||D'abord durcir le produit : correction d'une IDOR sur les commandes, réservation de stock atomique avec rollback, Helmet, limites de débit, validation Joi et cache.}}</li>
+    <li>{{A <strong>14-stage Jenkinsfile</strong>: install, lint and Gitleaks in parallel, unit tests, integration tests, SonarQube, quality gate, Dependency-Check, version, build, Nexus, Docker images, Trivy, push, deploy with smoke tests.||Un <strong>Jenkinsfile de 14 étapes</strong> : installation, lint et Gitleaks en parallèle, tests unitaires, tests d'intégration, SonarQube, porte qualité, Dependency-Check, version, build, Nexus, images Docker, Trivy, push, déploiement avec smoke tests.}}</li>
+    <li>{{Jenkins as code: a controller with no executors, and throwaway Docker agents that reach Docker only through a socket proxy.||Jenkins en code : un contrôleur sans exécuteur, et des agents Docker jetables qui n'atteignent Docker que via un proxy de socket.}}</li>
+    <li>{{A webhook relay so Jenkins behind NAT needs no open port. Write-once releases in Nexus: republishing is refused, anonymous reads get a 401.||Un relais de webhook pour que Jenkins derrière un NAT n'ouvre aucun port. Des versions immuables dans Nexus : republier est refusé, la lecture anonyme reçoit un 401.}}</li>
+    <li>{{Kubernetes with NetworkPolicies, deploys pinned by image digest, automatic rollback, Prometheus alerts that e-mail and resolve, and a tested MongoDB backup.||Kubernetes avec NetworkPolicies, déploiements figés par digest, rollback automatique, alertes Prometheus qui envoient un e-mail puis se résolvent, et une sauvegarde MongoDB testée.}}</li>
+  </ul></section>
+  <div class="case-flow" aria-label="{{Delivery flow||Chaîne de livraison}}"><span>git push</span><i>→</i><span>Jenkins · 14 {{stages||étapes}}</span><i>→</i><span>Nexus · GHCR</span><i>→</i><span>Kubernetes · digest</span><i>→</i><span>Prometheus · {{alert||alerte}}</span></div>
+  <section><h3>{{Security decisions||Choix de sécurité}}</h3><ul>
+    <li>{{Every gate blocks. A deliberately failing test stops the run; so does the custom SonarQube gate.||Chaque porte bloque. Un test volontairement faux arrête le build ; la porte SonarQube personnalisée aussi.}}</li>
+    <li>{{Trivy runs before the push, not after. When it found 9 fixable high and critical CVEs in an outdated base image, the push and the deploy were skipped.||Trivy passe avant le push, pas après. Quand il a trouvé 9 CVE hautes et critiques corrigeables dans une image de base obsolète, le push et le déploiement ont été annulés.}}</li>
+    <li>{{A written threat model, CycloneDX SBOMs, and Gitleaks over the full history.||Un modèle de menaces écrit, des SBOM CycloneDX, et Gitleaks sur tout l'historique.}}</li>
+  </ul></section>
+  <section><h3>{{Results||Résultats}}</h3><ul>
+    <li>{{Final run: <strong>all 14 stages green in 6.6 minutes</strong>, and the pods run exactly the pushed digests.||Dernier build : <strong>les 14 étapes au vert en 6,6 minutes</strong>, et les pods exécutent exactement les digests poussés.}}</li>
+    <li>{{SonarQube went from 40 bugs, 4 vulnerabilities and 33 code smells to <strong>zero</strong>. Dependency-Check: 424 dependencies, none blocking.||SonarQube est passé de 40 bugs, 4 vulnérabilités et 33 code smells à <strong>zéro</strong>. Dependency-Check : 424 dépendances, aucune bloquante.}}</li>
+    <li>{{82 unit and 108 integration tests. During a deliberately broken release, <strong>25 of 25 requests returned HTTP 200</strong> thanks to the rollback.||82 tests unitaires et 108 tests d'intégration. Pendant une version volontairement cassée, <strong>25 requêtes sur 25 ont répondu HTTP 200</strong> grâce au rollback.}}</li>
+    <li>{{Two releases hit start-up races at deploy. I kept them as written incidents and fixed both.||Deux versions ont rencontré des conditions de course au démarrage. Je les ai gardées comme incidents documentés et corrigé les deux.}}</li>
+  </ul></section>
+  <section><h3>{{What I'd do next||Et ensuite}}</h3><p>{{Sign images with cosign and verify them at admission, then move from Minikube to a managed cluster with Terraform.||Signer les images avec cosign et les vérifier à l'admission, puis passer de Minikube à un cluster managé avec Terraform.}}</p></section>
+  <div class="chips"><span class="chip">React</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Jenkins</span><span class="chip">SonarQube</span><span class="chip">Trivy</span><span class="chip">Nexus</span><span class="chip">Kubernetes</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div>
+  <div class="case-links"><a class="btn btn--primary btn--sm" href="https://hermes-eshop.netlify.app/" target="_blank" rel="noopener">{{Visit the live shop||Voir la boutique}}<svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+  <p class="case-note">{{The pipeline repository is private; I'm glad to walk through it in an interview.||Le dépôt du pipeline est privé ; je le présente volontiers en entretien.}}</p>
+</template>
+
+<template id="tpl-medlink" data-title="MedLink" data-label="{{Case study 02 · Identity &amp; AppSec||Étude de cas 02 · Identité &amp; AppSec}}">
+  <header><h2>{{MedLink: a login the browser can't leak||MedLink : une connexion que le navigateur ne peut pas faire fuiter}}</h2><p class="sub">{{Healthcare portal for three clinics · ESPRIM team of 6, Scrum · in production since November 2026||Portail de santé pour trois cliniques · équipe ESPRIM de 6, Scrum · en production depuis novembre 2026}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{Identity &amp; authentication owner||Responsable identité et authentification}}</dd></div>
+    <div><dt>{{Period||Période}}</dt><dd>{{Oct 2026 – now||Oct. 2026 – aujourd'hui}}</dd></div>
+    <div><dt>Commits</dt><dd>{{259, 2nd of 6||259, 2<sup>e</sup> sur 6}}</dd></div>
+    <div><dt>{{Status||Statut}}</dt><dd>{{v1.3.0 in production||v1.3.0 en production}}</dd></div>
+  </dl>
+  <section><h3>{{The problem||Le problème}}</h3><p>{{Patients, practitioners and staff across three clinics share one portal. Health data raises the bar: a stolen token, a guessable account or a session left open on a reception desk is a real incident, not a bug report.||Patients, praticiens et personnel de trois cliniques partagent un même portail. Les données de santé placent la barre haut : un jeton volé, un compte devinable ou une session restée ouverte à l'accueil, c'est un vrai incident, pas un ticket.}}</p></section>
+  <section><h3>{{What I built||Ce que j'ai construit}}</h3><ul>
+    <li>{{A <strong>backend-for-frontend</strong> design: the API is the only component that talks to Keycloak. The browser holds an HttpOnly, SameSite=Strict, Secure cookie and an XSRF token, nothing else.||Une architecture <strong>backend-for-frontend</strong> : l'API est le seul composant qui parle à Keycloak. Le navigateur ne détient qu'un cookie HttpOnly, SameSite=Strict, Secure et un jeton XSRF.}}</li>
+    <li>{{Account protection: a 15-minute lock after the 5th failed login, password history, and a log of failures, lockouts and account changes.||Protection des comptes : verrouillage de 15 minutes après le 5<sup>e</sup> échec, historique des mots de passe, et journal des échecs, verrouillages et changements de compte.}}</li>
+    <li>{{<strong>TOTP MFA for staff</strong> (RFC 6238), with secrets encrypted in AES-256-GCM and one-time enrolment links by e-mail.||<strong>MFA TOTP pour le personnel</strong> (RFC 6238), secrets chiffrés en AES-256-GCM et liens d'inscription à usage unique par e-mail.}}</li>
+    <li>{{15-minute idle timeout on both sides; the API refuses old sessions whatever Keycloak says. Sign-up never reveals whether an e-mail is registered.||Expiration après 15 minutes d'inactivité des deux côtés ; l'API refuse les anciennes sessions quoi qu'en dise Keycloak. L'inscription ne révèle jamais si un e-mail existe.}}</li>
+    <li>{{Rate limits stored in PostgreSQL, so every API instance shares them; API docs switched off in staging and production, with tests that prove it.||Limites de débit stockées dans PostgreSQL, donc partagées par toutes les instances ; documentation de l'API coupée en staging et en production, avec des tests qui le prouvent.}}</li>
+  </ul></section>
+  <div class="case-flow"><span>{{browser||navigateur}}</span><i>→</i><span>cookie + XSRF</span><i>→</i><span>MedLink API</span><i>→</i><span>Keycloak 26.8</span></div>
+  <section><h3>{{Security decisions||Choix de sécurité}}</h3><ul>
+    <li>{{In code review I found that an account holding two roles could see across them. Login now <strong>fails closed</strong> for dual-role accounts.||En revue de code, j'ai trouvé qu'un compte à deux rôles pouvait voir de l'un à l'autre. La connexion <strong>échoue désormais par défaut</strong> pour ces comptes.}}</li>
+    <li>{{Every change landed test-first: a red test, then the fix.||Chaque changement est arrivé en test-first : un test rouge, puis la correction.}}</li>
+    <li>{{I contributed to a CI the team built together: CodeQL, OWASP Dependency-Check, Trivy, Gitleaks and OWASP ZAP, signed images with SBOM attestation, Terraform environments.||J'ai contribué à une CI construite en équipe : CodeQL, OWASP Dependency-Check, Trivy, Gitleaks et OWASP ZAP, images signées avec attestation SBOM, environnements Terraform.}}</li>
+  </ul></section>
+  <section><h3>{{Results||Résultats}}</h3><p>{{The portal has run in production since 26 November 2026, at med-l.ink. I'm the second-largest contributor of six and the main author of the architecture document.||Le portail tourne en production depuis le 26 novembre 2026, sur med-l.ink. Je suis le deuxième contributeur sur six et l'auteur principal du document d'architecture.}}</p></section>
+  <div class="chips"><span class="chip">Spring Boot 4.1</span><span class="chip">Java 17</span><span class="chip">Keycloak 26.8</span><span class="chip">PostgreSQL 18</span><span class="chip">Testcontainers</span><span class="chip">React</span><span class="chip">GitHub Actions</span><span class="chip">Terraform</span></div>
+  <div class="case-links"><a class="btn btn--primary btn--sm" href="https://github.com/assali-mohamed-ali/api-MedLink" target="_blank" rel="noopener">{{API repository||Dépôt de l'API}}<svg aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--sm" href="https://med-l.ink" target="_blank" rel="noopener">med-l.ink<svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</template>
+
+<template id="tpl-datacenter" data-title="Data Center Casablanca" data-label="{{Case study 03 · Network &amp; infrastructure||Étude de cas 03 · Réseau &amp; infrastructure}}">
+  <header><h2>{{Data Center Casablanca: Tier III, end to end||Data Center Casablanca : Tier III, de bout en bout}}</h2><p class="sub">{{ESPRIM fifth-year project · main contributor · defended November 2026||Projet de 5<sup>e</sup> année ESPRIM · contributeur principal · soutenu en novembre 2026}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{Main contributor: network, security, monitoring, 3D||Contributeur principal : réseau, sécurité, supervision, 3D}}</dd></div>
+    <div><dt>{{Period||Période}}</dt><dd>{{Sep – Nov 2026||Sept. – nov. 2026}}</dd></div>
+    <div><dt>{{Lab||Lab}}</dt><dd>{{32 nodes, 14 servers||32 nœuds, 14 serveurs}}</dd></div>
+    <div><dt>{{Checks||Contrôles}}</dt><dd>{{105 of 107 passing||105 sur 107 réussis}}</dd></div>
+  </dl>
+  <section><h3>{{The brief||Le cahier des charges}}</h3><p>{{Design a data-center campus to TIA-942 Rated-3: the site, the power, the buildings, the network and the services, and prove it survives the failures it was designed for.||Concevoir un campus de data center selon TIA-942 Rated-3 : le site, l'énergie, les bâtiments, le réseau et les services, et prouver qu'il survit aux pannes prévues.}}</p></section>
+  <section><h3>{{What I built||Ce que j'ai construit}}</h3><ul>
+    <li>{{A 32-node GNS3 lab: edge, core and leaf layers, eBGP to two ISPs with local preference and prepending, OSPF, HSRP tuned to 1 s / 3 s to stop flapping, Rapid PVST+ roots aligned with HSRP, LACP.||Un lab GNS3 de 32 nœuds : couches edge, core et leaf, eBGP vers deux FAI avec local preference et prepending, OSPF, HSRP réglé à 1 s / 3 s contre le flapping, racines Rapid PVST+ alignées sur HSRP, LACP.}}</li>
+    <li>{{A pfSense HA pair with CARP and pfsync, default deny, a DMZ, a management VRF, a bastion behind TOTP MFA and a written access matrix.||Une paire pfSense HA en CARP et pfsync, refus par défaut, une DMZ, une VRF d'administration, un bastion derrière MFA TOTP et une matrice d'accès écrite.}}</li>
+    <li>{{<strong>Infrastructure as code</strong>: one YAML inventory and Python generators produce device configs, firewall rules, the topology, server deployment and monitoring.||<strong>Infrastructure as code</strong> : un inventaire YAML et des générateurs Python produisent les configs, les règles du pare-feu, la topologie, le déploiement des serveurs et la supervision.}}</li>
+    <li>{{Zabbix over SNMPv3 and Grafana: the alarm fires within 10 seconds of a power-path failure. TrueNAS snapshots restore with a SHA-256 check.||Zabbix en SNMPv3 et Grafana : l'alarme part en moins de 10 secondes après une panne d'alimentation. Les snapshots TrueNAS se restaurent avec contrôle SHA-256.}}</li>
+    <li>{{The campus in Blender, with photoreal Cycles renders and a 34-second drone fly-through, plus a scripted pipeline that edits the demo video.||Le campus sous Blender, avec rendus photoréalistes Cycles et un survol en drone de 34 secondes, plus un pipeline scripté qui monte la vidéo de démo.}}</li>
+  </ul></section>
+  <section><h3>{{Decisions||Décisions}}</h3><p>{{Tier III over Tier IV for cost, two high-voltage feeds, three buildings. Each choice is an ADR with the option we turned down.||Tier III plutôt que Tier IV pour le coût, deux arrivées haute tension, trois bâtiments. Chaque choix est un ADR qui garde l'option écartée.}}</p></section>
+  <section><h3>{{Results||Résultats}}</h3><p>{{A verification guide of 107 checks, 105 passing, and a defence in front of the jury. The failover scenarios beyond those checks were planned but not all run, and I say so.||Un guide de vérification de 107 contrôles, dont 105 réussis, et une soutenance devant le jury. Les scénarios de bascule au-delà de ces contrôles ont été planifiés mais pas tous joués, et je le dis.}}</p></section>
+  <div class="chips"><span class="chip">GNS3</span><span class="chip">Cisco IOS</span><span class="chip">pfSense</span><span class="chip">BGP</span><span class="chip">Zabbix</span><span class="chip">Grafana</span><span class="chip">TrueNAS</span><span class="chip">Python</span><span class="chip">Blender</span></div>
+</template>
+
+<template id="tpl-alfa" data-title="Alfa ERP" data-label="{{Case study 04 · Shipped software||Étude de cas 04 · Logiciel livré}}">
+  <header><h2>{{Alfa ERP: the AI proposes, the accountant decides||Alfa ERP : l'IA propose, le comptable décide}}</h2><p class="sub">{{Accounting and commercial ERP for Tunisia, Morocco, Algeria, France and Belgium · Alfa Computers &amp; Consulting · freelance, team of 2||ERP comptable et commercial pour la Tunisie, le Maroc, l'Algérie, la France et la Belgique · Alfa Computers &amp; Consulting · freelance, équipe de 2}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{Co-developer, with the lead developer||Co-développeur, avec le développeur principal}}</dd></div>
+    <div><dt>{{Period||Période}}</dt><dd>{{Aug 2026 – now||Août 2026 – aujourd'hui}}</dd></div>
+    <div><dt>Commits</dt><dd>{{175 of 367||175 sur 367}}</dd></div>
+    <div><dt>{{Status||Statut}}</dt><dd>{{Shipping, v0.3.6||Livré, v0.3.6}}</dd></div>
+  </dl>
+  <section><h3>{{The product||Le produit}}</h3><p>{{A Windows desktop ERP on .NET 9 and WPF. One binary runs on SQLite for small firms or PostgreSQL for larger ones. Accounting data is unforgiving: money is decimal, the Tunisian dinar has three decimals, and nothing reaches the books without a person signing off.||Un ERP de bureau Windows en .NET 9 et WPF. Un seul binaire tourne sur SQLite pour les petites structures ou PostgreSQL pour les plus grandes. La comptabilité ne pardonne rien : l'argent est décimal, le dinar tunisien a trois décimales, et rien n'entre dans les livres sans signature humaine.}}</p></section>
+  <section><h3>{{What I delivered||Ce que j'ai livré}}</h3><ul>
+    <li>{{The <strong>MCP server</strong>, which I designed and own: any AI agent can read the chart of accounts, partners, entries and reports through 19 tools, on a connection that is read-only at the database itself.||Le <strong>serveur MCP</strong>, que j'ai conçu et que je maintiens : un agent IA peut lire le plan comptable, les tiers, les écritures et les états via 19 outils, sur une connexion en lecture seule au niveau même de la base.}}</li>
+    <li>{{<strong>Human in the loop</strong>: the AI proposes a journal entry or a document into an isolated buffer. A chief accountant lists, corrects, approves or refuses with a reason. Every step is logged, and an approved proposal enters the books once, even from two desks at the same time.||<strong>Humain dans la boucle</strong> : l'IA propose une écriture ou un document dans une zone tampon isolée. Le chef comptable liste, corrige, valide ou refuse avec motif. Chaque étape est journalisée, et une proposition validée n'entre qu'une fois dans les livres, même depuis deux postes à la fois.}}</li>
+    <li>{{Backups and restores for both editions, with an HMAC-SHA256 signed manifest verified by recomputation before any restore; the old dossier is kept.||Sauvegardes et restaurations pour les deux éditions, avec un manifeste signé HMAC-SHA256 vérifié par recalcul avant toute restauration ; l'ancien dossier est conservé.}}</li>
+    <li>{{Module-level access rights in the Sage style: a permissions matrix, an effective-rights screen, and a guard that never lets the last super-admin disappear.||Des droits d'accès par module à la manière de Sage : une matrice de permissions, un écran des droits effectifs, et une garde qui empêche de supprimer le dernier super-admin.}}</li>
+    <li>{{The per-user installer, licence checks and the product website, with the installer's SHA-256 published on the download page.||L'installeur par utilisateur, la vérification de licence et le site du produit, avec le SHA-256 de l'installeur publié sur la page de téléchargement.}}</li>
+  </ul></section>
+  <div class="case-flow"><span>{{AI agent (MCP)||Agent IA (MCP)}}</span><i>→</i><span>{{proposal buffer||zone tampon}}</span><i>→</i><span>{{chief accountant||chef comptable}}</span><i>→</i><span>{{the books||les livres}}</span></div>
+  <section><h3>{{How we work||Notre façon de travailler}}</h3><p>{{Sprint gates run the real build and the whole test suite, and refuse a commit with a single warning or a red test. Acceptance testing once caught the MCP server ignoring its environment overrides; I fixed it and added the test that would have caught it.||Les fins de sprint lancent le vrai build et toute la suite de tests, et refusent un commit au moindre avertissement ou test rouge. Une recette a un jour montré que le serveur MCP ignorait ses variables d'environnement ; j'ai corrigé et ajouté le test qui l'aurait détecté.}}</p></section>
+  <div class="chips"><span class="chip">.NET 9</span><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">EF Core</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">MCP</span><span class="chip">xUnit</span></div>
+  <div class="case-links"><a class="btn btn--primary btn--sm" href="https://alfa-erp-website-0wgx.onrender.com" target="_blank" rel="noopener">{{Product website &amp; demo video||Site du produit et vidéo de démo}}<svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+  <p class="case-note">{{The ERP's code is private. The base architecture was set up by the lead developer; the parts above are mine.||Le code de l'ERP est privé. L'architecture de base a été posée par le développeur principal ; les éléments ci-dessus sont les miens.}}</p>
+</template>
+
+<template id="tpl-polymaille" data-title="{{Polymaille ERP||ERP Polymaille}}" data-label="{{Internship · Polymaille||Stage · Polymaille}}">
+  <header><h2>{{Polymaille: one source of truth for a garment maker||Polymaille : une seule source de vérité pour un fabricant textile}}</h2><p class="sub">{{Engineering internship · Ksar Hellal · July to September 2026 · client code under NDA||Stage ingénieur · Ksar Hellal · juillet à septembre 2026 · code client sous NDA}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{Main contributor, owner of Stock &amp; Sales||Contributeur principal, Stock et Vente}}</dd></div>
+    <div><dt>{{Team||Équipe}}</dt><dd>{{2 engineers||2 ingénieurs}}</dd></div>
+    <div><dt>Commits</dt><dd>{{~545, about 85%||~545, environ 85 %}}</dd></div>
+    <div><dt>Architecture</dt><dd>{{6 modules, 15 domain events||6 modules, 15 événements}}</dd></div>
+  </dl>
+  <section><h3>{{The problem||Le problème}}</h3><p>{{Purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice.||Achats, stock, production et ventes vivaient dans des outils séparés. Chaque équipe avait sa version de la vérité, et personne ne pouvait suivre une commande du fournisseur jusqu'à la facture.}}</p></section>
+  <section><h3>{{What I built||Ce que j'ai construit}}</h3><ul>
+    <li>{{A Spring Boot Modulith with module boundaries enforced at build time, Keycloak OAuth2, Redis and Caffeine caching, an Angular frontend. I owned Stock and Sales end to end.||Un Spring Boot Modulith aux frontières vérifiées à la compilation, Keycloak OAuth2, cache Redis et Caffeine, un front Angular. J'ai porté Stock et Vente de bout en bout.}}</li>
+    <li>{{Fixed a transaction bug where six listeners meant stock never moved while the audit log said OK, and made event consumers idempotent.||Correction d'un bug de transaction où six listeners laissaient le stock inchangé alors que le journal disait OK, et consommateurs d'événements rendus idempotents.}}</li>
+    <li>{{Removed 28 month-start deadlocks. Closed double-billing and overpayment races with row locks and amounts in millimes; a double click is recorded once.||Suppression de 28 interblocages de début de mois. Fin des doubles facturations et des trop-perçus grâce aux verrous de ligne et aux montants en millimes ; un double clic n'est enregistré qu'une fois.}}</li>
+  </ul></section>
+  <section><h3>{{Security review||Revue de sécurité}}</h3><p>{{I reviewed all <strong>575 endpoints</strong> against the OWASP Top 10, with AI agents working in parallel and me checking every finding. Result: 8 critical and 14 high, turned into a remediation roadmap. I moved the refresh token into an HttpOnly cookie and closed an anonymous user endpoint.||J'ai passé les <strong>575 endpoints</strong> au crible de l'OWASP Top 10, avec des agents IA en parallèle et une vérification humaine de chaque constat. Résultat : 8 critiques et 14 hautes, transformées en feuille de route. J'ai déplacé le refresh token dans un cookie HttpOnly et fermé un endpoint utilisateur anonyme.}}</p></section>
+  <div class="chips"><span class="chip">Spring Boot 4</span><span class="chip">Spring Modulith</span><span class="chip">Angular</span><span class="chip">Keycloak</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Testcontainers</span><span class="chip">Jenkins</span></div>
+  <p class="case-note">{{Client code under NDA: no repository or screenshots. I can discuss the design and the audit method in an interview.||Code client sous NDA : ni dépôt ni captures. Je peux détailler la conception et la méthode d'audit en entretien.}}</p>
+</template>
+
+<template id="tpl-sentinel" data-title="Sentinel" data-label="{{Team project · Infrastructure &amp; SOC||Projet d'équipe · Infra &amp; SOC}}">
+  <header><h2>{{Sentinel: a bank network, and a SIEM brought back to life||Sentinel : un réseau bancaire, et un SIEM ramené à la vie}}</h2><p class="sub">{{Secured banking platform · ESPRIM team of 5 · spring 2026 · nominated at ESPRIT's Projects Ball 2026||Plateforme bancaire sécurisée · équipe ESPRIM de 5 · printemps 2026 · nominée au Bal des Projets ESPRIT 2026}}</p></header>
+  <dl class="case-grid">
+    <div><dt>{{Role||Rôle}}</dt><dd>{{All of the GNS3 infrastructure and the SOC||Toute l'infrastructure GNS3 et le SOC}}</dd></div>
+    <div><dt>{{Firewalls||Pare-feu}}</dt><dd>{{2 pfSense, in depth||2 pfSense, en profondeur}}</dd></div>
+    <div><dt>{{Segments||Segments}}</dt><dd>MGMT/SOC · DMZ · APP · DATA</dd></div>
+    <div><dt>SIEM</dt><dd>{{4 of 4 agents reporting||4 agents sur 4 remontent}}</dd></div>
+  </dl>
+  <section><h3>{{What I built||Ce que j'ai construit}}</h3><ul>
+    <li>{{A private cloud in GNS3 and OpenStack on a Cisco backbone: four VLAN tiers behind an external and an internal pfSense, a bastion SSH host, BIND9 DNS, DHCP and NAT, SSH hardened to RSA-2048 and SSHv2.||Un cloud privé sous GNS3 et OpenStack sur un cœur Cisco : quatre niveaux de VLAN derrière un pfSense externe et un interne, un bastion SSH, DNS BIND9, DHCP et NAT, SSH durci en RSA-2048 et SSHv2.}}</li>
+    <li>{{A SOC with Wazuh, Filebeat, Grafana, Prometheus and Loki, plus Shuffle for automated response.||Un SOC avec Wazuh, Filebeat, Grafana, Prometheus et Loki, plus Shuffle pour la réponse automatisée.}}</li>
+    <li>{{Deployed the team's Spring Boot services and Angular app as Docker images.||Déploiement des services Spring Boot et de l'app Angular de l'équipe en images Docker.}}</li>
+  </ul></section>
+  <div class="case-flow"><span>Internet</span><i>→</i><span>pfSense {{ext.||ext.}}</span><i>→</i><span>DMZ</span><i>→</i><span>pfSense {{int.||int.}}</span><i>→</i><span>APP · DATA</span></div>
+  <section><h3>{{The incident||L'incident}}</h3><p>{{The SIEM went silent. I traced it to two faults: spanning tree was suspending the host ports, and Filebeat 8 refused the OpenSearch indexer. Edge port types fixed the first, the OSS build of Filebeat the second. All four Wazuh agents came back, and I wrote the restoration up as a technical supplement.||Le SIEM est devenu muet. J'ai remonté deux causes : le spanning tree suspendait les ports hôtes, et Filebeat 8 refusait l'indexeur OpenSearch. Des ports en mode edge ont réglé la première, la version OSS de Filebeat la seconde. Les quatre agents Wazuh sont revenus, et j'ai documenté la restauration dans un supplément technique.}}</p></section>
+  <div class="chips"><span class="chip">GNS3</span><span class="chip">OpenStack</span><span class="chip">pfSense</span><span class="chip">Cisco</span><span class="chip">Wazuh</span><span class="chip">Grafana</span><span class="chip">Loki</span><span class="chip">Kafka</span></div>
+</template>
+
+<template id="tpl-greencloud" data-title="Green Cloud" data-label="{{ESPRIM · Cloud &amp; FinOps||ESPRIM · Cloud &amp; FinOps}}">
+  <header><h2>{{Green Cloud: what an architecture costs, in euros and in CO2||Green Cloud : le coût d'une architecture, en euros et en CO2}}</h2><p class="sub">{{Sustainable-development project · ESPRIM team · December 2026||Projet développement durable · équipe ESPRIM · décembre 2026}}</p></header>
+  <section><h3>{{The question||La question}}</h3><p>{{Same e-commerce workload, two AWS designs in the Paris region at on-demand prices: classic IaaS, and a sober cloud-native one. Which is cheaper, which emits less, and what does it take to get there?||Même charge e-commerce, deux architectures AWS en région Paris au tarif à la demande : une IaaS classique, et une cloud-native sobre. Laquelle coûte moins, laquelle émet moins, et que faut-il pour y arriver ?}}</p></section>
+  <section><h3>{{Results||Résultats}}</h3><ul>
+    <li>{{Classic IaaS: <strong>€621 a month</strong> and 48.4 kgCO2e a year. Right-sized, it drops to €334.||IaaS classique : <strong>621 € par mois</strong> et 48,4 kgCO2e par an. Bien dimensionnée, elle descend à 334 €.}}</li>
+    <li>{{Cloud-native with five green practices: <strong>€297 a month and 8.3 kgCO2e a year</strong>.||Cloud-native avec cinq bonnes pratiques : <strong>297 € par mois et 8,3 kgCO2e par an</strong>.}}</li>
+    <li>{{Recommendation: right-size the IaaS first, then migrate after a load test, with peak sizing modelled for a Black Friday day.||Recommandation : dimensionner d'abord l'IaaS, puis migrer après un test de charge, avec un dimensionnement modélisé pour un jour de Black Friday.}}</li>
+  </ul></section>
+  <div class="chips"><span class="chip">AWS</span><span class="chip">FinOps</span><span class="chip">Python</span><span class="chip">{{Carbon modelling||Bilan carbone}}</span></div>
+  <div class="case-links"><a class="btn btn--primary btn--sm" href="https://github.com/Mohamed-Ben-Naima/green-cloud" target="_blank" rel="noopener">{{Repository with diagrams||Dépôt avec schémas}}<svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</template>
+
+<template id="tpl-aurum" data-title="Aurum" data-label="{{Solo · Applied cryptography||Solo · Cryptographie appliquée}}">
+  <header><h2>{{Aurum: a ledger that never phones home||Aurum : un registre qui ne contacte jamais personne}}</h2><p class="sub">{{Personal finance in a single offline HTML file · solo · September 2026||Finances personnelles dans un seul fichier HTML hors ligne · solo · septembre 2026}}</p></header>
+  <section><h3>{{The idea||L'idée}}</h3><p>{{Track where money comes from and where it goes, and whether the month is on pace, without giving the data to anyone. No account, no server, no tracking: a file you double-click.||Suivre d'où vient l'argent et où il va, et si le mois tient le rythme, sans confier ses données à qui que ce soit. Pas de compte, pas de serveur, pas de pistage : un fichier qu'on double-clique.}}</p></section>
+  <section><h3>{{Security decisions||Choix de sécurité}}</h3><ul>
+    <li>{{<strong>AES-256-GCM</strong> with a fresh IV on every save; the key comes from PBKDF2-SHA256 at 600,000 iterations with a 16-byte salt, and it can't be extracted.||<strong>AES-256-GCM</strong> avec un IV neuf à chaque sauvegarde ; la clé vient de PBKDF2-SHA256 à 600 000 itérations avec un sel de 16 octets, et n'est pas extractible.}}</li>
+    <li>{{A Content-Security-Policy of <code>default-src 'none'</code>: the one script and style are pinned by hash, and no network call can leave.||Une Content-Security-Policy <code>default-src 'none'</code> : l'unique script et le style sont figés par empreinte, et aucun appel réseau ne peut sortir.}}</li>
+    <li>{{Atomic writes, auto-lock, a growing pause after wrong passcodes, and a lock when another tab changes the file. CSV export is protected against formula injection.||Écritures atomiques, verrouillage automatique, une pause croissante après de mauvais codes, et un verrou quand un autre onglet modifie le fichier. L'export CSV est protégé contre l'injection de formules.}}</li>
+  </ul></section>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">Web Crypto</span><span class="chip">File System Access</span><span class="chip">CSP</span></div>
+</template>
+
+<template id="tpl-hq" data-title="HQ" data-label="{{Solo · AI agents||Solo · Agents IA}}">
+  <header><h2>{{HQ: a company of AI agents, with me holding the keys||HQ : une entreprise d'agents IA, dont je garde les clés}}</h2><p class="sub">{{Local MVP · TypeScript · November 2026||MVP local · TypeScript · novembre 2026}}</p></header>
+  <section><h3>{{What it is||Ce que c'est}}</h3><p>{{33 agents on Claude Code, organised as a CEO and eight departments, each with a lead and three specialists. They share a task board and per-project budgets, and they live in a pixel-art office you can watch.||33 agents sur Claude Code, organisés en un PDG et huit départements, chacun avec un responsable et trois spécialistes. Ils partagent un tableau de tâches et des budgets par projet, dans un bureau en pixel art qu'on peut observer.}}</p></section>
+  <section><h3>{{Safety design||Conception de la sécurité}}</h3><ul>
+    <li>{{An approval inbox: nothing leaves the PC without my click.||Une boîte d'approbation : rien ne quitte le PC sans mon clic.}}</li>
+    <li>{{Agents run with a stripped environment and no credentials; outbound shell commands are denylisted. The README says plainly that this is not airtight.||Les agents tournent dans un environnement épuré, sans identifiants ; les commandes sortantes sont sur liste noire. Le README dit clairement que ce n'est pas étanche.}}</li>
+    <li>{{A localhost-only API with origin checks. The pentester role writes plans, never exploits.||Une API limitée à localhost avec contrôle d'origine. Le rôle pentesteur écrit des plans, jamais d'exploits.}}</li>
+  </ul></section>
+  <div class="chips"><span class="chip">TypeScript</span><span class="chip">Fastify</span><span class="chip">WebSocket</span><span class="chip">SQLite</span><span class="chip">Vitest</span></div>
+  <div class="case-links"><a class="btn btn--primary btn--sm" href="https://github.com/Mohamed-Ben-Naima/Mohameds_Lounge_Project" target="_blank" rel="noopener">{{Repository||Dépôt}}<svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</template>
+
+<template id="tpl-hiboun" data-title="{{Hiboun Scouts platform||Plateforme Hiboun Scouts}}" data-label="{{Architecture · In progress||Architecture · En cours}}">
+  <header><h2>{{Hiboun Scouts: secure by design, before the first feature||Hiboun Scouts : sécurisé dès la conception, avant la première fonctionnalité}}</h2><p class="sub">{{A platform for my scout group in Mahdia · architecture and scaffold, 2026 · in progress||Une plateforme pour mon groupe scout à Mahdia · architecture et socle, 2026 · en cours}}</p></header>
+  <section><h3>{{Why||Pourquoi}}</h3><p>{{Scout groups handle children's data. I wanted the safety rules written into the architecture, not added later, and I've done the legal groundwork with the Tunisian data-protection authority's requirements in mind.||Les groupes scouts manipulent des données d'enfants. Je voulais que les règles de sécurité soient inscrites dans l'architecture, pas ajoutées après, et j'ai préparé le volet juridique selon les exigences de l'instance tunisienne de protection des données.}}</p></section>
+  <section><h3>{{The design||La conception}}</h3><ul>
+    <li>{{Java 25 and Spring Boot 4 in a hexagonal modular monolith; tenants isolated by Hibernate <code>@TenantId</code> and <strong>PostgreSQL Row-Level Security</strong>, with separate owner and runtime roles, proven by an integration test.||Java 25 et Spring Boot 4 en monolithe modulaire hexagonal ; locataires isolés par <code>@TenantId</code> Hibernate et la <strong>Row-Level Security PostgreSQL</strong>, avec des rôles propriétaire et exécution séparés, prouvés par un test d'intégration.}}</li>
+    <li>{{Keycloak realm as code; the API checks audience and organisation claims. A Next.js backend-for-frontend with PKCE and encrypted HttpOnly cookies, in Arabic, French and English.||Realm Keycloak en code ; l'API vérifie l'audience et l'organisation. Un backend-for-frontend Next.js avec PKCE et cookies HttpOnly chiffrés, en arabe, français et anglais.}}</li>
+    <li>{{Distroless non-root images, a hardened Helm chart with NetworkPolicies, Argo CD for GitOps, and Kyverno admitting only cosign-signed images.||Images distroless non-root, une chart Helm durcie avec NetworkPolicies, Argo CD en GitOps, et Kyverno qui n'admet que les images signées cosign.}}</li>
+  </ul></section>
+  <p class="case-note">{{I designed the architecture and generated the scaffold with Claude Code; the product code is still to come. Repositories are private.||J'ai conçu l'architecture et généré le socle avec Claude Code ; le code produit reste à écrire. Les dépôts sont privés.}}</p>
+  <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Modulith</span><span class="chip">PostgreSQL 18</span><span class="chip">Keycloak</span><span class="chip">Next.js</span><span class="chip">Helm</span><span class="chip">Argo CD</span><span class="chip">Kyverno</span></div>
+</template>
+
+</body>
+</html>

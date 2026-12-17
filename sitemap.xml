@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mohamed-ben-naima.netlify.app/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/"/>
+    <image:image><image:loc>https://mohamed-ben-naima.netlify.app/assets/img/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mohamed-ben-naima.netlify.app/fr/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/"/>
+  </url>
+</urlset>

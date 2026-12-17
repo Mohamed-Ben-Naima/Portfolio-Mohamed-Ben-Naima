@@ -1,0 +1,7 @@
+# Curious enough to read this file? That is the right instinct.
+# flag{s3cur1ty_txt_1s_th3_fr0nt_d00r}
+# Found something? I'd genuinely like to hear about it.
+Contact: mailto:medbennaima2021@gmail.com
+Expires: 2027-12-17T00:00:00.000Z
+Preferred-Languages: en, fr, ar
+Canonical: https://mohamed-ben-naima.netlify.app/.well-known/security.txt
