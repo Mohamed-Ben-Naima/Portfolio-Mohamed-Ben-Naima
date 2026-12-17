@@ -24,7 +24,7 @@ fact: {{SonarQube: 40 bugs and 4 vulnerabilities down to zero||SonarQube : 40 bu
 fact: {{Trivy blocked a push that carried 9 fixable high and critical CVEs||Trivy a bloqué un push qui portait 9 CVE hautes et critiques corrigeables}}
 glance: {{Storefront and admin in English, French and Arabic||Boutique et back-office en anglais, français et arabe}}
 glance: {{82 unit tests and 108 integration tests||82 tests unitaires et 108 tests d'intégration}}
-glance: {{25 of 25 requests answered HTTP 200 during a broken release, thanks to the rollback||25 requêtes sur 25 en HTTP 200 pendant une version cassée, grâce au rollback}}
+glance: {{32 of 32 requests answered HTTP 200 during a broken release, thanks to the rollback||32 requêtes sur 32 en HTTP 200 pendant une version cassée, grâce au rollback}}
 link: live|https://hermes-eshop.netlify.app/|{{Visit the live shop||Visiter la boutique}}
 private_note: {{The shop is live. The pipeline repositories are private; I'm happy to walk through them in an interview.||La boutique est en ligne. Les dépôts du pipeline sont privés ; je les présente volontiers en entretien.}}
 seo: {{MERN e-commerce and DevSecOps pipeline||e-commerce MERN et pipeline DevSecOps}}
@@ -73,6 +73,18 @@ seo_desc: {{An e-commerce platform I built alone in 2024, then put behind a 14-s
     <li>{{Two releases hit start-up races at deploy. I wrote them up as incidents and fixed both.||Deux versions ont rencontré des conditions de course au démarrage. Je les ai documentées comme incidents et corrigées.}}</li>
   </ul>
   <p>{{Next, I'd sign images with cosign, verify them at admission, and move from Minikube to a managed cluster with Terraform.||La suite : signer les images avec cosign, les vérifier à l'admission, et passer de Minikube à un cluster managé avec Terraform.}}</p>
+</section>
+
+<section>
+  <h2>{{From the pipeline||Preuves du pipeline}}</h2>
+  <p>{{From the pipeline's own evidence runs, 26 and 27 November 2026. My teammates built the quality gate, the scans and the alerting; the deploy, the smoke tests and the rollback are mine.||Tirées des exécutions de preuve du pipeline, les 26 et 27 novembre 2026. Mes coéquipiers ont construit le quality gate, les scans et les alertes ; le déploiement, les tests de fumée et le rollback sont ma part.}}</p>
+  <div class="gallery">
+    <div class="wide"><x-shot src="hermes/rollback" alt="{{Deploy log of a deliberately broken API release: the rollout times out, the API is rolled back, smoke tests pass, and a probe got HTTP 200 on all 32 requests||Journal de déploiement d'une version d'API volontairement cassée : le rollout expire, l'API revient en arrière, les tests de fumée passent, et une sonde obtient HTTP 200 sur les 32 requêtes}}" label="{{deploy · automatic rollback||déploiement · rollback automatique}}" sizes="(max-width: 900px) 92vw, 860px"></div>
+    <x-shot src="hermes/release" alt="{{Jenkins stage view of release 1.0.2, every stage green in 4 min 27 s||Vue des étapes Jenkins de la version 1.0.2, toutes au vert en 4 min 27 s}}" label="jenkins · release 1.0.2" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/trivy" alt="{{Trivy stops the pipeline on an outdated Alpine base image; push and deploy are skipped||Trivy arrête le pipeline sur une image de base Alpine périmée ; le push et le déploiement sont annulés}}" label="{{trivy · blocked||trivy · bloqué}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/gate" alt="{{SonarQube quality gate returns ERROR and Jenkins aborts the pipeline||Le quality gate SonarQube renvoie ERROR et Jenkins arrête le pipeline}}" label="{{quality gate · failed||quality gate · échec}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="hermes/alert" alt="{{Alertmanager email: HermesApiDown firing, with a runbook in the annotations||E-mail d'Alertmanager : HermesApiDown déclenchée, avec un runbook dans les annotations}}" label="{{alert · API down||alerte · API indisponible}}" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
 </section>
 
 <section>

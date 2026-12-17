@@ -49,6 +49,14 @@ shelf thumbnails and the preview pages to `assets/img/cv/`; the build gives thei
 cache never shows an old CV. Every link with `data-cv="<key>"` opens the preview window; without JavaScript it downloads
 the PDF.
 
+### Project screenshots
+
+To add a screenshot, run `python tools/shots.py <capture.png> <slug>/<key> [--crop x0,y0,x1,y1] [--max 1440]`. It crops,
+writes the 800 px and full-width WebP files to `assets/img/projects/<slug>/` and registers the image in `manifest.json`.
+Then use it in a page as `<x-shot src="<slug>/<key>" alt="…" label="…">`. In a `.gallery`, wrap a shot in
+`<div class="wide">` to span both columns, or `<div class="tall">` to span two rows. Before adding a capture, check it
+for passwords, tokens, client data and real personal data, and blur anything like a QR code.
+
 ### Speed and feel
 
 - `speculation-rules.json`, sent by the `Speculation-Rules` header in `_headers`, lets Chromium browsers prerender a

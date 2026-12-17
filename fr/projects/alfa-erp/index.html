@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alfa ERP · ERP comptable .NET 9 et agents IA · Mohamed Ben Naima</title>
-<meta name="description" content="Un ERP comptable .NET 9 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.">
+<title>Alfa ERP · ERP comptable .NET 10 et agents IA · Mohamed Ben Naima</title>
+<meta name="description" content="Un ERP comptable .NET 10 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.">
 <meta name="author" content="Mohamed Ben Naima">
 <meta name="theme-color" content="#07090c">
 <meta name="color-scheme" content="dark">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=68e72762d2">
+<link rel="stylesheet" href="/assets/css/site.css?v=73d2dcadf6">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
 <script src="/assets/js/site.js?v=d5f06f8af3" defer></script>
 <meta property="og:type" content="website">
@@ -29,8 +29,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://mohamed-ben-naima.netlify.app/fr/projects/alfa-erp/">
-<meta property="og:title" content="Alfa ERP · ERP comptable .NET 9 et agents IA · Mohamed Ben Naima">
-<meta property="og:description" content="Un ERP comptable .NET 9 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.">
+<meta property="og:title" content="Alfa ERP · ERP comptable .NET 10 et agents IA · Mohamed Ben Naima">
+<meta property="og:description" content="Un ERP comptable .NET 10 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.">
 <meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/alfa-erp-fr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,8 +114,8 @@
    "@type": "WebPage",
    "@id": "https://mohamed-ben-naima.netlify.app/fr/projects/alfa-erp/#page",
    "url": "https://mohamed-ben-naima.netlify.app/fr/projects/alfa-erp/",
-   "name": "Alfa ERP · ERP comptable .NET 9 et agents IA · Mohamed Ben Naima",
-   "description": "Un ERP comptable .NET 9 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.",
+   "name": "Alfa ERP · ERP comptable .NET 10 et agents IA · Mohamed Ben Naima",
+   "description": "Un ERP comptable .NET 10 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.",
    "inLanguage": "fr",
    "isPartOf": {
     "@id": "https://mohamed-ben-naima.netlify.app/#website"
@@ -142,11 +142,11 @@
    "@id": "https://mohamed-ben-naima.netlify.app/fr/projects/alfa-erp/#project",
    "name": "Alfa ERP",
    "headline": "Un logiciel comptable où l'IA propose et le comptable décide.",
-   "description": "Un ERP comptable .NET 9 pour le Maghreb et l'Europe. J'ai construit son serveur MCP : des agents IA lisent la comptabilité et proposent des écritures, qu'un comptable valide une par une.",
+   "description": "Un ERP comptable .NET 10 pour le Maghreb et l'Europe. J'ai construit son serveur MCP : des agents IA lisent la comptabilité et proposent des écritures, qu'un comptable valide une par une.",
    "url": "https://mohamed-ben-naima.netlify.app/fr/projects/alfa-erp/",
    "image": "https://mohamed-ben-naima.netlify.app/assets/img/og/alfa-erp-fr.jpg",
    "inLanguage": "fr",
-   "keywords": ".NET 9, WPF, PostgreSQL, SQLite, EF Core, MCP, xUnit",
+   "keywords": ".NET 10, WPF, PostgreSQL, SQLite, EF Core, MCP, xUnit",
    "genre": "Logiciel livré · IA",
    "contributor": {
     "@id": "https://mohamed-ben-naima.netlify.app/#person"
@@ -274,7 +274,7 @@
 
 <section>
   <h2>Architecture</h2>
-  <p>L'ERP suit une architecture propre sur .NET 9 : un cœur métier, une couche application, une couche infrastructure sur EF Core, et un client WPF. Le même binaire tourne sur SQLite pour les petites structures ou sur PostgreSQL pour les plus grandes. À côté, le serveur MCP que j'ai construit ouvre aux agents IA une porte étroite vers les données : il se connecte avec un rôle de base de données qui ne peut que lire, et tout ce qu'un agent veut écrire passe par un tampon de propositions séparé.</p>
+  <p>L'ERP suit une architecture propre sur .NET 10 : un cœur métier, une couche application, une couche infrastructure sur EF Core, et un client WPF. Le même binaire tourne sur SQLite pour les petites structures ou sur PostgreSQL pour les plus grandes. À côté, le serveur MCP que j'ai construit ouvre aux agents IA une porte étroite vers les données : il se connecte avec un rôle de base de données qui ne peut que lire, et tout ce qu'un agent veut écrire passe par un tampon de propositions séparé.</p>
   <figure class="arch" aria-label="Alfa ERP : les agents IA lisent via le serveur MCP et n'écrivent que des propositions, qu'un chef comptable valide dans les livres">
     <div class="arch-col"><span class="arch-zone">côté IA</span><div class="arch-node"><b>Agent IA</b><small>tout client MCP</small></div></div>
     <div class="arch-wire"><span>MCP · 19 outils</span></div>
@@ -303,6 +303,15 @@
 </section>
 
 <section>
+  <h2>L'assistant IA en action</h2>
+  <p>Capturé le 17 décembre 2026 sur un dossier de démonstration d'une quincaillerie fictive. Un agent envoie une écriture par le serveur MCP ; elle attend sous forme de proposition qu'une personne la valide, la corrige ou la refuse.</p>
+  <div class="gallery">
+    <div class="wide"><figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>mcp inspector · alfa-erp</span></div><a class="zoom" href="/assets/img/projects/alfa-erp/mcp-1440.webp" data-zoom><img src="/assets/img/projects/alfa-erp/mcp-800.webp" srcset="/assets/img/projects/alfa-erp/mcp-800.webp 800w, /assets/img/projects/alfa-erp/mcp-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 860px" width="800" height="492" loading="lazy" decoding="async" alt="MCP Inspector connecté au serveur Alfa ERP : 19 outils, list_my_proposals marqué lecture seule et idempotent, et son résultat JSON avec deux propositions en attente"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure></div>
+    <div class="wide"><figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>propositions de l&#x27;IA · revue</span></div><a class="zoom" href="/assets/img/projects/alfa-erp/proposals-1314.webp" data-zoom><img src="/assets/img/projects/alfa-erp/proposals-800.webp" srcset="/assets/img/projects/alfa-erp/proposals-800.webp 800w, /assets/img/projects/alfa-erp/proposals-1314.webp 1314w" sizes="(max-width: 900px) 92vw, 860px" width="800" height="510" loading="lazy" decoding="async" alt="Écran des propositions de l&#x27;IA : une écriture de frais bancaires écrite par l&#x27;agent, avec son motif et sa source, des lignes équilibrées modifiables, et les boutons Approuver et Refuser"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure></div>
+  </div>
+</section>
+
+<section>
   <h2>Écrans</h2>
   <div class="gallery">
     <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>droits d&#x27;accès</span></div><a class="zoom" href="/assets/img/projects/alfa-erp/rights-1280.webp" data-zoom><img src="/assets/img/projects/alfa-erp/rights-800.webp" srcset="/assets/img/projects/alfa-erp/rights-800.webp 800w, /assets/img/projects/alfa-erp/rights-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="500" loading="lazy" decoding="async" alt="Matrice des permissions par module dans Alfa ERP"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure>
@@ -313,7 +322,7 @@
 </section>
 </div>
   <aside class="proj-aside" aria-label="Détails du projet">
-    <div class="aside-block"><h2>Stack technique</h2><ul class="stack"><li class="tool-i"><img src="/assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async">.NET 9</li><li class="tool-i"><img src="/assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async">WPF</li><li class="tool-i"><img src="/assets/icons/postgres.svg" alt="" width="18" height="18" loading="lazy" decoding="async">PostgreSQL</li><li class="tool-i"><img src="/assets/icons/sqlite.svg" alt="" width="18" height="18" loading="lazy" decoding="async">SQLite</li><li class="tool-i txt">EF Core</li><li class="tool-i txt">MCP</li><li class="tool-i txt">xUnit</li></ul></div>
+    <div class="aside-block"><h2>Stack technique</h2><ul class="stack"><li class="tool-i txt">.NET 10</li><li class="tool-i"><img src="/assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async">WPF</li><li class="tool-i"><img src="/assets/icons/postgres.svg" alt="" width="18" height="18" loading="lazy" decoding="async">PostgreSQL</li><li class="tool-i"><img src="/assets/icons/sqlite.svg" alt="" width="18" height="18" loading="lazy" decoding="async">SQLite</li><li class="tool-i txt">EF Core</li><li class="tool-i txt">MCP</li><li class="tool-i txt">xUnit</li></ul></div>
     <div class="aside-block"><h2>En bref</h2><ul class="glance"><li>Vendu en Tunisie, au Maroc, en Algérie, en France et en Belgique</li><li>Un seul binaire : SQLite pour les petites structures, PostgreSQL pour les plus grandes</li><li>Plus de 2 300 tests automatisés à chaque sprint</li></ul></div>
     
     <div class="aside-block"><h2>Liens</h2><ul class="aside-links"><li><a href="https://alfa-erp-website-0wgx.onrender.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg>Site du produit</a></li><li><a href="https://github.com/Mohamed-Ben-Naima/alfa-erp-website" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Code du site</a></li></ul></div>
@@ -384,7 +393,7 @@
     <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
     <button class="lb-close cvd-close" type="button" aria-label="Fermer l'aperçu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
-  <div class="cvd-tabs" aria-label="Versions du CV"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="7ac3571906" data-lang="EN" data-title="CV général" aria-pressed="false">Général<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="7ac3571906" data-lang="FR" data-title="CV général" aria-pressed="false">Général<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur cloud" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur DevSecOps" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur logiciel" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Réseau et sécurité" aria-pressed="false">Réseau<small>EN</small></button></div>
+  <div class="cvd-tabs" aria-label="Versions du CV"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="46e418d303" data-lang="EN" data-title="CV général" aria-pressed="false">Général<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="46e418d303" data-lang="FR" data-title="CV général" aria-pressed="false">Général<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="46e418d303" data-lang="EN" data-title="Ingénieur cloud" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="46e418d303" data-lang="EN" data-title="Ingénieur DevSecOps" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="46e418d303" data-lang="EN" data-title="Ingénieur logiciel" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="46e418d303" data-lang="EN" data-title="Réseau et sécurité" aria-pressed="false">Réseau<small>EN</small></button></div>
   <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="Pages du CV"></div>
   <div class="cvd-foot">
     <a class="btn btn--primary" data-cvd-dl download>Télécharger le PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>

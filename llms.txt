@@ -22,7 +22,7 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 
 - [MedLink](https://mohamed-ben-naima.netlify.app/projects/medlink/): A healthcare portal for three clinics, in production. I own the login: a backend-for-frontend, so the browser never holds a token.
 - [Hermes](https://mohamed-ben-naima.netlify.app/projects/hermes/): An e-commerce platform I built alone in 2024, then put behind a 14-stage DevSecOps pipeline with two teammates. I owned the delivery stages.
-- [Alfa ERP](https://mohamed-ben-naima.netlify.app/projects/alfa-erp/): A .NET 9 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.
+- [Alfa ERP](https://mohamed-ben-naima.netlify.app/projects/alfa-erp/): A .NET 10 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.
 - [Microtiss Confect ERP](https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/): One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.
 - [Sentinel](https://mohamed-ben-naima.netlify.app/projects/sentinel/): A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.
 

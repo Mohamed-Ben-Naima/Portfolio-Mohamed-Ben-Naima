@@ -73,6 +73,16 @@ seo_desc: {{A healthcare portal for three clinics, in production. I own its iden
 </section>
 
 <section>
+  <h2>{{From the pipeline||Preuves du pipeline}}</h2>
+  <p>{{Captured from the public repository on 17 December 2026. The pipeline is team work; sign-in and staff MFA are my part of the code.||Capturé sur le dépôt public le 17 décembre 2026. Le pipeline est un travail d'équipe ; la connexion et le MFA du personnel sont ma part du code.}}</p>
+  <div class="gallery">
+    <div class="wide"><x-shot src="medlink/release" alt="{{GitHub Actions run of the v1.3.0 release: build, scans and smoke tests, then signing, attestation and the production deploy, all green||Exécution GitHub Actions de la version v1.3.0 : build, scans et tests de fumée, puis signature, attestation et déploiement en production, tout au vert}}" label="github actions · release v1.3.0" sizes="(max-width: 900px) 92vw, 860px"></div>
+    <x-shot src="medlink/checks" alt="{{Seven checks passing on one commit: CodeQL, build and tests, Dependency-Check, Gitleaks, dependency submission, Trivy and OWASP ZAP||Sept vérifications au vert sur un commit : CodeQL, build et tests, Dependency-Check, Gitleaks, soumission des dépendances, Trivy et OWASP ZAP}}" label="{{7 of 7 checks||7 vérifications sur 7}}" sizes="(max-width: 900px) 92vw, 420px">
+    <x-shot src="medlink/mfa" alt="{{Staff MFA enrolment: scan the code, then confirm with a six-digit code (QR blurred)||Activation du MFA du personnel : scanner le code, puis confirmer avec un code à six chiffres (QR flouté)}}" label="{{staff MFA||MFA du personnel}}" sizes="(max-width: 900px) 92vw, 420px">
+  </div>
+</section>
+
+<section>
   <h2>{{Screens||Écrans}}</h2>
   <div class="gallery">
     <x-shot src="medlink/login" alt="{{MedLink sign-in screen||Écran de connexion de MedLink}}" label="{{sign in||connexion}}" sizes="(max-width: 900px) 92vw, 420px">

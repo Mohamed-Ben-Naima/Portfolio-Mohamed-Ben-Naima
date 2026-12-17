@@ -505,7 +505,10 @@ a.cert span { color: var(--pass); }
 :lang(fr) .modules li.mine::after { content: "ma part"; }
 .modules b { color: var(--ink); font-weight: 600; font-size: .9688rem; padding-right: 64px; }
 .modules p { font-size: .9063rem; line-height: 1.55; color: var(--muted); }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.gallery > .wide { grid-column: 1 / -1; }
+.gallery > .tall { grid-row: span 2; }
+@media (max-width: 640px) { .gallery > .tall { grid-row: auto; } }
 .shot { position: relative; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: var(--surface); }
 .shot img { width: 100%; transition: transform .6s var(--ease-out); }
 .zoom { position: relative; display: block; overflow: hidden; cursor: zoom-in; }

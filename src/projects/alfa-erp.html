@@ -11,13 +11,13 @@ team: {{2 developers||2 développeurs}}
 context: {{Alfa Computers &amp; Consulting, Mahdia||Alfa Computers &amp; Consulting, Mahdia}}
 status: live
 status_label: {{Shipping · v0.3.6||Livré · v0.3.6}}
-summary: {{A .NET 9 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.||Un ERP comptable .NET 9 pour le Maghreb et l'Europe. J'ai construit son serveur MCP : des agents IA lisent la comptabilité et proposent des écritures, qu'un comptable valide une par une.}}
+summary: {{A .NET 10 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.||Un ERP comptable .NET 10 pour le Maghreb et l'Europe. J'ai construit son serveur MCP : des agents IA lisent la comptabilité et proposent des écritures, qu'un comptable valide une par une.}}
 tagline: {{Accounting software where the AI proposes and the accountant decides.||Un logiciel comptable où l'IA propose et le comptable décide.}}
 teamline: {{Team of 2 · freelance||Équipe de 2 · freelance}}
 cover: alfa-erp/invoices
 cover_alt: {{Alfa ERP sales invoices list||Liste des factures de vente dans Alfa ERP}}
 cover_label: Alfa ERP · {{invoices||factures}}
-stack: .NET 9, WPF, PostgreSQL, SQLite, EF Core, MCP, xUnit
+stack: .NET 10, WPF, PostgreSQL, SQLite, EF Core, MCP, xUnit
 tags: backend, ai, security
 fact: {{An MCP server with 19 tools, read-only at the database itself||Un serveur MCP de 19 outils, en lecture seule au niveau de la base}}
 fact: {{Backups signed with HMAC-SHA256, checked before any restore||Sauvegardes signées en HMAC-SHA256, vérifiées avant toute restauration}}
@@ -27,8 +27,8 @@ glance: {{One binary: SQLite for small firms, PostgreSQL for larger ones||Un seu
 glance: {{More than 2,300 automated tests gate every sprint||Plus de 2 300 tests automatisés à chaque sprint}}
 link: live|https://alfa-erp-website-0wgx.onrender.com|{{Product website||Site du produit}}
 link: repo|https://github.com/Mohamed-Ben-Naima/alfa-erp-website|{{Website code||Code du site}}
-seo: {{.NET 9 accounting ERP with AI agents||ERP comptable .NET 9 et agents IA}}
-seo_desc: {{A .NET 9 accounting ERP for North Africa and Europe that I co-develop: an MCP server for AI agents with accountant approval, signed backups and module RBAC.||Un ERP comptable .NET 9 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.}}
+seo: {{.NET 10 accounting ERP with AI agents||ERP comptable .NET 10 et agents IA}}
+seo_desc: {{A .NET 10 accounting ERP for North Africa and Europe that I co-develop: an MCP server for AI agents with accountant approval, signed backups and module RBAC.||Un ERP comptable .NET 10 pour le Maghreb et l'Europe, que je co-développe : serveur MCP pour agents IA validé par un comptable, sauvegardes signées, RBAC.}}
 -->
 <section>
   <h2>{{Overview||En bref}}</h2>
@@ -38,7 +38,7 @@ seo_desc: {{A .NET 9 accounting ERP for North Africa and Europe that I co-develo
 
 <section>
   <h2>{{Architecture||Architecture}}</h2>
-  <p>{{The ERP follows a clean architecture on .NET 9: a domain core, an application layer, an infrastructure layer on EF Core, and a WPF desktop client. The same binary runs on SQLite for small firms or PostgreSQL for larger ones. Next to it, the MCP server I built gives AI agents a narrow door into the data: it connects with a database role that can only read, and anything an agent wants to write goes into a separate proposal buffer.||L'ERP suit une architecture propre sur .NET 9 : un cœur métier, une couche application, une couche infrastructure sur EF Core, et un client WPF. Le même binaire tourne sur SQLite pour les petites structures ou sur PostgreSQL pour les plus grandes. À côté, le serveur MCP que j'ai construit ouvre aux agents IA une porte étroite vers les données : il se connecte avec un rôle de base de données qui ne peut que lire, et tout ce qu'un agent veut écrire passe par un tampon de propositions séparé.}}</p>
+  <p>{{The ERP follows a clean architecture on .NET 10: a domain core, an application layer, an infrastructure layer on EF Core, and a WPF desktop client. The same binary runs on SQLite for small firms or PostgreSQL for larger ones. Next to it, the MCP server I built gives AI agents a narrow door into the data: it connects with a database role that can only read, and anything an agent wants to write goes into a separate proposal buffer.||L'ERP suit une architecture propre sur .NET 10 : un cœur métier, une couche application, une couche infrastructure sur EF Core, et un client WPF. Le même binaire tourne sur SQLite pour les petites structures ou sur PostgreSQL pour les plus grandes. À côté, le serveur MCP que j'ai construit ouvre aux agents IA une porte étroite vers les données : il se connecte avec un rôle de base de données qui ne peut que lire, et tout ce qu'un agent veut écrire passe par un tampon de propositions séparé.}}</p>
   <figure class="arch" aria-label="{{Alfa ERP: AI agents read through the MCP server and write only proposals, which a chief accountant approves into the books||Alfa ERP : les agents IA lisent via le serveur MCP et n'écrivent que des propositions, qu'un chef comptable valide dans les livres}}">
     <div class="arch-col"><span class="arch-zone">{{AI side||côté IA}}</span><div class="arch-node"><b>{{AI agent||Agent IA}}</b><small>{{any MCP client||tout client MCP}}</small></div></div>
     <div class="arch-wire"><span>MCP · 19 {{tools||outils}}</span></div>
@@ -64,6 +64,15 @@ seo_desc: {{A .NET 9 accounting ERP for North Africa and Europe that I co-develo
 <section>
   <h2>{{How we work||Notre façon de travailler}}</h2>
   <p>{{Sprint gates run the real build and the whole test suite, and refuse a commit with a single warning or a red test. Acceptance testing once caught the MCP server ignoring its environment overrides; I fixed it and added the test that would have caught it.||Chaque fin de sprint lance le vrai build et toute la suite de tests, et refuse un commit au moindre avertissement ou test rouge. La recette a un jour surpris le serveur MCP en train d'ignorer ses variables d'environnement ; je l'ai corrigé et j'ai ajouté le test qui l'aurait détecté.}}</p>
+</section>
+
+<section>
+  <h2>{{The AI assistant, running||L'assistant IA en action}}</h2>
+  <p>{{Captured on 17 December 2026 on a demo dossier for an invented hardware shop. An agent sends an entry through the MCP server; it waits as a proposal until a person approves, corrects or refuses it.||Capturé le 17 décembre 2026 sur un dossier de démonstration d'une quincaillerie fictive. Un agent envoie une écriture par le serveur MCP ; elle attend sous forme de proposition qu'une personne la valide, la corrige ou la refuse.}}</p>
+  <div class="gallery">
+    <div class="wide"><x-shot src="alfa-erp/mcp" alt="{{MCP Inspector connected to the Alfa ERP server: 19 tools, list_my_proposals marked read-only and idempotent, and its JSON result with two pending proposals||MCP Inspector connecté au serveur Alfa ERP : 19 outils, list_my_proposals marqué lecture seule et idempotent, et son résultat JSON avec deux propositions en attente}}" label="mcp inspector · alfa-erp" sizes="(max-width: 900px) 92vw, 860px"></div>
+    <div class="wide"><x-shot src="alfa-erp/proposals" alt="{{AI proposals screen: a bank-fee entry written by the agent, with its reason and source, balanced lines that can be corrected, and Approve and Refuse buttons||Écran des propositions de l'IA : une écriture de frais bancaires écrite par l'agent, avec son motif et sa source, des lignes équilibrées modifiables, et les boutons Approuver et Refuser}}" label="{{AI proposals · review||propositions de l'IA · revue}}" sizes="(max-width: 900px) 92vw, 860px"></div>
+  </div>
 </section>
 
 <section>
