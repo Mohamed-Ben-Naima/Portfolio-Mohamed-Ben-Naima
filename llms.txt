@@ -1,4 +1,4 @@
-# Mohamed Ben Naima
+# Mohamed Ben Naima (محمد بن نائمة)
 
 > Final-year cybersecurity and cloud engineering student at ESPRIM Monastir (ESPRIT group), Tunisia. Builds secure backends, identity and access (Keycloak, OAuth 2.0, MFA), DevSecOps pipelines and segmented networks. Looking for a 4 to 6 month end-of-study internship (PFE) from January 2027, on site or remote.
 

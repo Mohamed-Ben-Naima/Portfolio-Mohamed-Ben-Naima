@@ -271,6 +271,7 @@ def feat_html(meta: dict, root: str, n: int) -> str:
 
 # ---------------------------------------------------------------- SEO
 NAME = "Mohamed Ben Naima"
+NAME_AR = "محمد بن نائمة"
 PERSON_ID, SITE_ID = SITE + "/#person", SITE + "/#website"
 TITLE_MAX, DESC_MAX = 70, 160
 
@@ -278,7 +279,7 @@ TITLE_MAX, DESC_MAX = 70, 160
 def person(lang: str) -> dict:
     fr = lang == "fr"
     return {
-        "@type": "Person", "@id": PERSON_ID, "name": NAME, "givenName": "Mohamed", "familyName": "Ben Naima",
+        "@type": "Person", "@id": PERSON_ID, "name": NAME, "alternateName": NAME_AR, "givenName": "Mohamed", "familyName": "Ben Naima",
         "jobTitle": "Élève ingénieur Cybersécurité & Cloud" if fr else "Cybersecurity & Cloud Engineering Student",
         "url": SITE + "/", "image": SITE + "/assets/img/profile.webp", "email": "mailto:medbennaima2021@gmail.com",
         "address": {"@type": "PostalAddress", "addressLocality": "Mahdia", "addressCountry": "TN"},
@@ -414,7 +415,7 @@ def llms_txt(projects: list[dict], writeups: list[dict]) -> str:
     rest = [p for p in projects if not p.get("featured")]
     line = lambda p: f"- [{plain(p['title'])}]({SITE}/projects/{p['slug']}/): {plain(p.get('summary', ''))}"  # noqa: E731
     return "\n".join([
-        f"# {NAME}", "",
+        f"# {NAME} ({NAME_AR})", "",
         "> Final-year cybersecurity and cloud engineering student at ESPRIM Monastir (ESPRIT group), Tunisia. "
         "Builds secure backends, identity and access (Keycloak, OAuth 2.0, MFA), DevSecOps pipelines and segmented networks. "
         "Looking for a 4 to 6 month end-of-study internship (PFE) from January 2027, on site or remote.", "",
