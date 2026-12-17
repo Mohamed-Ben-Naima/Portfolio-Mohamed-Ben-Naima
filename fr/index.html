@@ -21,9 +21,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6b53dc9a0c">
+<link rel="stylesheet" href="/assets/css/site.css?v=68e72762d2">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
-<script src="/assets/js/site.js?v=d246429e10" defer></script>
+<script src="/assets/js/site.js?v=d5f06f8af3" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="fr_FR">
@@ -131,7 +131,7 @@
  ]
 }
 </script>
-<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/fr/projects/alfa-erp/", "k": "Logiciel livré · IA"}, {"t": "Microtiss Confect ERP", "u": "/fr/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/fr/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/fr/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/fr/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/fr/projects/medlink/", "k": "Identité & AppSec"}, {"t": "Sentinel", "u": "/fr/projects/sentinel/", "k": "Sécurité réseau & SOC"}, {"t": "Data Center Casablanca", "u": "/fr/projects/data-center/", "k": "Réseau & infrastructure"}, {"t": "Green Cloud", "u": "/fr/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "Lab DevOps · student-management", "u": "/fr/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/fr/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/fr/projects/aurum/", "k": "Cryptographie appliquée"}, {"t": "HQ", "u": "/fr/projects/hq/", "k": "Agents IA"}]</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/fr/projects/alfa-erp/", "k": "Logiciel livré · IA"}, {"t": "Microtiss Confect ERP", "u": "/fr/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/fr/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/fr/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/fr/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/fr/projects/medlink/", "k": "Identité & AppSec"}, {"t": "Sentinel", "u": "/fr/projects/sentinel/", "k": "Sécurité réseau & SOC"}, {"t": "Data Center Casablanca", "u": "/fr/projects/data-center/", "k": "Réseau & infrastructure"}, {"t": "Green Cloud", "u": "/fr/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "Lab DevOps · student-management", "u": "/fr/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/fr/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/fr/projects/aurum/", "k": "Cryptographie appliquée"}, {"t": "HQ", "u": "/fr/projects/hq/", "k": "Agents IA"}, {"t": "Pourquoi notre SIEM n'affichait rien : deux pannes, deux couches", "u": "/fr/writeups/silent-siem/", "k": "Article"}, {"t": "Garder les jetons hors du navigateur : la connexion de MedLink", "u": "/fr/writeups/tokens-out-of-the-browser/", "k": "Article"}]</script>
 </head>
 <body>
 <!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
@@ -182,6 +182,7 @@
     </a>
     <nav id="nav" class="nav" aria-label="Principale">
       <a href="/fr/projects/">Projets</a>
+      <a href="/fr/writeups/">Articles</a>
       <a href="/fr/#about">À propos</a>
       <a href="/fr/#journey">Parcours</a>
       <a href="/fr/#skills">Compétences</a>
@@ -211,8 +212,13 @@
         <div class="cv-pick">
           <button class="btn btn--ghost" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="cv-menu">CV<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></button>
           <div class="cv-menu" id="cv-menu">
-            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>Anglais <small>PDF</small></a>
-            <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download>Français <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download>Anglais <small>PDF</small></a>
+            <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-cv="fr" download>Français <small>PDF</small></a>
+            <span class="cv-menu-label">Par métier · en anglais</span>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-cv="cloud" download>Cloud <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-cv="devsecops" download>DevSecOps <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-cv="software" download>Génie logiciel <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-cv="network" download>Réseau <small>PDF</small></a>
           </div>
         </div>
       </div>
@@ -604,7 +610,7 @@
         <li><a class="channel" href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/linkedin-icon.svg" alt="" width="20" height="20" loading="lazy"></span><span><b>LinkedIn</b><span>in/mohamed-ben-naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="channel" href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/github-icon.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy"></span><span><b>GitHub</b><span>Mohamed-Ben-Naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="channel" href="tel:+21625577542"><span class="channel-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Téléphone</b><span>+216 25 577 542</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li class="cv-row"><a class="channel" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>CV · EN</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a><a class="channel" href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>CV · FR</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a></li>
+        <li class="cv-shelf-wrap"><p class="cv-shelf-label">CV · aperçu, puis téléchargement</p><div class="cv-shelf"><a class="cv-card" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download><span class="cv-paper"><img src="/assets/img/cv/en-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>CV général</b><small>EN · 2 pages</small></a><a class="cv-card" href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-cv="fr" download><span class="cv-paper"><img src="/assets/img/cv/fr-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>CV général</b><small>FR · 2 pages</small></a><a class="cv-card" href="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-cv="cloud" download><span class="cv-paper"><img src="/assets/img/cv/cloud-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>Ingénieur cloud</b><small>EN · 1 page</small></a><a class="cv-card" href="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-cv="devsecops" download><span class="cv-paper"><img src="/assets/img/cv/devsecops-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>Ingénieur DevSecOps</b><small>EN · 1 page</small></a><a class="cv-card" href="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-cv="software" download><span class="cv-paper"><img src="/assets/img/cv/software-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>Ingénieur logiciel</b><small>EN · 1 page</small></a><a class="cv-card" href="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-cv="network" download><span class="cv-paper"><img src="/assets/img/cv/network-thumb.webp?v=7ac3571906" width="320" height="240" alt="" loading="lazy" decoding="async"><span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span><b>Réseau et sécurité</b><small>EN · 1 page</small></a></div></li>
       </ul>
     </div>
 
@@ -651,6 +657,7 @@
       <h2>Site</h2>
       <a href="/fr/">Accueil</a>
       <a href="/fr/projects/">Tous les projets</a>
+      <a href="/fr/writeups/">Articles</a>
       <a href="/fr/#about">À propos</a>
       <a href="/fr/#journey">Parcours</a>
       <a href="/fr/#contact">Contact</a>
@@ -660,7 +667,7 @@
       <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
-      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>CV (PDF)</a>
+      <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-cv="fr" download>CV (PDF)</a>
     </nav>
   </div>
   <div class="wrap footer-base">
@@ -680,6 +687,19 @@
   <button class="lb-close" type="button" aria-label="Fermer l'image"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <img alt="">
   <p class="lb-cap"></p>
+</dialog>
+
+<dialog class="cvd" id="cvd" aria-labelledby="cvd-title">
+  <div class="cvd-head">
+    <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
+    <button class="lb-close cvd-close" type="button" aria-label="Fermer l'aperçu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cvd-tabs" aria-label="Versions du CV"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="7ac3571906" data-lang="EN" data-title="CV général" aria-pressed="false">Général<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="7ac3571906" data-lang="FR" data-title="CV général" aria-pressed="false">Général<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur cloud" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur DevSecOps" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Ingénieur logiciel" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Réseau et sécurité" aria-pressed="false">Réseau<small>EN</small></button></div>
+  <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="Pages du CV"></div>
+  <div class="cvd-foot">
+    <a class="btn btn--primary" data-cvd-dl download>Télécharger le PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="Ouvrir le PDF dans un onglet"><span class="cvd-open-txt">Ouvrir dans un onglet</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
 </dialog>
 
 <div class="toast" role="status" aria-live="polite"></div>

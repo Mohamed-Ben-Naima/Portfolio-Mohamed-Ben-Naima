@@ -343,6 +343,64 @@
     lb.addEventListener("close", () => { root.classList.remove("has-dialog"); opener?.focus(); });
   }
 
+  /* ---------- CV preview: every CV link opens the pages first, the PDF is one click away ---------- */
+  const cvd = $("#cvd");
+  if (cvd) {
+    const tabs = $$("[data-cv-tab]", cvd), pagesBox = $("[data-cvd-pages]", cvd);
+    const dl = $("[data-cvd-dl]", cvd), open = $("[data-cvd-open]", cvd);
+    let cvOpener = null;
+    function showCv(key) {
+      const tab = tabs.find((t) => t.dataset.cvTab === key) || tabs[0];
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      const title = tab.dataset.title, pdf = tab.dataset.pdf, n = +tab.dataset.pages || 1;
+      $("[data-cvd-title]", cvd).textContent = title + " · " + tab.dataset.lang;
+      $("[data-cvd-file]", cvd).textContent = pdf.split("/").pop();
+      dl.href = pdf; open.href = pdf;
+      const imgs = [];
+      for (let i = 1; i <= n; i++) {
+        const img = document.createElement("img");
+        img.src = "/assets/img/cv/" + tab.dataset.cvTab + "-" + i + ".webp?v=" + tab.dataset.v;
+        img.width = 900; img.height = 1273; img.decoding = "async";
+        if (i > 1) img.loading = "lazy";
+        img.alt = title + ", " + T("page ", "page ") + i + "/" + n;
+        imgs.push(img);
+      }
+      pagesBox.replaceChildren(...imgs);
+      pagesBox.scrollTop = 0;
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-cv]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      cvOpener = a;
+      $$(".cv-pick.is-open").forEach((pk) => { pk.classList.remove("is-open"); $("button", pk)?.setAttribute("aria-expanded", "false"); });
+      showCv(a.dataset.cv);
+      cvd.showModal();
+      root.classList.add("has-dialog");
+      $("[aria-pressed=true]", cvd)?.focus();
+    });
+    tabs.forEach((t) => t.addEventListener("click", () => showCv(t.dataset.cvTab)));
+    $(".cvd-close", cvd).addEventListener("click", () => cvd.close());
+    cvd.addEventListener("click", (e) => { if (e.target === cvd) cvd.close(); });
+    cvd.addEventListener("close", () => { root.classList.remove("has-dialog"); cvOpener?.focus(); });
+  }
+
+  /* ---------- copy buttons on command blocks ---------- */
+  $$("pre.term").forEach((pre) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "term-copy";
+    b.textContent = T("Copy", "Copier");
+    b.setAttribute("aria-label", T("Copy these commands", "Copier ces commandes"));
+    b.addEventListener("click", async () => {
+      const text = $("code", pre).innerText.split("\n").map((l) => l.replace(/\s+#.*$/, "").replace(/^#.*$/, "")).filter((l) => l.trim()).join("\n");
+      try { await navigator.clipboard.writeText(text); b.textContent = T("Copied", "Copié"); say(T("Commands copied", "Commandes copiées")); }
+      catch { b.textContent = T("Select and copy", "Sélectionnez et copiez"); }
+      setTimeout(() => { b.textContent = T("Copy", "Copier"); }, 1800);
+    });
+    pre.append(b);
+  });
+
   /* ---------- copy e-mail ---------- */
   async function copyEmail() {
     try { await navigator.clipboard.writeText(EMAIL); say(T("E-mail copied: ", "E-mail copié : ") + EMAIL); }

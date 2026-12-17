@@ -8,6 +8,7 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  Speculation-Rules: "/speculation-rules.json"
 
 # Fonts and images never change in place: a new version gets a new name.
 /assets/fonts/*
@@ -21,10 +22,6 @@
 /assets/js/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The original template is kept as an archive, not as a page to index.
-/oldest_version/*
-  X-Robots-Tag: noindex, nofollow
-
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
 /assets/icons/*
@@ -33,3 +30,8 @@
   Cache-Control: public, max-age=3600
 /fr/*
   Content-Language: fr
+
+# Prerender a page when the visitor shows intent (hover, or a link in view on phones). Chromium only.
+/speculation-rules.json
+  Content-Type: application/speculationrules+json
+  Cache-Control: public, max-age=3600

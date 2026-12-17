@@ -3,3 +3,7 @@
 /projects/dental-clinic       /projects/     301
 /fr/projects/dental-clinic/*  /fr/projects/  301
 /fr/projects/dental-clinic    /fr/projects/  301
+
+# The first design was removed: old links land on the home page
+/oldest_version/*  /  301
+/oldest_version   /  301

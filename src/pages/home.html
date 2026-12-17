@@ -16,8 +16,13 @@ section: home
         <div class="cv-pick">
           <button class="btn btn--ghost" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="cv-menu">CV<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></button>
           <div class="cv-menu" id="cv-menu">
-            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>{{English||Anglais}} <small>PDF</small></a>
-            <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download>{{French||Français}} <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download>{{English||Anglais}} <small>PDF</small></a>
+            <a href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-cv="fr" download>{{French||Français}} <small>PDF</small></a>
+            <span class="cv-menu-label">{{By role · English||Par métier · en anglais}}</span>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-cv="cloud" download>{{Cloud||Cloud}} <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-cv="devsecops" download>{{DevSecOps||DevSecOps}} <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-cv="software" download>{{Software Engineering||Génie logiciel}} <small>PDF</small></a>
+            <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-cv="network" download>{{Network||Réseau}} <small>PDF</small></a>
           </div>
         </div>
       </div>
@@ -360,7 +365,7 @@ section: home
         <li><a class="channel" href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/linkedin-icon.svg" alt="" width="20" height="20" loading="lazy"></span><span><b>LinkedIn</b><span>in/mohamed-ben-naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="channel" href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener"><span class="channel-ico"><img src="/assets/icons/github-icon.svg" alt="" width="20" height="20" class="ic-ink" loading="lazy"></span><span><b>GitHub</b><span>Mohamed-Ben-Naima</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="channel" href="tel:+21625577542"><span class="channel-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>{{Phone||Téléphone}}</b><span>+216 25 577 542</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li class="cv-row"><a class="channel" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>CV · EN</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a><a class="channel" href="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" download><span class="channel-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>CV · FR</b><span>PDF</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></a></li>
+        {{@cv-shelf}}
       </ul>
     </div>
 

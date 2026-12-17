@@ -1,0 +1,63 @@
+<!--meta
+title: {{Why our SIEM showed nothing: two faults on two layers||Pourquoi notre SIEM n'affichait rien : deux pannes, deux couches}}
+kind: {{SOC · troubleshooting||SOC · dépannage}}
+accent: sec
+date: 2026-12-17
+project: sentinel
+when: {{27–28 March 2026||27–28 mars 2026}}
+role: {{Owner of the network and the SOC||Responsable du réseau et du SOC}}
+keywords: Wazuh, SIEM, Filebeat, OpenSearch, spanning tree, Cisco NX-OS, GNS3, SOC
+summary: {{Sentinel's Wazuh dashboard stayed empty after deployment. The cause was a log shipper that refused our indexer, then switch ports that spanning tree had silently suspended. How I traced both, and what I'd check first next time.||Le tableau de bord Wazuh de Sentinel restait vide après le déploiement. En cause : un expéditeur de logs qui refusait notre indexeur, puis des ports de switch suspendus en silence par le spanning tree. Comment j'ai remonté les deux, et ce que je vérifierais en premier la prochaine fois.}}
+seo_desc: {{A Wazuh SIEM with an empty dashboard: Filebeat 8 refusing an OpenSearch-based indexer, then Cisco ports suspended by spanning tree. Diagnosis, fix and lessons.||Un SIEM Wazuh au tableau vide : Filebeat 8 refuse un indexeur basé sur OpenSearch, puis des ports Cisco suspendus par le spanning tree. Diagnostic et leçons.}}
+source: |{{Technical supplement on the alert pipeline, 27 March 2026 (team document, private)||Supplément technique sur le pipeline d'alertes, 27 mars 2026 (document d'équipe, privé)}}
+source: |{{SOC configuration and deployment report, 28 March 2026 (team document, private)||Rapport de configuration et de déploiement du SOC, 28 mars 2026 (document d'équipe, privé)}}
+-->
+<section>
+  <h2>{{The symptom||Le symptôme}}</h2>
+  <p>{{Sentinel is a banking platform built by five students. I owned the network and the SOC: a Wazuh manager, indexer and dashboard on one machine in the management VLAN, and Wazuh agents on the hosts in the application, data and management zones, with pfSense routing between them.||Sentinel est une plateforme bancaire construite par cinq étudiants. J'avais la charge du réseau et du SOC : un manager, un indexeur et un tableau de bord Wazuh sur une machine du VLAN d'administration, et des agents Wazuh sur les hôtes des zones application, données et administration, avec pfSense pour router entre elles.}}</p>
+  <p>{{Everything was installed and every service said it was running, yet the <strong>Security Events</strong> dashboard was empty. A SIEM that shows nothing looks exactly like a network where nothing happens, which is why this kind of failure is dangerous.||Tout était installé et chaque service se disait démarré, mais le tableau <strong>Security Events</strong> restait vide. Un SIEM qui n'affiche rien ressemble exactement à un réseau où il ne se passe rien, et c'est ce qui rend ce genre de panne dangereux.}}</p>
+  <p>{{An alert travels through five hops: the host, the agent, the manager, the shipper (Filebeat), the indexer. I checked them from the end of the chain backwards.||Une alerte traverse cinq étapes : l'hôte, l'agent, le manager, l'expéditeur (Filebeat), l'indexeur. Je les ai vérifiées en partant de la fin de la chaîne.}}</p>
+</section>
+
+<section>
+  <h2>{{Fault 1: the shipper refused the indexer||Panne 1 : l'expéditeur refusait l'indexeur}}</h2>
+  <p>{{The indexer had no <code>wazuh-alerts</code> index at all, so alerts were dying between the manager and the indexer. Filebeat's log showed an <code>invalid_index_name_exception</code> on a <code>_license</code> endpoint.||L'indexeur n'avait aucun index <code>wazuh-alerts</code> : les alertes mouraient entre le manager et l'indexeur. Le log de Filebeat montrait une <code>invalid_index_name_exception</code> sur un endpoint <code>_license</code>.}}</p>
+  <p>{{The installed Filebeat was version 8.11.1. From version 8, Elastic's own build checks that it is talking to a genuine Elasticsearch cluster. The Wazuh indexer is built on OpenSearch, a fork of Elasticsearch 7.10.2, so Filebeat 8 refused to send it anything.||Le Filebeat installé était en version 8.11.1. Depuis la version 8, la distribution d'Elastic vérifie qu'elle parle à un vrai cluster Elasticsearch. L'indexeur Wazuh est construit sur OpenSearch, un fork d'Elasticsearch 7.10.2 : Filebeat 8 refusait donc de lui envoyer quoi que ce soit.}}</p>
+  <p>{{The fix was to match versions instead of fighting the check: remove 8.11.1 and install the open-source build of Filebeat 7.10.2, keeping the existing configuration with its certificate paths and the Wazuh index template.||La correction : aligner les versions plutôt que contourner la vérification. J'ai retiré la 8.11.1 et installé la version open source de Filebeat 7.10.2, en gardant la configuration existante, ses chemins de certificats et le modèle d'index Wazuh.}}</p>
+  <pre class="term"><code><span class="c"># {{remove the incompatible shipper, install the OSS build||retirer l'expéditeur incompatible, installer la version OSS}}</span>
+sudo apt-get remove filebeat
+sudo dpkg -i filebeat-oss-7.10.2-amd64.deb
+<span class="c"># {{then prove each hop||puis prouver chaque étape}}</span>
+sudo filebeat test output            <span class="c"># talk to server... OK</span>
+curl -k -u admin https://127.0.0.1:9200/_cat/indices?v | grep wazuh-alerts</code></pre>
+  <p>{{To prove it end to end, I failed six logins on purpose on a monitored host and watched the authentication failures reach the dashboard. Alerts were indexed again, but only two of the planned nodes were reporting: the manager itself and the DNS server.||Pour le prouver de bout en bout, j'ai raté six connexions exprès sur un hôte surveillé et regardé les échecs d'authentification arriver au tableau de bord. Les alertes étaient de nouveau indexées, mais seuls deux nœuds remontaient : le manager lui-même et le serveur DNS.}}</p>
+</section>
+
+<section>
+  <h2>{{Fault 2: switch ports suspended by spanning tree||Panne 2 : des ports suspendus par le spanning tree}}</h2>
+  <p>{{The other agents never reached the manager. On the cloud host, the network interface counters showed <strong>RX: 0</strong>: the machine was receiving nothing at all, so the problem sat below Wazuh entirely.||Les autres agents n'atteignaient jamais le manager. Sur l'hôte cloud, les compteurs de l'interface réseau affichaient <strong>RX : 0</strong> : la machine ne recevait rien du tout, le problème était donc entièrement sous Wazuh.}}</p>
+  <p>{{On the Cisco NX-OS access switches, spanning tree had put the host-facing ports into a suspended state. To the switch, a port with a server behind it looked like a possible loop. I declared every host port as an edge port, kept BPDU guard on so a real loop would still shut the port, fixed the 802.1Q trunks on the core switch for the three VLANs, and saved the configuration so it would survive a reboot.||Sur les switchs d'accès Cisco NX-OS, le spanning tree avait mis les ports côté hôtes en état suspendu. Pour le switch, un port avec un serveur derrière ressemblait à une boucle possible. J'ai déclaré chaque port hôte comme port edge, en gardant le BPDU guard pour qu'une vraie boucle coupe toujours le port, corrigé les trunks 802.1Q du switch de cœur pour les trois VLAN, et sauvegardé la configuration pour qu'elle survive à un redémarrage.}}</p>
+  <pre class="term"><code>interface Ethernet2/1
+  switchport mode access
+  switchport access vlan 99
+  spanning-tree port type edge
+  spanning-tree bpduguard enable
+copy running-config startup-config</code></pre>
+  <p>{{Two smaller faults appeared once traffic flowed. The manager's internal database daemon, <code>wazuh-db</code>, had crashed and refused connections, which an ordered restart of the stack fixed. The agents still held stale registration keys from earlier attempts, so I removed them and enrolled each agent again.||Deux pannes plus petites sont apparues une fois le trafic rétabli. Le démon de base interne du manager, <code>wazuh-db</code>, était tombé et refusait les connexions ; un redémarrage ordonné de la pile l'a réglé. Les agents gardaient des clés d'enregistrement périmées des essais précédents : je les ai supprimées et j'ai réenregistré chaque agent.}}</p>
+</section>
+
+<section>
+  <h2>{{Result||Résultat}}</h2>
+  <ul class="ticks">
+    <li>{{All four agents active: the manager, the cloud host, the database server and the Docker host, across three VLANs.||Les quatre agents actifs : le manager, l'hôte cloud, le serveur de base de données et l'hôte Docker, sur trois VLAN.}}</li>
+    <li>{{Alerts indexed daily and visible on the dashboard, checked with a deliberate login failure.||Alertes indexées chaque jour et visibles sur le tableau de bord, vérifiées par un échec de connexion volontaire.}}</li>
+    <li>{{Both fixes written up as a technical supplement with the commands and the checks, so the next team doesn't lose a day to the same faults.||Les deux corrections documentées dans un supplément technique, avec les commandes et les vérifications, pour que l'équipe suivante ne perde pas une journée sur les mêmes pannes.}}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{What I'd do differently||Ce que je ferais autrement}}</h2>
+  <p>{{<strong>Check the lower layer first.</strong> I started from the application because the error was in a log. The interface counters would have shown the second fault in one command. A quick pass from layer 2 upward is now my first step when a pipeline goes quiet.||<strong>Vérifier la couche basse d'abord.</strong> J'ai commencé par l'application parce que l'erreur était dans un log. Les compteurs d'interface auraient montré la seconde panne en une commande. Un passage rapide de la couche 2 vers le haut est maintenant ma première étape quand un pipeline se tait.}}</p>
+  <p>{{<strong>Pin versions to the vendor's compatibility list before installing.</strong> The Filebeat fault was decided the moment the latest version was installed by default.||<strong>Fixer les versions selon la liste de compatibilité de l'éditeur avant d'installer.</strong> La panne Filebeat était jouée dès que la dernière version s'est installée par défaut.}}</p>
+  <p>{{<strong>Automate the checks and the hardening.</strong> The verification steps belong in a script that runs after every change, the same package versions should be pushed to every node by a tool like Ansible, and the default passwords of the Wazuh API and indexer should be changed on day one, not listed as a later step as they were in our report.||<strong>Automatiser les vérifications et le durcissement.</strong> Les étapes de vérification ont leur place dans un script lancé après chaque changement, les mêmes versions devraient être poussées sur chaque nœud par un outil comme Ansible, et les mots de passe par défaut de l'API et de l'indexeur Wazuh changés dès le premier jour, pas notés pour plus tard comme dans notre rapport.}}</p>
+</section>

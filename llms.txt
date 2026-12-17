@@ -13,6 +13,10 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 - [GitHub](https://github.com/Mohamed-Ben-Naima)
 - [CV in English (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf)
 - [CV en français (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)
+- [CV for cloud roles (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf)
+- [CV for DevSecOps roles (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf)
+- [CV for software engineering roles (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf)
+- [CV for network and security roles (PDF)](https://mohamed-ben-naima.netlify.app/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf)
 
 ## Featured projects
 
@@ -32,6 +36,11 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 - [MiraviaSpace](https://mohamed-ben-naima.netlify.app/projects/miraviaspace/): A travel and social platform built by six students, runner-up at ESPRIT's Projects Ball 2025. I owned the whole client side.
 - [Aurum](https://mohamed-ben-naima.netlify.app/projects/aurum/): A personal finance ledger in one offline HTML file: AES-256-GCM encryption, a key that can't be extracted, and a CSP that lets no request leave.
 - [HQ](https://mohamed-ben-naima.netlify.app/projects/hq/): A local app that runs a 33-agent company on Claude Code, with an approval inbox so nothing leaves my PC without my click.
+
+## Writeups
+
+- [Why our SIEM showed nothing: two faults on two layers](https://mohamed-ben-naima.netlify.app/writeups/silent-siem/): Sentinel's Wazuh dashboard stayed empty after deployment. The cause was a log shipper that refused our indexer, then switch ports that spanning tree had silently suspended. How I traced both, and what I'd check first next time.
+- [Keeping tokens out of the browser: MedLink's login](https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/): How I designed the login of a healthcare portal now in production: a backend-for-frontend so the browser never holds a token, what that design costs, and the OAuth trade-off we chose to keep on purpose.
 
 ## Optional
 

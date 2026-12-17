@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why our SIEM showed nothing: two faults on two layers</title>
+<meta name="description" content="A Wazuh SIEM with an empty dashboard: Filebeat 8 refusing an OpenSearch-based indexer, then Cisco ports suspended by spanning tree. Diagnosis, fix and lessons.">
+<meta name="author" content="Mohamed Ben Naima">
+<meta name="theme-color" content="#07090c">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://mohamed-ben-naima.netlify.app/writeups/silent-siem/">
+<link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/writeups/silent-siem/">
+<link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/writeups/silent-siem/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-ben-naima.netlify.app/writeups/silent-siem/">
+<link rel="me" href="https://github.com/Mohamed-Ben-Naima">
+<link rel="me" href="https://www.linkedin.com/in/mohamed-ben-naima">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=68e72762d2">
+<script src="/assets/js/boot.js?v=2f672d4a44"></script>
+<script src="/assets/js/site.js?v=d5f06f8af3" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohamed Ben Naima">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:url" content="https://mohamed-ben-naima.netlify.app/writeups/silent-siem/">
+<meta property="og:title" content="Why our SIEM showed nothing: two faults on two layers">
+<meta property="og:description" content="A Wazuh SIEM with an empty dashboard: Filebeat 8 refusing an OpenSearch-based indexer, then Cisco ports suspended by spanning tree. Diagnosis, fix and lessons.">
+<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/sentinel-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why our SIEM showed nothing: two faults on two layers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/sentinel-en.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://mohamed-ben-naima.netlify.app/#website",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "name": "Mohamed Ben Naima",
+   "alternateName": "Mohamed Ben Naima portfolio",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "publisher": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mohamed-ben-naima.netlify.app/#person",
+   "name": "Mohamed Ben Naima",
+   "givenName": "Mohamed",
+   "familyName": "Ben Naima",
+   "jobTitle": "Cybersecurity & Cloud Engineering Student",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
+   "email": "mailto:medbennaima2021@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mahdia",
+    "addressCountry": "TN"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "ESPRIM Monastir (ESPRIT group)"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"
+    },
+    {
+     "@type": "HighSchool",
+     "name": "Lycée Tahar Sfar, Mahdia"
+    }
+   ],
+   "knowsAbout": [
+    "DevSecOps",
+    "Application security",
+    "Identity and access management",
+    "Keycloak",
+    "OAuth 2.0",
+    "Kubernetes",
+    "Jenkins",
+    "Network security",
+    "pfSense",
+    "Wazuh",
+    "Spring Boot",
+    ".NET"
+   ],
+   "knowsLanguage": [
+    "ar",
+    "fr",
+    "en",
+    "de"
+   ],
+   "sameAs": [
+    "https://github.com/Mohamed-Ben-Naima",
+    "https://www.linkedin.com/in/mohamed-ben-naima",
+    "https://tryhackme.com/p/medbennaima2021"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/#article",
+   "url": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/",
+   "name": "Why our SIEM showed nothing: two faults on two layers",
+   "description": "A Wazuh SIEM with an empty dashboard: Filebeat 8 refusing an OpenSearch-based indexer, then Cisco ports suspended by spanning tree. Diagnosis, fix and lessons.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#website"
+   },
+   "dateModified": "2026-12-17",
+   "headline": "Why our SIEM showed nothing: two faults on two layers",
+   "datePublished": "2026-12-17",
+   "author": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   },
+   "publisher": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   },
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/og/sentinel-en.jpg",
+   "wordCount": 682,
+   "keywords": "Wazuh, SIEM, Filebeat, OpenSearch, spanning tree, Cisco NX-OS, GNS3, SOC",
+   "breadcrumb": {
+    "@id": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/#breadcrumb"
+   },
+   "mainEntityOfPage": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/",
+   "about": {
+    "@id": "https://mohamed-ben-naima.netlify.app/projects/sentinel/#project"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mohamed Ben Naima",
+     "item": "https://mohamed-ben-naima.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writeups",
+     "item": "https://mohamed-ben-naima.netlify.app/writeups/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Why our SIEM showed nothing: two faults on two layers",
+     "item": "https://mohamed-ben-naima.netlify.app/writeups/silent-siem/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Why our SIEM showed nothing: two faults on two layers", "u": "/writeups/silent-siem/", "k": "Writeup"}, {"t": "Keeping tokens out of the browser: MedLink's login", "u": "/writeups/tokens-out-of-the-browser/", "k": "Writeup"}]</script>
+</head>
+<body>
+<!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6 4-11 7.8"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4m-4 3h8l-1-3H9z"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></g></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></g></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.3-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.3.1 2.6.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.8.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <canvas class="bg-net"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mohamed Ben Naima, home">
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-text">Mohamed Ben Naima<small>security · cloud · devsecops</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/writeups/" aria-current="page">Writeups</a>
+      <a href="/#about">About</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+      <a class="lang" href="/fr/writeups/silent-siem/" hreflang="fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Lire en français</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-cmdk aria-label="Open the command menu"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><kbd>/</kbd></button>
+      <a class="btn btn--primary btn--sm" href="/#contact">Get in touch</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<article class="proj wu" aria-labelledby="wu-title">
+<header class="proj-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">~</a><span aria-hidden="true">/</span><a href="/writeups/">writeups</a><span aria-hidden="true">/</span><b aria-current="page">silent-siem</b></nav>
+    <div class="proj-title" data-enter="1">
+      <div class="feat-meta"><span class="tag tag--sec">SOC · troubleshooting</span><span class="card-line"><time datetime="2026-12-17">17 December 2026</time> · 3 min read</span></div>
+      <h1 class="h1 h1--proj" id="wu-title">Why our SIEM showed nothing: two faults on two layers</h1>
+      <p class="lede">Sentinel's Wazuh dashboard stayed empty after deployment. The cause was a log shipper that refused our indexer, then switch ports that spanning tree had silently suspended. How I traced both, and what I'd check first next time.</p>
+    </div>
+    <dl class="proj-meta" data-enter="2"><div><dt>Project</dt><dd><a href="/projects/sentinel/">Sentinel</a></dd></div><div><dt>My part</dt><dd>Owner of the network and the SOC</dd></div><div><dt>When</dt><dd>27–28 March 2026</dd></div></dl>
+  </div>
+</header>
+<div class="wrap proj-grid">
+  <div class="prose"><section>
+  <h2 id="the-symptom">The symptom</h2>
+  <p>Sentinel is a banking platform built by five students. I owned the network and the SOC: a Wazuh manager, indexer and dashboard on one machine in the management VLAN, and Wazuh agents on the hosts in the application, data and management zones, with pfSense routing between them.</p>
+  <p>Everything was installed and every service said it was running, yet the <strong>Security Events</strong> dashboard was empty. A SIEM that shows nothing looks exactly like a network where nothing happens, which is why this kind of failure is dangerous.</p>
+  <p>An alert travels through five hops: the host, the agent, the manager, the shipper (Filebeat), the indexer. I checked them from the end of the chain backwards.</p>
+</section>
+
+<section>
+  <h2 id="fault-1-the-shipper-refused-the-indexer">Fault 1: the shipper refused the indexer</h2>
+  <p>The indexer had no <code>wazuh-alerts</code> index at all, so alerts were dying between the manager and the indexer. Filebeat's log showed an <code>invalid_index_name_exception</code> on a <code>_license</code> endpoint.</p>
+  <p>The installed Filebeat was version 8.11.1. From version 8, Elastic's own build checks that it is talking to a genuine Elasticsearch cluster. The Wazuh indexer is built on OpenSearch, a fork of Elasticsearch 7.10.2, so Filebeat 8 refused to send it anything.</p>
+  <p>The fix was to match versions instead of fighting the check: remove 8.11.1 and install the open-source build of Filebeat 7.10.2, keeping the existing configuration with its certificate paths and the Wazuh index template.</p>
+  <pre class="term"><code><span class="c"># remove the incompatible shipper, install the OSS build</span>
+sudo apt-get remove filebeat
+sudo dpkg -i filebeat-oss-7.10.2-amd64.deb
+<span class="c"># then prove each hop</span>
+sudo filebeat test output            <span class="c"># talk to server... OK</span>
+curl -k -u admin https://127.0.0.1:9200/_cat/indices?v | grep wazuh-alerts</code></pre>
+  <p>To prove it end to end, I failed six logins on purpose on a monitored host and watched the authentication failures reach the dashboard. Alerts were indexed again, but only two of the planned nodes were reporting: the manager itself and the DNS server.</p>
+</section>
+
+<section>
+  <h2 id="fault-2-switch-ports-suspended-by-spanning-tree">Fault 2: switch ports suspended by spanning tree</h2>
+  <p>The other agents never reached the manager. On the cloud host, the network interface counters showed <strong>RX: 0</strong>: the machine was receiving nothing at all, so the problem sat below Wazuh entirely.</p>
+  <p>On the Cisco NX-OS access switches, spanning tree had put the host-facing ports into a suspended state. To the switch, a port with a server behind it looked like a possible loop. I declared every host port as an edge port, kept BPDU guard on so a real loop would still shut the port, fixed the 802.1Q trunks on the core switch for the three VLANs, and saved the configuration so it would survive a reboot.</p>
+  <pre class="term"><code>interface Ethernet2/1
+  switchport mode access
+  switchport access vlan 99
+  spanning-tree port type edge
+  spanning-tree bpduguard enable
+copy running-config startup-config</code></pre>
+  <p>Two smaller faults appeared once traffic flowed. The manager's internal database daemon, <code>wazuh-db</code>, had crashed and refused connections, which an ordered restart of the stack fixed. The agents still held stale registration keys from earlier attempts, so I removed them and enrolled each agent again.</p>
+</section>
+
+<section>
+  <h2 id="result">Result</h2>
+  <ul class="ticks">
+    <li>All four agents active: the manager, the cloud host, the database server and the Docker host, across three VLANs.</li>
+    <li>Alerts indexed daily and visible on the dashboard, checked with a deliberate login failure.</li>
+    <li>Both fixes written up as a technical supplement with the commands and the checks, so the next team doesn't lose a day to the same faults.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="what-i-d-do-differently">What I'd do differently</h2>
+  <p><strong>Check the lower layer first.</strong> I started from the application because the error was in a log. The interface counters would have shown the second fault in one command. A quick pass from layer 2 upward is now my first step when a pipeline goes quiet.</p>
+  <p><strong>Pin versions to the vendor's compatibility list before installing.</strong> The Filebeat fault was decided the moment the latest version was installed by default.</p>
+  <p><strong>Automate the checks and the hardening.</strong> The verification steps belong in a script that runs after every change, the same package versions should be pushed to every node by a tool like Ansible, and the default passwords of the Wazuh API and indexer should be changed on day one, not listed as a later step as they were in our report.</p>
+</section>
+</div>
+  <aside class="proj-aside" aria-label="About this writeup">
+    <div class="aside-block toc-block"><h2>On this page</h2><ol class="toc"><li><a href="#the-symptom">The symptom</a></li><li><a href="#fault-1-the-shipper-refused-the-indexer">Fault 1: the shipper refused the indexer</a></li><li><a href="#fault-2-switch-ports-suspended-by-spanning-tree">Fault 2: switch ports suspended by spanning tree</a></li><li><a href="#result">Result</a></li><li><a href="#what-i-d-do-differently">What I'd do differently</a></li></ol></div>
+    <div class="aside-block"><h2>The project</h2><a class="wu-proj" href="/projects/sentinel/"><b>Sentinel</b><span>A bank's network in four zones behind two firewalls, and a SIEM brought back to life.</span><span class="card-cta">Open the project<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="aside-block"><h2>Sources</h2><ul class="aside-links"><li><span><svg aria-hidden="true"><use href="#i-lock"/></svg>Technical supplement on the alert pipeline, 27 March 2026 (team document, private)</span></li><li><span><svg aria-hidden="true"><use href="#i-lock"/></svg>SOC configuration and deployment report, 28 March 2026 (team document, private)</span></li></ul></div>
+  </aside>
+</div>
+<nav class="wrap pager" aria-label="More writeups">
+  <a class="pager-all" href="/writeups/"><svg aria-hidden="true"><use href="#i-grid"/></svg>All writeups</a>
+  <a href="/writeups/silent-siem/"><small>Next writeup →</small><b>Why our SIEM showed nothing: two faults on two layers</b></a>
+</nav>
+</article>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy"><span class="eyebrow"><b>//</b> next commit</span>
+      <h2 class="h2" id="cta-title">Want this kind of work <em>on your team?</em></h2>
+      <p class="lede">I'm looking for a 4–6 month PFE from January 2027. Tell me what you're building.</p></div>
+      <div class="hero-actions"><a class="btn btn--primary" href="/#contact">Get in touch<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="/projects/">All projects</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span class="brand-text">Mohamed Ben Naima<small>Mahdia, Tunisia</small></span></a>
+      <p>Final-year cybersecurity &amp; cloud engineering student. Open to a 4–6 month PFE from January 2027.</p>
+    </div>
+    <nav aria-label="Site">
+      <h2>Site</h2>
+      <a href="/">Home</a>
+      <a href="/projects/">All projects</a>
+      <a href="/writeups/">Writeups</a>
+      <a href="/#about">About</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
+      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download>CV (PDF)</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <small>© <span data-year>2026</span> Mohamed Ben Naima · Hand-written HTML, CSS and JavaScript, served under a strict CSP with Trusted Types. Nothing on this site tracks you. <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">Source</a> · <a class="link" href="/.well-known/security.txt">security.txt</a></small>
+    <small>Last updated December 2026. Product names and logos belong to their owners.</small>
+  </div>
+</footer>
+
+<dialog class="cmdk" id="cmdk" aria-label="Command menu">
+  <div class="cmdk-in"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search the site or type a command" placeholder="Jump to a project, download the CV, or try whoami…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+  <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></div>
+  <pre class="cmdk-out" hidden></pre>
+  <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> toggle</span></div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close the image"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+
+<dialog class="cvd" id="cvd" aria-labelledby="cvd-title">
+  <div class="cvd-head">
+    <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
+    <button class="lb-close cvd-close" type="button" aria-label="Close the preview"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cvd-tabs" aria-label="CV versions"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="7ac3571906" data-lang="EN" data-title="General CV" aria-pressed="false">General<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="7ac3571906" data-lang="FR" data-title="General CV" aria-pressed="false">General<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Cloud engineer" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="DevSecOps engineer" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Software engineer" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Network &amp; security" aria-pressed="false">Network<small>EN</small></button></div>
+  <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="CV pages"></div>
+  <div class="cvd-foot">
+    <a class="btn btn--primary" data-cvd-dl download>Download the PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="Open the PDF in a new tab"><span class="cvd-open-txt">Open in a new tab</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

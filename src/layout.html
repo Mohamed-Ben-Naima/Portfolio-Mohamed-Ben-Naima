@@ -88,6 +88,7 @@
     </a>
     <nav id="nav" class="nav" aria-label="{{Main||Principale}}">
       <a href="{{@root}}/projects/"{{@cur-projects}}>{{Projects||Projets}}</a>
+      <a href="{{@root}}/writeups/"{{@cur-writeups}}>{{Writeups||Articles}}</a>
       <a href="{{@root}}/#about">{{About||À propos}}</a>
       <a href="{{@root}}/#journey">{{Journey||Parcours}}</a>
       <a href="{{@root}}/#skills">{{Skills||Compétences}}</a>
@@ -117,6 +118,7 @@
       <h2>{{Site||Site}}</h2>
       <a href="{{@root}}/">{{Home||Accueil}}</a>
       <a href="{{@root}}/projects/">{{All projects||Tous les projets}}</a>
+      <a href="{{@root}}/writeups/">{{Writeups||Articles}}</a>
       <a href="{{@root}}/#about">{{About||À propos}}</a>
       <a href="{{@root}}/#journey">{{Journey||Parcours}}</a>
       <a href="{{@root}}/#contact">Contact</a>
@@ -126,7 +128,7 @@
       <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
-      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>{{CV (PDF)||CV (PDF)}}</a>
+      <a href="{{/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf||/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf}}" data-cv="{{en||fr}}" download>CV (PDF)</a>
     </nav>
   </div>
   <div class="wrap footer-base">
@@ -147,6 +149,8 @@
   <img alt="">
   <p class="lb-cap"></p>
 </dialog>
+
+{{@cv-dialog}}
 
 <div class="toast" role="status" aria-live="polite"></div>
 </body>

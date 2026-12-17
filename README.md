@@ -30,6 +30,34 @@ Commit the source and the generated pages together. Never edit a generated `inde
    `<x-shot src="<slug>/<key>" label="…" alt="…">`.
 3. Run the build. The page, its card, its place in the command palette and the sitemap all follow.
 
+### Add a writeup
+
+1. Copy a file in `src/writeups/` to `src/writeups/<slug>.html`. In its meta block: `title`, `kind`, `date`
+   (YYYY-MM-DD, newest first), `project` (the slug of the project it comes from), `when`, `role`, `summary`,
+   `seo_desc` (160 characters at most) and one `source:` line per source: `URL|Label` for a public link, `|Label`
+   for a private document.
+2. Write the body as `<section>` blocks, each with an `<h2>`. Use `<pre class="term"><code>` for commands and
+   `<ul class="ticks">` for results. Keep secrets, passwords and real credentials out.
+3. Run the build. The article, its card on `/writeups/`, a link from its project page, the sitemap and `llms.txt` follow.
+
+### CVs
+
+The CVs in `assets/cv/` are built in the CV repository. The four role CVs (Cloud, DevSecOps, Software Engineering,
+Network) come from `master/roles/build_roles.py` there; copy the PDFs to `assets/cv/English/` after a rebuild.
+After replacing any PDF, run `python tools/cv_previews.py` (needs pypdfium2 and Pillow), then the build. It writes the
+shelf thumbnails and the preview pages to `assets/img/cv/`; the build gives their URLs a version so the year-long image
+cache never shows an old CV. Every link with `data-cv="<key>"` opens the preview window; without JavaScript it downloads
+the PDF.
+
+### Speed and feel
+
+- `speculation-rules.json`, sent by the `Speculation-Rules` header in `_headers`, lets Chromium browsers prerender a
+  page when a visitor hovers a link (or, on phones, when it is in view). Other browsers ignore it.
+- Hover effects sit inside `@media (hover: hover)`, so a tap on a phone never leaves a card stuck in its hover state;
+  touch screens get a short press instead.
+- The cursor is CSS only (`assets/img/cursor/`), for mouse users only, and switches off for high-contrast and
+  forced-colour modes.
+
 ## Layout
 
 | Path | What |
@@ -37,6 +65,7 @@ Commit the source and the generated pages together. Never edit a generated `inde
 | `src/layout.html` | The shell every page shares: head, header, background, footer, dialogs |
 | `src/pages/` | Home, all projects, thank-you page, 404 |
 | `src/projects/` | One file per project: meta block plus the case study body |
+| `src/writeups/` | One file per writeup: meta block plus the article body |
 | `tools/build.py` | The generator (Python 3, standard library only) |
 | `netlify/` | The contact form's function and its SMTP client |
 | `projects/` · `fr/` · `thanks/` · `index.html` · `404.html` | Generated pages |
@@ -47,7 +76,6 @@ Commit the source and the generated pages together. Never edit a generated `inde
 | `assets/cv/` | CV PDFs, English and French |
 | `_headers` | CSP, HSTS, framing, permissions and cache rules |
 | `robots.txt` · `sitemap.xml` · `site.webmanifest` · `.well-known/security.txt` | The rest of a proper site |
-| `oldest_version/` | The first design, archived (`noindex`). The CSP blocks its inline styles, so it no longer renders as it did |
 
 ## Search engines and link previews
 

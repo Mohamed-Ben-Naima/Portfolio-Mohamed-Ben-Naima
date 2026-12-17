@@ -5,6 +5,7 @@ Sources (every sentence written once, in both languages, as {{English||Français
   src/layout.html          the page shell: head, header, background, footer, dialogs
   src/pages/*.html         home, projects, thanks, 404
   src/projects/*.html      one file per project: a meta block, then the page body
+  src/writeups/*.html      one file per writeup: a meta block, then the article body
 
 Each source file starts with a meta block:
   <!--meta
@@ -111,7 +112,7 @@ def parse(text: str) -> tuple[dict, str]:
             continue
         k, _, v = line.partition(":")
         k, v = k.strip(), v.strip()
-        if k in ("link", "fact", "glance"):
+        if k in ("link", "fact", "glance", "source"):
             meta.setdefault(k, []).append(v)
         else:
             meta[k] = v
@@ -332,6 +333,21 @@ def jsonld(kind: str, lang: str, url: str, meta: dict, projects: list[dict], roo
                       "mainEntity": {"@id": url + "#project"}, "author": {"@id": PERSON_ID}})
         graph.append(work)
         graph.append(crumbs([(NAME, home), (T("{{Projects||Projets}}"), f"{SITE}{root}/projects/"), (plain(p["title"]), url)], url))
+    elif kind == "writeups":
+        graph.append({"@type": "CollectionPage", **page, "about": {"@id": PERSON_ID}, "breadcrumb": {"@id": url + "#breadcrumb"},
+                      "mainEntity": {"@type": "ItemList", "numberOfItems": len(meta.get("writeups", [])), "itemListElement": [
+                          {"@type": "ListItem", "position": i + 1, "url": f"{SITE}{root}/writeups/{w['slug']}/", "name": plain(w["title"])}
+                          for i, w in enumerate(meta.get("writeups", []))]}})
+        graph.append(crumbs([(NAME, home), (T("{{Writeups||Articles}}"), url)], url))
+    elif kind == "writeup":
+        w = meta["writeup"]
+        graph.append({"@type": "TechArticle", **page, "@id": url + "#article", "headline": plain(w["title"]),
+                      "datePublished": w["date"], "dateModified": w["date"], "author": {"@id": PERSON_ID},
+                      "publisher": {"@id": PERSON_ID}, "image": meta["og-image"], "wordCount": w["words"],
+                      "keywords": plain(w.get("keywords", "")), "breadcrumb": {"@id": url + "#breadcrumb"},
+                      "mainEntityOfPage": url,
+                      "about": {"@id": f"{SITE}{root}/projects/{w['project']}/#project"}})
+        graph.append(crumbs([(NAME, home), (T("{{Writeups||Articles}}"), f"{SITE}{root}/writeups/"), (plain(w["title"]), url)], url))
     else:
         graph = [website()]
     data = {"@context": "https://schema.org", "@graph": graph}
@@ -349,7 +365,7 @@ def og_image(slug: str, lang: str) -> str:
     return f"{SITE}/{rel}" if (ROOT / rel).exists() else f"{SITE}/assets/img/og.jpg"
 
 
-def llms_txt(projects: list[dict]) -> str:
+def llms_txt(projects: list[dict], writeups: list[dict]) -> str:
     """A plain summary for AI assistants and search tools (llmstxt.org)."""
     feat = sorted((p for p in projects if p.get("featured")), key=lambda p: int(p["featured"]))
     rest = [p for p in projects if not p.get("featured")]
@@ -366,9 +382,12 @@ def llms_txt(projects: list[dict]) -> str:
         f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
         "- [LinkedIn](https://www.linkedin.com/in/mohamed-ben-naima)", "- [GitHub](https://github.com/Mohamed-Ben-Naima)",
         f"- [CV in English (PDF)]({SITE}/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf)",
-        f"- [CV en français (PDF)]({SITE}/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)", "",
+        f"- [CV en français (PDF)]({SITE}/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)",
+        *[f"- [CV for {n} roles (PDF)]({SITE}/assets/cv/English/Mohamed-Ben-Naima-CV-{f}-EN.pdf)" for f, n in
+          (("Cloud", "cloud"), ("DevSecOps", "DevSecOps"), ("Software-Engineering", "software engineering"), ("Network", "network and security"))], "",
         "## Featured projects", "", *[line(p) for p in feat], "",
         "## Other projects", "", *[line(p) for p in rest], "",
+        "## Writeups", "", *[f"- [{plain(w['title'])}]({SITE}/writeups/{w['slug']}/): {plain(w.get('summary', ''))}" for w in writeups], "",
         "## Optional", "",
         f"- [All projects, grouped by context]({SITE}/projects/)", f"- [Version française]({SITE}/fr/)", "",
     ])
@@ -386,6 +405,134 @@ def load_projects(lang: str) -> list[dict]:
     order = {g[0]: i for i, g in enumerate(GROUPS)}
     out.sort(key=lambda p: (order[p["group"]], int(p.get("order", 99))))
     return out
+
+
+def load_writeups(lang: str) -> list[dict]:
+    out = []
+    for f in sorted((SRC / "writeups").glob("*.html")):
+        meta, body = parse(pick(pre(f.read_text(encoding="utf-8"), lang), lang))
+        meta["slug"], meta["body"] = f.stem, body
+        meta["words"] = len(plain(body).split())
+        meta["minutes"] = max(1, round(meta["words"] / 220))
+        out.append(meta)
+    out.sort(key=lambda w: w["date"], reverse=True)
+    return out
+
+
+def wu_date(w: dict, lang: str) -> str:
+    y, m, d = (int(x) for x in w["date"].split("-"))
+    return f"{d} {MONTHS_FR[m - 1]} {y}" if lang == "fr" else f"{d} {MONTHS_EN[m - 1]} {y}"
+
+
+def wu_card(w: dict, projects: dict, root: str, lang: str) -> str:
+    T = lambda s: pick(s, lang)  # noqa: E731
+    p = projects[w["project"]]
+    return f"""<article class="wu-card">
+  <div class="wu-top"><span class="tag tag--{w.get('accent', 'sec')}">{w.get('kind', '')}</span><span class="card-line"><time datetime="{w['date']}">{wu_date(w, lang)}</time> · {w['minutes']} min</span></div>
+  <h3><a class="stretched" href="{root}/writeups/{w['slug']}/">{w['title']}</a></h3>
+  <p>{w.get('summary', '')}</p>
+  <div class="wu-foot"><span class="card-line">{T('{{From the project||Tiré du projet}}')} <b>{p['title']}</b></span><span class="card-cta">{T('{{Read||Lire}}')}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+</article>"""
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(plain(text)).lower().encode("ascii", "ignore").decode()).strip("-")
+
+
+def writeup_page(w: dict, all_w: list[dict], projects: dict, root: str, lang: str) -> str:
+    T = lambda s: pick(s, lang)  # noqa: E731
+    p = projects[w["project"]]
+    toc: list[tuple[str, str]] = []
+
+    def anchor(m: re.Match) -> str:
+        text = m.group(1)
+        hid = slugify(text) or f"s{len(toc) + 1}"
+        toc.append((hid, text))
+        return f'<h2 id="{hid}">{text}</h2>'
+    w = {**w, "body": re.sub(r"<h2>(.*?)</h2>", anchor, w["body"])}
+    toc_block = (f'<div class="aside-block toc-block"><h2>{T("{{On this page||Sur cette page}}")}</h2><ol class="toc">' +
+                 "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + "</ol></div>")
+    sources = "".join(
+        f'<li><a href="{u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-file"/></svg>{l}</a></li>' if u.startswith("http")
+        else f'<li><span><svg aria-hidden="true"><use href="#i-lock"/></svg>{l}</span></li>'
+        for u, _, l in (x.partition("|") for x in w.get("source", [])))
+    src_block = f'<div class="aside-block"><h2>{T("{{Sources||Sources}}")}</h2><ul class="aside-links">{sources}</ul></div>' if sources else ""
+    others = [x for x in all_w if x is not w]
+    more = "".join(f'<a href="{root}/writeups/{x["slug"]}/"><small>{T("{{Next writeup||Article suivant}}")} →</small><b>{x["title"]}</b></a>' for x in others[:1])
+    return f"""<article class="proj wu" aria-labelledby="wu-title">
+<header class="proj-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{T('{{Breadcrumb||Fil d’Ariane}}')}"><a href="{root}/">~</a><span aria-hidden="true">/</span><a href="{root}/writeups/">{T('{{writeups||articles}}')}</a><span aria-hidden="true">/</span><b aria-current="page">{w['slug']}</b></nav>
+    <div class="proj-title" data-enter="1">
+      <div class="feat-meta"><span class="tag tag--{w.get('accent', 'sec')}">{w.get('kind', '')}</span><span class="card-line"><time datetime="{w['date']}">{wu_date(w, lang)}</time> · {w['minutes']} {T('{{min read||min de lecture}}')}</span></div>
+      <h1 class="h1 h1--proj" id="wu-title">{w['title']}</h1>
+      <p class="lede">{w.get('summary', '')}</p>
+    </div>
+    <dl class="proj-meta" data-enter="2"><div><dt>{T('{{Project||Projet}}')}</dt><dd><a href="{root}/projects/{p['slug']}/">{p['title']}</a></dd></div><div><dt>{T('{{My part||Ma part}}')}</dt><dd>{w.get('role', '')}</dd></div><div><dt>{T('{{When||Quand}}')}</dt><dd>{w.get('when', '')}</dd></div></dl>
+  </div>
+</header>
+<div class="wrap proj-grid">
+  <div class="prose">{w['body']}</div>
+  <aside class="proj-aside" aria-label="{T('{{About this writeup||À propos de cet article}}')}">
+    {toc_block}
+    <div class="aside-block"><h2>{T('{{The project||Le projet}}')}</h2><a class="wu-proj" href="{root}/projects/{p['slug']}/"><b>{p['title']}</b><span>{p.get('tagline', '')}</span><span class="card-cta">{T('{{Open the project||Voir le projet}}')}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    {src_block}
+  </aside>
+</div>
+<nav class="wrap pager" aria-label="{T('{{More writeups||Autres articles}}')}">
+  <a class="pager-all" href="{root}/writeups/"><svg aria-hidden="true"><use href="#i-grid"/></svg>{T('{{All writeups||Tous les articles}}')}</a>
+  {more}
+</nav>
+</article>
+{T(CTA_BAND).replace('@@root', root)}"""
+
+
+# ---------------------------------------------------------------- CVs
+# key, PDF, title (en||fr), language, short tab label. Preview images come from tools/cv_previews.py.
+CVS = [
+    ("en", "/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf", "{{General CV||CV général}}", "EN", "{{General||Général}}"),
+    ("fr", "/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf", "{{General CV||CV général}}", "FR", "{{General||Général}}"),
+    ("cloud", "/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf", "{{Cloud engineer||Ingénieur cloud}}", "EN", "Cloud"),
+    ("devsecops", "/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf", "{{DevSecOps engineer||Ingénieur DevSecOps}}", "EN", "DevSecOps"),
+    ("software", "/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf", "{{Software engineer||Ingénieur logiciel}}", "EN", "Software"),
+    ("network", "/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf", "{{Network &amp; security||Réseau et sécurité}}", "EN", "{{Network||Réseau}}"),
+]
+CV_PAGES = json.loads((ROOT / "assets/img/cv/pages.json").read_text(encoding="utf-8"))
+# Images under /assets/img are cached for a year, so the CV previews carry a version that changes with them.
+CV_V = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/img/cv").glob("*.webp")))).hexdigest()[:10]
+
+
+def pages_label(n: int) -> str:
+    return f"{n} page" if n == 1 else f"{n} pages"
+
+
+def cv_shelf() -> str:
+    cards = "".join(
+        f'<a class="cv-card" href="{pdf}" data-cv="{k}" download>'
+        f'<span class="cv-paper"><img src="/assets/img/cv/{k}-thumb.webp?v={CV_V}" width="320" height="240" alt="" loading="lazy" decoding="async">'
+        f'<span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span>'
+        f'<b>{t}</b><small>{lang} · {pages_label(CV_PAGES[k])}</small></a>'
+        for k, pdf, t, lang, _ in CVS)
+    return (f'<li class="cv-shelf-wrap"><p class="cv-shelf-label">{{{{CV · preview, then download||CV · aperçu, puis téléchargement}}}}</p>'
+            f'<div class="cv-shelf">{cards}</div></li>')
+
+
+def cv_dialog() -> str:
+    tabs = "".join(
+        f'<button type="button" data-cv-tab="{k}" data-pdf="{pdf}" data-pages="{CV_PAGES[k]}" data-v="{CV_V}" data-lang="{lang}" data-title="{t}" aria-pressed="false">{short}<small>{lang}</small></button>'
+        for k, pdf, t, lang, short in CVS)
+    return f"""<dialog class="cvd" id="cvd" aria-labelledby="cvd-title">
+  <div class="cvd-head">
+    <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
+    <button class="lb-close cvd-close" type="button" aria-label="{{{{Close the preview||Fermer l'aperçu}}}}"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cvd-tabs" aria-label="{{{{CV versions||Versions du CV}}}}">{tabs}</div>
+  <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="{{{{CV pages||Pages du CV}}}}"></div>
+  <div class="cvd-foot">
+    <a class="btn btn--primary" data-cvd-dl download>{{{{Download the PDF||Télécharger le PDF}}}}<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="{{{{Open the PDF in a new tab||Ouvrir le PDF dans un onglet}}}}"><span class="cvd-open-txt">{{{{Open in a new tab||Ouvrir dans un onglet}}}}</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</dialog>"""
 
 
 CTA_BAND = """<section class="cta-band" aria-labelledby="cta-title">
@@ -425,6 +572,11 @@ def project_page(p: dict, all_p: list[dict], root: str, lang: str) -> str:
         link_block = (f'<div class="aside-block"><h2>{T("{{Links||Liens}}")}</h2><ul class="aside-links">' +
                       "".join(f'<li><a href="{u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#{LINK_ICON.get(k, "i-out")}"/></svg>{l}</a></li>' for k, u, l in links(p)) +
                       "</ul></div>")
+    wu_block = ""
+    if p.get("writeups"):
+        wu_block = (f'<div class="aside-block"><h2>{T("{{Writeup||Article}}")}</h2><ul class="aside-links">' +
+                    "".join(f'<li><a href="{root}/writeups/{w["slug"]}/"><svg aria-hidden="true"><use href="#i-file"/></svg>{w["title"]}</a></li>' for w in p["writeups"]) +
+                    "</ul></div>")
     return f"""<article class="proj" aria-labelledby="proj-title">
 <header class="proj-head">
   <div class="wrap">
@@ -444,6 +596,7 @@ def project_page(p: dict, all_p: list[dict], root: str, lang: str) -> str:
   <aside class="proj-aside" aria-label="{T('{{Project details||Détails du projet}}')}">
     <div class="aside-block"><h2>{T('{{Tech stack||Stack technique}}')}</h2>{stack_html(p.get('stack', ''))}</div>
     {glance_block}
+    {wu_block}
     {link_block}
   </aside>
 </div>
@@ -485,8 +638,9 @@ def featured_html(projects: list[dict], root: str) -> str:
     return "\n".join(feat_html(p, root, int(p["featured"])) for p in feats)
 
 
-def site_data(projects: list[dict], root: str) -> str:
+def site_data(projects: list[dict], root: str, writeups: list[dict] | None = None) -> str:
     data = [{"t": plain(p["title"]), "u": f"{root}/projects/{p['slug']}/", "k": plain(p.get("kind", ""))} for p in projects]
+    data += [{"t": plain(w["title"]), "u": f"{root}/writeups/{w['slug']}/", "k": "Writeup" if root == "" else "Article"} for w in (writeups or [])]
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -500,11 +654,14 @@ def render(layout: str, meta: dict, body: str, path: str, lang: str, extra: dict
         "title": meta.get("title_tag", meta.get("title", "")),
         "description": meta.get("description", ""),
         "cur-projects": ' aria-current="page"' if meta.get("section") == "projects" else "",
+        "cur-writeups": ' aria-current="page"' if meta.get("section") == "writeups" else "",
         "robots": ('<meta name="robots" content="noindex, follow">' if meta.get("noindex") else
                    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'),
         "og-image": meta.get("og-image", SITE + "/assets/img/og.jpg"),
         "og-alt": attr(meta.get("og-alt", "")) or pick("{{Mohamed Ben Naima, cybersecurity, cloud and DevSecOps engineering student||Mohamed Ben Naima, élève ingénieur cybersécurité, cloud et DevSecOps}}", lang),
         "body": body,
+        "cv-shelf": cv_shelf(),
+        "cv-dialog": cv_dialog(),
         **extra,
     }
     if path == "/404.html":
@@ -555,17 +712,23 @@ def main() -> None:
     for lang in ("en", "fr"):
         root = "" if lang == "en" else "/fr"
         projects = load_projects(lang)
-        extra = {"site-data": site_data(projects, root), "featured": featured_html(projects, root),
+        writeups = load_writeups(lang)
+        by_slug = {p["slug"]: p for p in projects}
+        for w in writeups:
+            by_slug[w["project"]].setdefault("writeups", []).append(w)
+        extra = {"site-data": site_data(projects, root, writeups), "writeups-list": "\n".join(wu_card(w, by_slug, root, lang) for w in writeups),
+                 "nwu": str(len(writeups)), "featured": featured_html(projects, root),
                  "grid": grid_html(projects, root, lang), "nproj": str(len(projects)), "projects": projects}
-        for name, path in (("home", "/"), ("projects", "/projects/"), ("thanks", "/thanks/"), ("404", "/404.html")):
+        for name, path in (("home", "/"), ("projects", "/projects/"), ("writeups", "/writeups/"), ("thanks", "/thanks/"), ("404", "/404.html")):
             if name == "404" and lang == "fr":
                 continue
             meta, body = parse(pick(pre(pages[name], lang, len(projects)), lang))
             meta["kind"] = name
+            meta["writeups"] = writeups
             write(path, lang, render(raw_layout, meta, body, path, lang, extra))
             seo_checks.append((lang + path, meta))
             count += 1
-            if name in ("home", "projects"):
+            if name in ("home", "projects", "writeups"):
                 urls.append(path)
         for p in projects:
             path = f"/projects/{p['slug']}/"
@@ -574,6 +737,16 @@ def main() -> None:
                     "og-alt": f"{plain(p['title'])}: {plain(p.get('tagline', ''))}"}
             seo_checks.append((lang + path, meta))
             write(path, lang, render(raw_layout, meta, project_page(p, projects, root, lang), path, lang, extra))
+            count += 1
+            if lang == "en":
+                urls.append(path)
+        for w in writeups:
+            path = f"/writeups/{w['slug']}/"
+            meta = {"title_tag": f"{plain(w['title'])} · {NAME}" if len(plain(w['title'])) + len(NAME) + 3 <= TITLE_MAX else plain(w["title"]),
+                    "description": plain(w.get("seo_desc") or w.get("summary", "")), "section": "writeups", "kind": "writeup",
+                    "writeup": w, "og-image": og_image(w["project"], lang), "og-alt": plain(w["title"])}
+            seo_checks.append((lang + path, meta))
+            write(path, lang, render(raw_layout, meta, writeup_page(w, writeups, by_slug, root, lang), path, lang, extra))
             count += 1
             if lang == "en":
                 urls.append(path)
@@ -587,7 +760,7 @@ def main() -> None:
             sm.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
-    (ROOT / "llms.txt").write_text(llms_txt(load_projects("en")), encoding="utf-8", newline="\n")
+    (ROOT / "llms.txt").write_text(llms_txt(load_projects("en"), load_writeups("en")), encoding="utf-8", newline="\n")
     for where, m in seo_checks:
         if m.get("noindex"):
             continue

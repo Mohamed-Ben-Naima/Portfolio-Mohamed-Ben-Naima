@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keeping tokens out of the browser: MedLink's login · Mohamed Ben Naima</title>
+<meta name="description" content="A healthcare portal's login: a Keycloak backend-for-frontend, HttpOnly cookies, CSRF, rate limits in PostgreSQL, staff TOTP and the password-grant trade-off.">
+<meta name="author" content="Mohamed Ben Naima">
+<meta name="theme-color" content="#07090c">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/">
+<link rel="alternate" hreflang="en" href="https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/">
+<link rel="alternate" hreflang="fr" href="https://mohamed-ben-naima.netlify.app/fr/writeups/tokens-out-of-the-browser/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/">
+<link rel="me" href="https://github.com/Mohamed-Ben-Naima">
+<link rel="me" href="https://www.linkedin.com/in/mohamed-ben-naima">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=68e72762d2">
+<script src="/assets/js/boot.js?v=2f672d4a44"></script>
+<script src="/assets/js/site.js?v=d5f06f8af3" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohamed Ben Naima">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:url" content="https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/">
+<meta property="og:title" content="Keeping tokens out of the browser: MedLink's login · Mohamed Ben Naima">
+<meta property="og:description" content="A healthcare portal's login: a Keycloak backend-for-frontend, HttpOnly cookies, CSRF, rate limits in PostgreSQL, staff TOTP and the password-grant trade-off.">
+<meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/medlink-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keeping tokens out of the browser: MedLink&#x27;s login">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/medlink-en.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://mohamed-ben-naima.netlify.app/#website",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "name": "Mohamed Ben Naima",
+   "alternateName": "Mohamed Ben Naima portfolio",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "publisher": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mohamed-ben-naima.netlify.app/#person",
+   "name": "Mohamed Ben Naima",
+   "givenName": "Mohamed",
+   "familyName": "Ben Naima",
+   "jobTitle": "Cybersecurity & Cloud Engineering Student",
+   "url": "https://mohamed-ben-naima.netlify.app/",
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/profile.webp",
+   "email": "mailto:medbennaima2021@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mahdia",
+    "addressCountry": "TN"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "ESPRIM Monastir (ESPRIT group)"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"
+    },
+    {
+     "@type": "HighSchool",
+     "name": "Lycée Tahar Sfar, Mahdia"
+    }
+   ],
+   "knowsAbout": [
+    "DevSecOps",
+    "Application security",
+    "Identity and access management",
+    "Keycloak",
+    "OAuth 2.0",
+    "Kubernetes",
+    "Jenkins",
+    "Network security",
+    "pfSense",
+    "Wazuh",
+    "Spring Boot",
+    ".NET"
+   ],
+   "knowsLanguage": [
+    "ar",
+    "fr",
+    "en",
+    "de"
+   ],
+   "sameAs": [
+    "https://github.com/Mohamed-Ben-Naima",
+    "https://www.linkedin.com/in/mohamed-ben-naima",
+    "https://tryhackme.com/p/medbennaima2021"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/#article",
+   "url": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/",
+   "name": "Keeping tokens out of the browser: MedLink's login · Mohamed Ben Naima",
+   "description": "A healthcare portal's login: a Keycloak backend-for-frontend, HttpOnly cookies, CSRF, rate limits in PostgreSQL, staff TOTP and the password-grant trade-off.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#website"
+   },
+   "dateModified": "2026-12-16",
+   "headline": "Keeping tokens out of the browser: MedLink's login",
+   "datePublished": "2026-12-16",
+   "author": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   },
+   "publisher": {
+    "@id": "https://mohamed-ben-naima.netlify.app/#person"
+   },
+   "image": "https://mohamed-ben-naima.netlify.app/assets/img/og/medlink-en.jpg",
+   "wordCount": 671,
+   "keywords": "Keycloak, backend-for-frontend, BFF, OAuth 2.0, session cookie, CSRF, MFA, TOTP, RFC 9700, Spring Boot",
+   "breadcrumb": {
+    "@id": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/#breadcrumb"
+   },
+   "mainEntityOfPage": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/",
+   "about": {
+    "@id": "https://mohamed-ben-naima.netlify.app/projects/medlink/#project"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mohamed Ben Naima",
+     "item": "https://mohamed-ben-naima.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writeups",
+     "item": "https://mohamed-ben-naima.netlify.app/writeups/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Keeping tokens out of the browser: MedLink's login",
+     "item": "https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Why our SIEM showed nothing: two faults on two layers", "u": "/writeups/silent-siem/", "k": "Writeup"}, {"t": "Keeping tokens out of the browser: MedLink's login", "u": "/writeups/tokens-out-of-the-browser/", "k": "Writeup"}]</script>
+</head>
+<body>
+<!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6 4-11 7.8"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4m-4 3h8l-1-3H9z"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></g></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></g></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.3-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.3.1 2.6.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.8.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <canvas class="bg-net"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mohamed Ben Naima, home">
+      <span class="brand-mark" aria-hidden="true">MB</span>
+      <span class="brand-text">Mohamed Ben Naima<small>security · cloud · devsecops</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/writeups/" aria-current="page">Writeups</a>
+      <a href="/#about">About</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+      <a class="lang" href="/fr/writeups/tokens-out-of-the-browser/" hreflang="fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Lire en français</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-cmdk aria-label="Open the command menu"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><kbd>/</kbd></button>
+      <a class="btn btn--primary btn--sm" href="/#contact">Get in touch</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<article class="proj wu" aria-labelledby="wu-title">
+<header class="proj-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">~</a><span aria-hidden="true">/</span><a href="/writeups/">writeups</a><span aria-hidden="true">/</span><b aria-current="page">tokens-out-of-the-browser</b></nav>
+    <div class="proj-title" data-enter="1">
+      <div class="feat-meta"><span class="tag tag--sec">Identity · architecture</span><span class="card-line"><time datetime="2026-12-16">16 December 2026</time> · 3 min read</span></div>
+      <h1 class="h1 h1--proj" id="wu-title">Keeping tokens out of the browser: MedLink's login</h1>
+      <p class="lede">How I designed the login of a healthcare portal now in production: a backend-for-frontend so the browser never holds a token, what that design costs, and the OAuth trade-off we chose to keep on purpose.</p>
+    </div>
+    <dl class="proj-meta" data-enter="2"><div><dt>Project</dt><dd><a href="/projects/medlink/">MedLink</a></dd></div><div><dt>My part</dt><dd>Owner of identity and authentication</dd></div><div><dt>When</dt><dd>October – November 2026</dd></div></dl>
+  </div>
+</header>
+<div class="wrap proj-grid">
+  <div class="prose"><section>
+  <h2 id="the-question">The question</h2>
+  <p>MedLink is a portal for three clinics: patients, practitioners and administrative staff, built by a team of six. I own identity and authentication. The first design question was simple to ask: <strong>where do the tokens live?</strong></p>
+  <p>In a typical single-page app, the browser receives the access and refresh tokens and keeps them in memory or storage. Any script that runs in the page, including one injected through a cross-site scripting bug, can read them and replay them from elsewhere. For medical records, I didn't want the browser to hold anything worth stealing.</p>
+</section>
+
+<section>
+  <h2 id="the-design-a-backend-for-frontend">The design: a backend-for-frontend</h2>
+  <figure class="arch" aria-label="MedLink login: the browser talks only to the API, which talks to Keycloak and keeps the tokens">
+    <div class="arch-col"><span class="arch-zone">browser</span><div class="arch-node"><b>React</b><small>session cookie + CSRF token only</small></div></div>
+    <div class="arch-wire"><span>cookie</span></div>
+    <div class="arch-col"><span class="arch-zone">api · bff</span><div class="arch-node mine"><b>Spring Boot</b><small>server session holds the tokens</small></div><div class="arch-node mine sec"><b>Rate limits · CSRF</b><small>counted in PostgreSQL</small></div></div>
+    <div class="arch-wire"><span>server to server</span></div>
+    <div class="arch-col"><span class="arch-zone">identity</span><div class="arch-node"><b>Keycloak</b><small>passwords, lockout, roles</small></div></div>
+  </figure>
+  <p class="arch-legend"><span class="lg-mine">my part</span><span class="lg-team">shared or configured</span></p>
+  <p>The API is the only component that talks to Keycloak. A login goes like this:</p>
+  <ul class="ticks">
+    <li>The browser first asks for a CSRF token, then sends the email and password to the API.</li>
+    <li>The API checks the CSRF token and a per-IP rate limit (429 past the limit), then calls Keycloak server to server as a confidential client.</li>
+    <li>Keycloak applies the lockout (5 failures, 15 minutes) and the password check. The API verifies the returned tokens (signature, issuer, authorised party) and stores them in a new server session.</li>
+    <li>The browser gets back the user and an <strong>HttpOnly, SameSite=Strict</strong> session cookie, marked Secure in staging and production. That cookie is its only credential.</li>
+  </ul>
+  <p>A wrong email and a wrong password get the same answer, so the login doesn't reveal who has an account; registration follows the same rule. Sessions end after 15 idle minutes. While a session lives, the API renews the 5-minute access token itself, and if Keycloak refuses (account disabled, password reset), the session ends on the next call.</p>
+</section>
+
+<section>
+  <h2 id="a-second-factor-for-staff">A second factor for staff</h2>
+  <p>Practitioners and staff see other people's medical data, so they need more than a password. I built TOTP (RFC 6238): the first time, the API mails a 30-minute enrolment link to the account's own address, which leads to a QR code for an authenticator app. The secret is stored encrypted with AES-256-GCM, each code works once, and five wrong codes lock the code step for 15 minutes and end the Keycloak session. Neither the secret nor the codes are ever logged.</p>
+</section>
+
+<section>
+  <h2 id="what-it-costs">What it costs</h2>
+  <p><strong>State on the server.</strong> Tokens in a server session mean the API is no longer stateless. That's why the rate limits are counted in PostgreSQL, which we already ran, instead of an in-memory map that would be wrong as soon as a second instance started. Sessions themselves will need a shared store before we scale out; it's listed as a known gap.</p>
+  <p><strong>The password grant.</strong> The team had a hard rule: the frontend never talks to Keycloak and never shows a Keycloak page. The only standard way to log in under that rule is the OAuth password grant, and the current OAuth security best practice (RFC 9700) says it must not be used; OAuth 2.1 removes it. A teammate wrote the decision record with the options. The code owner and I chose to keep the grant as a consciously accepted exception, and wrote down what that obliged us to build: per-IP rate limits on every public endpoint, staff MFA, a hardened cookie, API docs off in production, no default database password and least-privilege accounts.</p>
+</section>
+
+<section>
+  <h2 id="what-i-d-do-differently">What I'd do differently</h2>
+  <p>I'd challenge the "no Keycloak page" rule earlier. With Authorization Code and PKCE, the same backend-for-frontend would still keep tokens out of the browser, and the API would never see a password. The exception made sense for our deadline, but it moved work onto us that Keycloak already does well.</p>
+  <p>I'd also write the access matrix first. A code review found that an account holding two MedLink roles could reach data meant for only one of them. I closed it by refusing any login with more than one role, but a test listing every role against every route, written before the endpoints, would have caught it earlier.</p>
+</section>
+</div>
+  <aside class="proj-aside" aria-label="About this writeup">
+    <div class="aside-block toc-block"><h2>On this page</h2><ol class="toc"><li><a href="#the-question">The question</a></li><li><a href="#the-design-a-backend-for-frontend">The design: a backend-for-frontend</a></li><li><a href="#a-second-factor-for-staff">A second factor for staff</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#what-i-d-do-differently">What I'd do differently</a></li></ol></div>
+    <div class="aside-block"><h2>The project</h2><a class="wu-proj" href="/projects/medlink/"><b>MedLink</b><span>A healthcare portal for three clinics, where the browser never sees a token.</span><span class="card-cta">Open the project<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="aside-block"><h2>Sources</h2><ul class="aside-links"><li><a href="https://github.com/assali-mohamed-ali/api-MedLink/blob/master/docs/ARCHITECTURE.md" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-file"/></svg>Architecture and security guide</a></li><li><a href="https://github.com/assali-mohamed-ali/api-MedLink/blob/master/docs/decisions/0001-login-password-grant.md" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-file"/></svg>Decision record 0001: the password grant</a></li></ul></div>
+  </aside>
+</div>
+<nav class="wrap pager" aria-label="More writeups">
+  <a class="pager-all" href="/writeups/"><svg aria-hidden="true"><use href="#i-grid"/></svg>All writeups</a>
+  <a href="/writeups/silent-siem/"><small>Next writeup →</small><b>Why our SIEM showed nothing: two faults on two layers</b></a>
+</nav>
+</article>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy"><span class="eyebrow"><b>//</b> next commit</span>
+      <h2 class="h2" id="cta-title">Want this kind of work <em>on your team?</em></h2>
+      <p class="lede">I'm looking for a 4–6 month PFE from January 2027. Tell me what you're building.</p></div>
+      <div class="hero-actions"><a class="btn btn--primary" href="/#contact">Get in touch<svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="/projects/">All projects</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span class="brand-text">Mohamed Ben Naima<small>Mahdia, Tunisia</small></span></a>
+      <p>Final-year cybersecurity &amp; cloud engineering student. Open to a 4–6 month PFE from January 2027.</p>
+    </div>
+    <nav aria-label="Site">
+      <h2>Site</h2>
+      <a href="/">Home</a>
+      <a href="/projects/">All projects</a>
+      <a href="/writeups/">Writeups</a>
+      <a href="/#about">About</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
+      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download>CV (PDF)</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <small>© <span data-year>2026</span> Mohamed Ben Naima · Hand-written HTML, CSS and JavaScript, served under a strict CSP with Trusted Types. Nothing on this site tracks you. <a class="link" href="https://github.com/Mohamed-Ben-Naima/Portfolio-Mohamed-Ben-Naima" target="_blank" rel="noopener">Source</a> · <a class="link" href="/.well-known/security.txt">security.txt</a></small>
+    <small>Last updated December 2026. Product names and logos belong to their owners.</small>
+  </div>
+</footer>
+
+<dialog class="cmdk" id="cmdk" aria-label="Command menu">
+  <div class="cmdk-in"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search the site or type a command" placeholder="Jump to a project, download the CV, or try whoami…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+  <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></div>
+  <pre class="cmdk-out" hidden></pre>
+  <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> toggle</span></div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close the image"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+
+<dialog class="cvd" id="cvd" aria-labelledby="cvd-title">
+  <div class="cvd-head">
+    <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
+    <button class="lb-close cvd-close" type="button" aria-label="Close the preview"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cvd-tabs" aria-label="CV versions"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="7ac3571906" data-lang="EN" data-title="General CV" aria-pressed="false">General<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="7ac3571906" data-lang="FR" data-title="General CV" aria-pressed="false">General<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Cloud engineer" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="DevSecOps engineer" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Software engineer" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Network &amp; security" aria-pressed="false">Network<small>EN</small></button></div>
+  <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="CV pages"></div>
+  <div class="cvd-foot">
+    <a class="btn btn--primary" data-cvd-dl download>Download the PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="Open the PDF in a new tab"><span class="cvd-open-txt">Open in a new tab</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

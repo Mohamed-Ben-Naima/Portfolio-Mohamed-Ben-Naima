@@ -21,9 +21,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6b53dc9a0c">
+<link rel="stylesheet" href="/assets/css/site.css?v=68e72762d2">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
-<script src="/assets/js/site.js?v=d246429e10" defer></script>
+<script src="/assets/js/site.js?v=d5f06f8af3" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="en_US">
@@ -182,7 +182,7 @@
  ]
 }
 </script>
-<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}]</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Why our SIEM showed nothing: two faults on two layers", "u": "/writeups/silent-siem/", "k": "Writeup"}, {"t": "Keeping tokens out of the browser: MedLink's login", "u": "/writeups/tokens-out-of-the-browser/", "k": "Writeup"}]</script>
 </head>
 <body>
 <!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
@@ -233,6 +233,7 @@
     </a>
     <nav id="nav" class="nav" aria-label="Main">
       <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/writeups/">Writeups</a>
       <a href="/#about">About</a>
       <a href="/#journey">Journey</a>
       <a href="/#skills">Skills</a>
@@ -280,6 +281,7 @@
   <aside class="proj-aside" aria-label="Project details">
     <div class="aside-block"><h2>Tech stack</h2><ul class="stack"><li class="tool-i"><img src="/assets/icons/fastapi.svg" alt="" width="18" height="18" loading="lazy" decoding="async">FastAPI</li><li class="tool-i"><img src="/assets/icons/python.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Python</li><li class="tool-i"><img src="/assets/icons/react.svg" alt="" width="18" height="18" loading="lazy" decoding="async">React Native</li><li class="tool-i"><img src="/assets/icons/expo.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">Expo</li></ul></div>
     
+    
     <div class="aside-block"><h2>Links</h2><ul class="aside-links"><li><a href="https://github.com/Mohamed-Ben-Naima/Hive-mobile-app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Mobile app repository</a></li></ul></div>
   </aside>
 </div>
@@ -311,6 +313,7 @@
       <h2>Site</h2>
       <a href="/">Home</a>
       <a href="/projects/">All projects</a>
+      <a href="/writeups/">Writeups</a>
       <a href="/#about">About</a>
       <a href="/#journey">Journey</a>
       <a href="/#contact">Contact</a>
@@ -320,7 +323,7 @@
       <a href="https://github.com/Mohamed-Ben-Naima" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/mohamed-ben-naima" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://tryhackme.com/p/medbennaima2021" target="_blank" rel="noopener">TryHackMe</a>
-      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" download>CV (PDF)</a>
+      <a href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cv="en" download>CV (PDF)</a>
     </nav>
   </div>
   <div class="wrap footer-base">
@@ -340,6 +343,19 @@
   <button class="lb-close" type="button" aria-label="Close the image"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <img alt="">
   <p class="lb-cap"></p>
+</dialog>
+
+<dialog class="cvd" id="cvd" aria-labelledby="cvd-title">
+  <div class="cvd-head">
+    <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
+    <button class="lb-close cvd-close" type="button" aria-label="Close the preview"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cvd-tabs" aria-label="CV versions"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="7ac3571906" data-lang="EN" data-title="General CV" aria-pressed="false">General<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="7ac3571906" data-lang="FR" data-title="General CV" aria-pressed="false">General<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Cloud engineer" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="DevSecOps engineer" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Software engineer" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="7ac3571906" data-lang="EN" data-title="Network &amp; security" aria-pressed="false">Network<small>EN</small></button></div>
+  <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="CV pages"></div>
+  <div class="cvd-foot">
+    <a class="btn btn--primary" data-cvd-dl download>Download the PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn cvd-open" data-cvd-open target="_blank" rel="noopener" aria-label="Open the PDF in a new tab"><span class="cvd-open-txt">Open in a new tab</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
 </dialog>
 
 <div class="toast" role="status" aria-live="polite"></div>
