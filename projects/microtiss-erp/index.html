@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Microtiss Confect ERP · Spring Boot ERP and OWASP review</title>
-<meta name="description" content="One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.">
+<title>Microtiss Confect ERP · Spring Boot ERP, Stock and Sales</title>
+<meta name="description" content="One ERP for a garment maker's purchasing, stock, production and sales. I owned the Stock and Sales modules; we deployed it on Windows Server.">
 <meta name="author" content="Mohamed Ben Naima">
 <meta name="theme-color" content="#07090c">
 <meta name="color-scheme" content="dark">
@@ -26,16 +26,16 @@
 <link rel="alternate" type="application/atom+xml" title="Mohamed Ben Naima · Writeups" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=561cb42917">
+<link rel="stylesheet" href="/assets/css/site.css?v=28b27d67d6">
 <script src="/assets/js/boot.js?v=2f672d4a44"></script>
-<script src="/assets/js/site.js?v=d4dcaa3ad8" defer></script>
+<script src="/assets/js/site.js?v=5de78a60ed" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ben Naima">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/">
-<meta property="og:title" content="Microtiss Confect ERP · Spring Boot ERP and OWASP review">
-<meta property="og:description" content="One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.">
+<meta property="og:title" content="Microtiss Confect ERP · Spring Boot ERP, Stock and Sales">
+<meta property="og:description" content="One ERP for a garment maker's purchasing, stock, production and sales. I owned the Stock and Sales modules; we deployed it on Windows Server.">
 <meta property="og:image" content="https://mohamed-ben-naima.netlify.app/assets/img/og/microtiss-erp-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -130,6 +130,7 @@
      "@type": "EducationalOccupationalCredential",
      "credentialCategory": "certificate",
      "name": "Certified LLM Security Professional (CLLMSP)",
+     "identifier": "3faf9eca16313401",
      "recognizedBy": {
       "@type": "Organization",
       "name": "Red Team Leaders"
@@ -141,6 +142,7 @@
      "@type": "EducationalOccupationalCredential",
      "credentialCategory": "certificate",
      "name": "Certified Red Team Operations Management (CRTOM)",
+     "identifier": "86e6410a42e6a27e",
      "recognizedBy": {
       "@type": "Organization",
       "name": "Red Team Leaders"
@@ -151,32 +153,62 @@
     {
      "@type": "EducationalOccupationalCredential",
      "credentialCategory": "certificate",
-     "name": "Building AI Agents with Multimodal Models",
+     "name": "Certified Phishing Prevention Specialist (CPPS)",
+     "identifier": "3497-1358-1566-1442",
      "recognizedBy": {
       "@type": "Organization",
-      "name": "NVIDIA"
+      "name": "Hack & Fix"
      },
-     "dateCreated": "2025-06-20"
+     "dateCreated": "2025-12-24",
+     "url": "https://mohamed-ben-naima.netlify.app/certificates/#cpps"
     },
     {
      "@type": "EducationalOccupationalCredential",
      "credentialCategory": "certificate",
-     "name": "Building LLM Applications With Prompt Engineering",
+     "name": "Cybersecurity Career Starter Certification (CCSC)",
+     "identifier": "3329-4923-8248-6072",
+     "recognizedBy": {
+      "@type": "Organization",
+      "name": "Hack & Fix"
+     },
+     "dateCreated": "2025-12-23",
+     "url": "https://mohamed-ben-naima.netlify.app/certificates/#ccsc"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "certificate",
+     "name": "Building AI Agents with Multimodal Models",
+     "identifier": "1pSNMpoKQ3uZ4kM661SCtQ",
      "recognizedBy": {
       "@type": "Organization",
       "name": "NVIDIA"
      },
-     "dateCreated": "2025-06-16"
+     "dateCreated": "2025-06-20",
+     "url": "https://learn.nvidia.com/certificates?id=1pSNMpoKQ3uZ4kM661SCtQ"
     },
     {
      "@type": "EducationalOccupationalCredential",
      "credentialCategory": "certificate",
      "name": "Building Transformer-Based Natural Language Processing Applications",
+     "identifier": "rpKQd8GiQs-KWmUks81lLw",
      "recognizedBy": {
       "@type": "Organization",
       "name": "NVIDIA"
      },
-     "dateCreated": "2025-06-20"
+     "dateCreated": "2025-06-20",
+     "url": "https://learn.nvidia.com/certificates?id=rpKQd8GiQs-KWmUks81lLw"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "certificate",
+     "name": "Building LLM Applications With Prompt Engineering",
+     "identifier": "Il1-JjGjRUaJX2Xl2M6opQ",
+     "recognizedBy": {
+      "@type": "Organization",
+      "name": "NVIDIA"
+     },
+     "dateCreated": "2025-06-16",
+     "url": "https://learn.nvidia.com/certificates?id=Il1-JjGjRUaJX2Xl2M6opQ"
     }
    ],
    "seeks": {
@@ -227,8 +259,8 @@
    "@type": "WebPage",
    "@id": "https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/#page",
    "url": "https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/",
-   "name": "Microtiss Confect ERP · Spring Boot ERP and OWASP review",
-   "description": "One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.",
+   "name": "Microtiss Confect ERP · Spring Boot ERP, Stock and Sales",
+   "description": "One ERP for a garment maker's purchasing, stock, production and sales. I owned the Stock and Sales modules; we deployed it on Windows Server.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://mohamed-ben-naima.netlify.app/#website"
@@ -255,7 +287,7 @@
    "@id": "https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/#project",
    "name": "Microtiss Confect ERP",
    "headline": "One source of truth for a garment maker, from the supplier to the invoice.",
-   "description": "One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.",
+   "description": "One ERP for a garment maker's purchasing, stock, production and sales. I owned two of its modules, Stock and Sales, and we deployed it on Windows Server.",
    "url": "https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/",
    "image": "https://mohamed-ben-naima.netlify.app/assets/img/og/microtiss-erp-en.jpg",
    "inLanguage": "en",
@@ -292,7 +324,7 @@
  ]
 }
 </script>
-<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Shipped software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Why our SIEM showed nothing: two faults on two layers", "u": "/writeups/silent-siem/", "k": "Writeup"}, {"t": "Keeping tokens out of the browser: MedLink's login", "u": "/writeups/tokens-out-of-the-browser/", "k": "Writeup"}]</script>
+<script type="application/json" id="site-data">[{"t": "Alfa ERP", "u": "/projects/alfa-erp/", "k": "Desktop software · AI"}, {"t": "Microtiss Confect ERP", "u": "/projects/microtiss-erp/", "k": "Backend & AppSec"}, {"t": "Hermes", "u": "/projects/hermes/", "k": "DevSecOps"}, {"t": "Tea & Hive", "u": "/projects/tea-and-hive/", "k": "Backend"}, {"t": "SafeNest", "u": "/projects/safenest/", "k": "Mobile & IoT"}, {"t": "MedLink", "u": "/projects/medlink/", "k": "Identity & AppSec"}, {"t": "Sentinel", "u": "/projects/sentinel/", "k": "Network security & SOC"}, {"t": "Data Center Casablanca", "u": "/projects/data-center/", "k": "Network & infrastructure"}, {"t": "Green Cloud", "u": "/projects/green-cloud/", "k": "Cloud & FinOps"}, {"t": "DevOps lab · student-management", "u": "/projects/devops-lab/", "k": "DevOps"}, {"t": "MiraviaSpace", "u": "/projects/miraviaspace/", "k": "Full-stack"}, {"t": "Aurum", "u": "/projects/aurum/", "k": "Applied cryptography"}, {"t": "HQ", "u": "/projects/hq/", "k": "AI agents"}, {"t": "Why our SIEM showed nothing: two faults on two layers", "u": "/writeups/silent-siem/", "k": "Writeup"}, {"t": "Keeping tokens out of the browser: MedLink's login", "u": "/writeups/tokens-out-of-the-browser/", "k": "Writeup"}]</script>
 </head>
 <body>
 <!-- Signal palette: green = passed / live, blue = cloud / network, amber = in progress, red = blocked threat. -->
@@ -365,19 +397,19 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">~</a><span aria-hidden="true">/</span><a href="/projects/">projects</a><span aria-hidden="true">/</span><a href="/projects/#intern">internships</a><span aria-hidden="true">/</span><b aria-current="page">microtiss-erp</b></nav>
     <div class="proj-title" data-enter="1">
-      <div class="feat-meta"><span class="tag tag--dev">Backend &amp; AppSec</span><span class="status is-deploy"><span class="dot" aria-hidden="true"></span>Being deployed</span></div>
+      <div class="feat-meta"><span class="tag tag--dev">Backend &amp; AppSec</span><span class="status is-done"><span class="dot" aria-hidden="true"></span>Deployed on Windows Server</span></div>
       <h1 class="h1 h1--proj" id="proj-title">Microtiss Confect ERP</h1>
       <p class="lede">One source of truth for a garment maker, from the supplier to the invoice.</p>
     </div>
-    <dl class="proj-meta" data-enter="2"><div><dt>Role</dt><dd>Main contributor; owner of Stock and Sales</dd></div><div><dt>Team</dt><dd>2 engineers</dd></div><div><dt>Period</dt><dd>From July 2026</dd></div><div><dt>Context</dt><dd>Engineering internship at Polymaille, Ksar Hellal</dd></div></dl>
-    <div class="hero-actions" data-enter="3"><p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Client project: the code is private. I'm happy to walk through the design and the audit method in an interview.</p></div>
+    <dl class="proj-meta" data-enter="2"><div><dt>Role</dt><dd>Owner of the Stock and Sales modules</dd></div><div><dt>Team</dt><dd>2 engineers</dd></div><div><dt>Period</dt><dd>Jul – Sep 2026</dd></div><div><dt>Context</dt><dd>Engineering internship at Polymaille, Ksar Hellal</dd></div></dl>
+    <div class="hero-actions" data-enter="3"><p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Client project: the code is private. I'm happy to walk through the design in an interview.</p></div>
   </div>
 </header>
 <div class="wrap proj-hero" data-vt="microtiss-erp"><figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>Microtiss · stock</span></div><a class="zoom" href="/assets/img/projects/microtiss/stock-1440.webp" data-zoom><img src="/assets/img/projects/microtiss/stock-800.webp" srcset="/assets/img/projects/microtiss/stock-800.webp 800w, /assets/img/projects/microtiss/stock-1440.webp 1440w" sizes="(max-width: 1240px) 100vw, 1200px" width="800" height="500" fetchpriority="high" decoding="async" alt="Microtiss stock dashboard"><span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a></figure></div>
 <div class="wrap proj-grid">
   <div class="prose"><section>
   <h2>Overview</h2>
-  <p>Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I became the main contributor to the ERP that replaces them, and I kept working on it after the internship ended.</p>
+  <p>Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I worked on the ERP that replaces them. I was responsible for two modules, Stock and Sales, made a few small fixes to Production and to the access rights (RBAC), and then the two of us deployed it on Windows Server.</p>
 </section>
 
 <section>
@@ -390,7 +422,7 @@
       <div class="arch-grid">
         <div class="arch-node mine"><b>Stock</b></div>
         <div class="arch-node mine"><b>Sales</b></div>
-        <div class="arch-node mine"><b>Production</b></div>
+        <div class="arch-node"><b>Production</b></div>
         <div class="arch-node"><b>Purchasing</b></div>
         <div class="arch-node"><b>Security</b></div>
         <div class="arch-node"><b>Shared</b></div>
@@ -408,7 +440,7 @@
   <ul class="modules">
     <li class="mine"><b>Stock</b><p>Lots, movements, reservations, warehouses and locations, and a live stock dashboard.</p></li>
     <li class="mine"><b>Sales</b><p>Quotes, orders, delivery notes, invoices, credit notes and payments, with amounts in millimes so rounding never creates money.</p></li>
-    <li class="mine"><b>Production</b><p>Taken over later: bills of materials, work orders, MRP planning and quality control.</p></li>
+    <li><b>Production and access rights</b><p>Not my modules: I made a few small fixes there.</p></li>
   </ul>
   <ul class="ticks">
     <li>Fixed a transaction bug where six listeners meant stock never moved while the audit log said OK, and made event consumers idempotent.</li>
@@ -417,8 +449,8 @@
 </section>
 
 <section>
-  <h2>Security review</h2>
-  <p>I reviewed all <strong>575 endpoints</strong> against the OWASP Top 10. AI agents worked through them in parallel, and I checked every finding by hand before it counted. The result was 8 critical and 14 high findings, turned into a remediation roadmap. I fixed two of them myself: the refresh token moved into an HttpOnly cookie, and an anonymous user endpoint was closed.</p>
+  <h2>Security</h2>
+  <p>I also checked the API against the OWASP Top 10, with AI help. Two fixes were mine: the refresh token moved into an HttpOnly cookie, and an endpoint that exposed users without a login was closed.</p>
 </section>
 
 <section>
@@ -433,7 +465,7 @@
 </div>
   <aside class="proj-aside" aria-label="Project details">
     <div class="aside-block"><h2>Tech stack</h2><ul class="stack"><li class="tool-i"><img src="/assets/icons/springboot.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Spring Boot</li><li class="tool-i"><img src="/assets/icons/springboot.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Spring Modulith</li><li class="tool-i"><img src="/assets/icons/openjdk.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">Java</li><li class="tool-i"><img src="/assets/icons/angular.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Angular</li><li class="tool-i"><img src="/assets/icons/keycloak.svg" alt="" width="18" height="18" class="ic-ink" loading="lazy" decoding="async">Keycloak</li><li class="tool-i"><img src="/assets/icons/mysql.svg" alt="" width="18" height="18" loading="lazy" decoding="async">MySQL</li><li class="tool-i"><img src="/assets/icons/redis.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Redis</li><li class="tool-i"><img src="/assets/icons/jenkins.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Jenkins</li></ul></div>
-    <div class="aside-block"><h2>At a glance</h2><ul class="glance"><li>About 545 commits, roughly 85% of the project</li><li>Shared by warehouse, production and finance teams, each with its own rights</li></ul></div>
+    <div class="aside-block"><h2>At a glance</h2><ul class="glance"><li>Deployed with my teammate on Windows Server</li><li>Built for the warehouse, production and finance teams, each with its own rights</li></ul></div>
     
     
   </aside>
@@ -468,6 +500,7 @@
       <a href="/projects/">All projects</a>
       <a href="/writeups/">Writeups</a>
       <a href="/about/">About</a>
+      <a href="/certificates/">Certificates</a>
       <a href="/#journey">Journey</a>
       <a href="/#contact">Contact</a>
     </nav>
@@ -503,7 +536,7 @@
     <div><p class="cvd-path">~/cv/<b data-cvd-file></b></p><h2 id="cvd-title" data-cvd-title></h2></div>
     <button class="lb-close cvd-close" type="button" aria-label="Close the preview"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
-  <div class="cvd-tabs" aria-label="CV versions"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="53d1baf802" data-lang="EN" data-title="General CV" aria-pressed="false">General<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="53d1baf802" data-lang="FR" data-title="General CV" aria-pressed="false">General<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="53d1baf802" data-lang="EN" data-title="Cloud engineer" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="53d1baf802" data-lang="EN" data-title="DevSecOps engineer" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="53d1baf802" data-lang="EN" data-title="Software engineer" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="53d1baf802" data-lang="EN" data-title="Network &amp; security" aria-pressed="false">Network<small>EN</small></button></div>
+  <div class="cvd-tabs" aria-label="CV versions"><button type="button" data-cv-tab="en" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-pages="2" data-v="a1314e55ca" data-lang="EN" data-title="General CV" aria-pressed="false">General<small>EN</small></button><button type="button" data-cv-tab="fr" data-pdf="/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf" data-pages="2" data-v="a1314e55ca" data-lang="FR" data-title="General CV" aria-pressed="false">General<small>FR</small></button><button type="button" data-cv-tab="cloud" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Cloud-EN.pdf" data-pages="1" data-v="a1314e55ca" data-lang="EN" data-title="Cloud engineer" aria-pressed="false">Cloud<small>EN</small></button><button type="button" data-cv-tab="devsecops" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-DevSecOps-EN.pdf" data-pages="1" data-v="a1314e55ca" data-lang="EN" data-title="DevSecOps engineer" aria-pressed="false">DevSecOps<small>EN</small></button><button type="button" data-cv-tab="software" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Software-Engineering-EN.pdf" data-pages="1" data-v="a1314e55ca" data-lang="EN" data-title="Software engineer" aria-pressed="false">Software<small>EN</small></button><button type="button" data-cv-tab="network" data-pdf="/assets/cv/English/Mohamed-Ben-Naima-CV-Network-EN.pdf" data-pages="1" data-v="a1314e55ca" data-lang="EN" data-title="Network &amp; security" aria-pressed="false">Network<small>EN</small></button></div>
   <div class="cvd-pages" data-cvd-pages tabindex="0" aria-label="CV pages"></div>
   <div class="cvd-foot">
     <a class="btn btn--primary" href="/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf" data-cvd-dl download>Download the PDF<svg class="down" aria-hidden="true"><use href="#i-down"/></svg></a>

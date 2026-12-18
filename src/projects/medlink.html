@@ -8,11 +8,11 @@ featured: 1
 period: {{Oct 2026 – now||Oct. 2026 – aujourd'hui}}
 role: {{Owner of identity and authentication||Responsable identité et authentification}}
 team: {{6 students, Scrum||6 étudiants, Scrum}}
-context: {{ESPRIM team project, now in production||Projet d'équipe ESPRIM, désormais en production}}
+context: {{ESPRIM team project (academic)||Projet d'équipe ESPRIM (académique)}}
 status: live
-status_label: {{In production||En production}}
-summary: {{A healthcare portal for three clinics, in production. I own the login: a backend-for-frontend, so the browser never holds a token.||Un portail de santé pour trois cliniques, en production. Je porte la connexion : un backend-for-frontend, pour que le navigateur ne détienne jamais de jeton.}}
-tagline: {{A healthcare portal for three clinics, where the browser never sees a token.||Un portail de santé pour trois cliniques, où le navigateur ne voit jamais de jeton.}}
+status_label: {{Online · academic project||En ligne · projet académique}}
+summary: {{An academic healthcare portal, designed for a group of three clinics and online at med-l.ink. I own the login: a backend-for-frontend, so the browser never holds a token.||Un portail de santé académique, conçu pour un groupe de trois cliniques et en ligne sur med-l.ink. Je porte la connexion : un backend-for-frontend, pour que le navigateur ne détienne jamais de jeton.}}
+tagline: {{A healthcare portal where the browser never sees a token.||Un portail de santé où le navigateur ne voit jamais de jeton.}}
 teamline: {{Team of 6 · my part: identity||Équipe de 6 · ma part : l'identité}}
 cover: medlink/agenda
 cover_alt: {{MedLink practitioner agenda with the week's appointments||Agenda praticien de MedLink avec les rendez-vous de la semaine}}
@@ -21,18 +21,18 @@ stack: Spring Boot, Java, Keycloak, PostgreSQL, MinIO, React, GitHub Actions, Te
 tags: identity, appsec, backend
 fact: {{The browser only ever holds an HttpOnly cookie and an XSRF token||Le navigateur ne garde jamais qu'un cookie HttpOnly et un jeton XSRF}}
 fact: {{TOTP MFA for staff, lock after 5 failed logins||MFA TOTP pour le personnel, verrouillage après 5 échecs}}
-fact: {{259 commits, 2nd of 6 contributors||259 commits, 2<sup>e</sup> contributeur sur 6}}
-glance: {{In production since 26 November 2026, release 1.3.0||En production depuis le 26 novembre 2026, version 1.3.0}}
-glance: {{259 commits, second of six contributors||259 commits, deuxième contributeur sur six}}
+fact: {{Registration never reveals who already has an account||L'inscription ne révèle jamais qui a déjà un compte}}
+glance: {{Online at med-l.ink, release 1.3.0. No real clinic uses it||En ligne sur med-l.ink, version 1.3.0. Aucune vraie clinique ne l'utilise}}
+glance: {{Rate limits counted in PostgreSQL, shared by every API instance||Limites de débit comptées dans PostgreSQL, partagées par toutes les instances}}
 glance: {{Main author of the architecture document||Auteur principal du document d'architecture}}
 link: live|https://med-l.ink|{{Open med-l.ink||Ouvrir med-l.ink}}
 link: repo|https://github.com/assali-mohamed-ali/api-MedLink|{{API repository||Dépôt de l'API}}
 seo: {{healthcare portal login and MFA||connexion et MFA d'un portail de santé}}
-seo_desc: {{A healthcare portal for three clinics, in production. I own its identity layer: Keycloak, a backend-for-frontend so the browser holds no token, and staff MFA.||Un portail de santé pour trois cliniques, en production. Je porte l'identité : Keycloak, un backend-for-frontend sans jeton côté navigateur, MFA du personnel.}}
+seo_desc: {{An academic healthcare portal by six ESPRIM students. I own its identity layer: Keycloak, a backend-for-frontend so the browser holds no token, staff MFA.||Un portail de santé académique, par six étudiants de l'ESPRIM. Je porte l'identité : Keycloak, backend-for-frontend sans jeton côté navigateur, MFA.}}
 -->
 <section>
   <h2>{{Overview||En bref}}</h2>
-  <p>{{Patients, practitioners and reception staff across three clinics share one portal: appointments, agendas, medical reports and documents. With health data, a stolen token, a guessable account or a session left open on a reception desk would expose patient records.||Patients, praticiens et personnel d'accueil de trois cliniques partagent un même portail : rendez-vous, agendas, comptes rendus et documents médicaux. Avec des données de santé, un jeton volé, un compte devinable ou une session restée ouverte à l'accueil exposerait des dossiers de patients.}}</p>
+  <p>{{MedLink is a school project, and no real clinic uses it. The brief: patients, practitioners and reception staff of three clinics share one portal for appointments, agendas, medical reports and documents. With health data, a stolen token, a guessable account or a session left open on a reception desk would expose patient records.||MedLink est un projet d'école, qu'aucune vraie clinique n'utilise. Le cahier des charges : patients, praticiens et personnel d'accueil de trois cliniques partagent un même portail pour les rendez-vous, agendas, comptes rendus et documents médicaux. Avec des données de santé, un jeton volé, un compte devinable ou une session restée ouverte à l'accueil exposerait des dossiers de patients.}}</p>
   <p>{{We are six students working in Scrum. My job is everything between the login screen and a valid session: authentication, sessions, MFA and account protection.||Nous sommes six étudiants en Scrum. Mon rôle couvre tout ce qui se passe entre l'écran de connexion et une session valide : authentification, sessions, MFA et protection des comptes.}}</p>
 </section>
 

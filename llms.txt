@@ -8,6 +8,7 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 ## Contact
 
 - [About Mohamed Ben Naima](https://mohamed-ben-naima.netlify.app/about/)
+- [Certificates, with documents and verification links](https://mohamed-ben-naima.netlify.app/certificates/)
 - [Contact form](https://mohamed-ben-naima.netlify.app/#contact)
 - E-mail: medbennaima2021@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/mohamed-ben-naima)
@@ -21,10 +22,10 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 
 ## Featured projects
 
-- [MedLink](https://mohamed-ben-naima.netlify.app/projects/medlink/): A healthcare portal for three clinics, in production. I own the login: a backend-for-frontend, so the browser never holds a token.
+- [MedLink](https://mohamed-ben-naima.netlify.app/projects/medlink/): An academic healthcare portal, designed for a group of three clinics and online at med-l.ink. I own the login: a backend-for-frontend, so the browser never holds a token.
 - [Hermes](https://mohamed-ben-naima.netlify.app/projects/hermes/): An e-commerce platform I built alone in 2024, then put behind a 14-stage DevSecOps pipeline with two teammates. I owned the delivery stages.
 - [Alfa ERP](https://mohamed-ben-naima.netlify.app/projects/alfa-erp/): A .NET 10 accounting ERP for North Africa and Europe. I built its MCP server: AI agents can read the books and propose entries, and an accountant approves every one.
-- [Microtiss Confect ERP](https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/): One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.
+- [Microtiss Confect ERP](https://mohamed-ben-naima.netlify.app/projects/microtiss-erp/): One ERP for a garment maker's purchasing, stock, production and sales. I owned two of its modules, Stock and Sales, and we deployed it on Windows Server.
 - [Sentinel](https://mohamed-ben-naima.netlify.app/projects/sentinel/): A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.
 
 ## Other projects
@@ -41,7 +42,7 @@ Languages: Arabic (native), French (fluent), English (professional), German (bas
 ## Writeups
 
 - [Why our SIEM showed nothing: two faults on two layers](https://mohamed-ben-naima.netlify.app/writeups/silent-siem/): Sentinel's Wazuh dashboard stayed empty after deployment. The cause was a log shipper that refused our indexer, then switch ports that spanning tree had silently suspended. How I traced both, and what I'd check first next time.
-- [Keeping tokens out of the browser: MedLink's login](https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/): How I designed the login of a healthcare portal now in production: a backend-for-frontend so the browser never holds a token, what that design costs, and the OAuth trade-off we chose to keep on purpose.
+- [Keeping tokens out of the browser: MedLink's login](https://mohamed-ben-naima.netlify.app/writeups/tokens-out-of-the-browser/): How I designed the login of an academic healthcare portal: a backend-for-frontend so the browser never holds a token, what that design costs, and the OAuth trade-off we chose to keep on purpose.
 
 ## Optional
 

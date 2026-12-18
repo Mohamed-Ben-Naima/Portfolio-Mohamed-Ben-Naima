@@ -96,10 +96,17 @@ const PARTS = {
     ok((await ev("document.querySelectorAll('.toc a').length")) === 5 && await ev("[...document.querySelectorAll('.toc a')].every(a=>document.getElementById(a.hash.slice(1)))"), "table of contents links to 5 headings");
     ok((await ev("document.querySelectorAll('pre.term .term-copy').length")) === 2, "copy buttons on both command blocks");
     ok(await ev("fetch('/speculation-rules.json').then(r=>r.headers.get('content-type'))") === "application/speculationrules+json", "speculation rules served with the right type");
+    // certificates: every document loads, opens large, and the verify links go to the two issuers that publish records
+    await send("Page.navigate", { url: BASE + "/certificates/" }); await sleep(1000);
+    ok(await ev("Promise.all([...document.querySelectorAll('.cert-doc')].map(a=>Promise.all([a.href,a.firstElementChild.src].map(u=>fetch(u).then(r=>r.ok))))).then(r=>r.length===14 && r.flat().every(Boolean))"), "14 certificate documents are served, small and large");
+    ok(await ev("(()=>{const l=[...document.querySelectorAll('.cert-check')].map(a=>new URL(a.href).hostname);return l.length===5 && l.every(h=>['courses.redteamleaders.com','learn.nvidia.com'].includes(h))})()"), "5 verify links point at the issuers");
+    await ev("document.querySelector('.cert-doc').click()"); await sleep(700);
+    ok(await ev("!!document.querySelector('dialog[open] img') && document.querySelector('dialog[open] img').src.includes('/certs/cllmsp-1200')"), "a certificate opens in the lightbox");
+    await key("Escape", "Escape"); await sleep(300);
     // mobile-first: nothing wider than the screen
     for (const w of [390, 320]) {
       await send("Emulation.setDeviceMetricsOverride", { width: w, height: 800, deviceScaleFactor: 2, mobile: true });
-      for (const p of ["/", "/fr/", "/projects/", "/writeups/", "/writeups/tokens-out-of-the-browser/", "/projects/medlink/"]) {
+      for (const p of ["/", "/fr/", "/projects/", "/writeups/", "/writeups/tokens-out-of-the-browser/", "/projects/medlink/", "/certificates/", "/fr/certificates/"]) {
         await send("Page.navigate", { url: BASE + p }); await sleep(900);
         const sw = await ev("document.documentElement.scrollWidth");
         ok(sw <= w, `${w}px ${p}: no sideways scroll (${sw})`);

@@ -45,8 +45,8 @@ META = re.compile(r"\A\s*<!--meta\n(.*?)\n-->\s*\n", re.S)
 MANIFEST = json.loads((ROOT / "assets/img/projects/manifest.json").read_text(encoding="utf-8"))
 
 GROUPS = [
-    ("pro", "{{Professional||Professionnel}}", "{{Paid work for a real client, in production.||Du travail rémunéré, pour un vrai client, en production.}}"),
-    ("intern", "{{Internships||Stages}}", "{{Four internships since 2024, in companies that used what I built.||Quatre stages depuis 2024, dans des entreprises qui ont utilisé ce que j'ai construit.}}"),
+    ("pro", "{{Professional||Professionnel}}", "{{Freelance work, still in development.||Du travail en freelance, encore en développement.}}"),
+    ("intern", "{{Internships||Stages}}", "{{Four internships since 2024, at Alfa Computers and Polymaille.||Quatre stages depuis 2024, chez Alfa Computers et Polymaille.}}"),
     ("academic", "{{Academic||Académique}}", "{{Team projects at ESPRIM, defended in front of a jury and built like real systems.||Projets d'équipe à l'ESPRIM, soutenus devant un jury et construits comme de vrais systèmes.}}"),
     ("personal", "{{Personal||Personnel}}", "{{Side projects and small builds, outside school and work.||Projets personnels et petites réalisations, hors école et travail.}}"),
 ]
@@ -277,15 +277,38 @@ PERSON_ID, SITE_ID = SITE + "/#person", SITE + "/#website"
 TITLE_MAX, DESC_MAX = 70, 160
 
 
-# Certificates checked against the originals. Keep in step with the list in src/pages/home.html.
-_RTL = "https://courses.redteamleaders.com/exam-completion/"
-CERTS = [
-    ("Certified LLM Security Professional (CLLMSP)", "Red Team Leaders", "2026-06-02", _RTL + "3faf9eca16313401"),
-    ("Certified Red Team Operations Management (CRTOM)", "Red Team Leaders", "2026-01-18", _RTL + "86e6410a42e6a27e"),
-    ("Building AI Agents with Multimodal Models", "NVIDIA", "2025-06-20", ""),
-    ("Building LLM Applications With Prompt Engineering", "NVIDIA", "2025-06-16", ""),
-    ("Building Transformer-Based Natural Language Processing Applications", "NVIDIA", "2025-06-20", ""),
-]
+# Certificates checked against the originals: one list for the certificates page, the home page and the structured data.
+CERTS = json.loads((SRC / "certs.json").read_text(encoding="utf-8"))
+CERT_IMG = json.loads((ROOT / "assets/img/certs/manifest.json").read_text(encoding="utf-8"))
+NVERIF = sum(1 for c in CERTS if c.get("url"))
+
+
+def certs_html(group: str, lang: str) -> str:
+    """Cards of one group: the document (opens large), what it is, and whether the issuer confirms it online."""
+    T = lambda x: pick(x, lang)  # noqa: E731
+    out = []
+    for c in (c for c in CERTS if c["group"] == group):
+        k, (w0, w1), (rw, rh) = c["key"], CERT_IMG[c["key"]]["w"], CERT_IMG[c["key"]]["ratio"]
+        src, title, issuer = f"/assets/img/certs/{k}", T(c["title"]), html.escape(c["issuer"])
+        kind = f", {plain(T(c['place']))}" if c.get("place") else ""
+        alt = attr(T("{{Certificate||Certificat}}") + f": {plain(title)}{kind}, {c['issuer']}, {plain(T(c['when']))}")
+        sizes = "(max-width: 700px) 92vw, 560px" if group in ("security", "ai") else "(max-width: 700px) 92vw, 380px"
+        place = f'<span class="ev-place">{T(c["place"])}</span>' if c.get("place") else ""
+        if c.get("url"):
+            check = (f'<a class="cert-check" href="{html.escape(c["url"])}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-check"/></svg>'
+                     + T("{{Verify on the issuer's site||Vérifier chez l'émetteur}}") + f'<span class="sr-only">: {plain(title)}</span></a>')
+        else:
+            check = ""
+        num = f'<span class="cert-id">ID {html.escape(c["id"])}</span>' if c.get("id") else ""
+        foot = f'<div class="cert-foot">{num}{check}</div>' if num or check else ""
+        out.append(
+            f'<li class="cert-card{" is-verified" if c.get("url") else ""}" id="{k}">'
+            f'<a class="cert-doc" href="{src}-{w1}.webp" data-zoom><img src="{src}-{w0}.webp" srcset="{src}-{w0}.webp {w0}w, {src}-{w1}.webp {w1}w" '
+            f'sizes="{sizes}" width="{w0}" height="{round(rh * w0 / rw)}" loading="lazy" decoding="async" alt="{alt}">'
+            f'<span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a>'
+            f'<div class="cert-body"><p class="cert-meta">{issuer} · <time datetime="{c["date"]}">{T(c["when"])}</time></p>'
+            f'<h3>{title}{place}</h3><p>{T(c["about"])}</p>{foot}</div></li>')
+    return "\n".join(out)
 
 
 def person(lang: str) -> dict:
@@ -313,9 +336,10 @@ def person(lang: str) -> dict:
             {"@type": "EducationalOccupationalCredential", "credentialCategory": "high school diploma",
              "name": "Baccalauréat mathématiques" if fr else "Baccalaureate in mathematics",
              "recognizedBy": {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}},
-            *[{"@type": "EducationalOccupationalCredential", "credentialCategory": "certificate", "name": n,
-               "recognizedBy": {"@type": "Organization", "name": o}, "dateCreated": d, **({"url": u} if u else {})}
-              for n, o, d, u in CERTS]],
+            *[{"@type": "EducationalOccupationalCredential", "credentialCategory": "certificate", "name": c["title"], "identifier": c["id"],
+               "recognizedBy": {"@type": "Organization", "name": c["issuer"]}, "dateCreated": c["date"],
+               "url": c.get("url") or f"{SITE}{'/fr' if fr else ''}/certificates/#{c['key']}"}
+              for c in CERTS if c.get("credential")]],
         "seeks": {"@type": "Demand", "name": ("Stage de fin d'études (PFE) de 4 à 6 mois dès janvier 2027" if fr else
                                               "4 to 6 month end-of-study internship (PFE) from January 2027")},
         "knowsAbout": ["Cybersecurity", "Cloud security", "Cloud computing", "DevSecOps", "Application security",
@@ -371,6 +395,9 @@ def jsonld(kind: str, lang: str, url: str, meta: dict, projects: list[dict], roo
         graph.append({"@type": "AboutPage", **page, "mainEntity": {"@id": PERSON_ID}, "about": {"@id": PERSON_ID},
                       "breadcrumb": {"@id": url + "#breadcrumb"}})
         graph.append(crumbs([(NAME, home), (T("{{About||À propos}}"), url)], url))
+    elif kind == "certificates":
+        graph.append({"@type": "CollectionPage", **page, "about": {"@id": PERSON_ID}, "breadcrumb": {"@id": url + "#breadcrumb"}})
+        graph.append(crumbs([(NAME, home), (T("{{Certificates||Certificats}}"), url)], url))
     elif kind == "projects":
         graph.append({"@type": "CollectionPage", **page, "about": {"@id": PERSON_ID}, "breadcrumb": {"@id": url + "#breadcrumb"},
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(projects), "itemListElement": [
@@ -438,7 +465,7 @@ def llms_txt(projects: list[dict], writeups: list[dict]) -> str:
         "(ISIMa, 2021–2024); Engineering degree in Cybersecurity & Cloud Computing (ESPRIM, 2024–2027, expected June 2027).",
         "Languages: Arabic (native), French (fluent), English (professional), German (basic).", "",
         "## Contact", "",
-        f"- [About Mohamed Ben Naima]({SITE}/about/)", f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
+        f"- [About Mohamed Ben Naima]({SITE}/about/)", f"- [Certificates, with documents and verification links]({SITE}/certificates/)", f"- [Contact form]({SITE}/#contact)", "- E-mail: medbennaima2021@gmail.com",
         "- [LinkedIn](https://www.linkedin.com/in/mohamed-ben-naima)", "- [GitHub](https://github.com/Mohamed-Ben-Naima)",
         f"- [CV in English (PDF)]({SITE}/assets/cv/English/Mohamed-Ben-Naima-CV-EN.pdf)",
         f"- [CV en français (PDF)]({SITE}/assets/cv/French/Mohamed-Ben-Naima-CV-FR.pdf)",
@@ -469,7 +496,10 @@ def text_of(fragment: str) -> str:
 def llms_full(projects: list[dict], writeups: list[dict], about: str) -> str:
     out = [f"# {NAME}: full profile and project pages", "",
            f"> Source: {SITE}/ (every fact here is also on the site, and teammates' work is credited on each project).", "",
-           "## About", "", text_of(about), ""]
+           "## About", "", text_of(about), "",
+           "## Certificates", "", f"URL: {SITE}/certificates/", "",
+           *[f"- {plain(pick(c['title'], 'en'))}, {c['issuer']}, {plain(pick(c['when'], 'en'))}" + (f", {plain(pick(c['place'], 'en'))}" if c.get("place") else "")
+             + (f". Verify: {c['url']}" if c.get("url") else "") for c in CERTS], ""]
     for p in projects:
         out += [f"## {plain(p['title'])}", "", f"URL: {SITE}/projects/{p['slug']}/"]
         for k, label in (("kind", "Area"), ("period", "Period"), ("role", "My role"), ("team", "Team"), ("context", "Context"), ("stack", "Stack")):
@@ -837,20 +867,22 @@ def main() -> None:
             by_slug[w["project"]].setdefault("writeups", []).append(w)
         extra = {"site-data": site_data(projects, root, writeups), "writeups-list": "\n".join(wu_card(w, by_slug, root, lang) for w in writeups),
                  "nwu": str(len(writeups)), "featured": featured_html(projects, root),
-                 "grid": grid_html(projects, root, lang), "nproj": str(len(projects)), "projects": projects}
-        for name, path in (("home", "/"), ("about", "/about/"), ("projects", "/projects/"), ("writeups", "/writeups/"), ("thanks", "/thanks/"), ("404", "/404.html")):
+                 "grid": grid_html(projects, root, lang), "nproj": str(len(projects)), "projects": projects, "nverif": str(NVERIF), "ndocs": str(len(CERTS) - NVERIF),
+                 **{f"certs-{g}": certs_html(g, lang) for g in ("security", "ai", "events")}}
+        for name, path in (("home", "/"), ("about", "/about/"), ("projects", "/projects/"), ("writeups", "/writeups/"), ("certificates", "/certificates/"), ("thanks", "/thanks/"), ("404", "/404.html")):
             if name == "404" and lang == "fr":
                 continue
             meta, body = parse(pick(pre(pages[name], lang, len(projects)), lang))
             meta["kind"] = name
             meta["writeups"] = writeups
             meta["modified"] = src_date(SRC / "pages" / f"{name}.html", *((SRC / "projects").glob("*.html") if name in ("home", "projects") else ()),
-                                        *((SRC / "writeups").glob("*.html") if name == "writeups" else ()))
+                                        *((SRC / "writeups").glob("*.html") if name == "writeups" else ()),
+                                        *((SRC / "certs.json",) if name == "certificates" else ()))
             lastmod[path] = max(lastmod.get(path, ""), meta["modified"])
             write(path, lang, render(raw_layout, meta, body, path, lang, extra))
             seo_checks.append((lang + path, meta))
             count += 1
-            if name in ("home", "about", "projects", "writeups"):
+            if name in ("home", "about", "projects", "writeups", "certificates"):
                 urls.append(path)
         for p in projects:
             path = f"/projects/{p['slug']}/"

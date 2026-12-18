@@ -5,32 +5,32 @@ accent: dev
 group: intern
 order: 1
 featured: 4
-period: {{From July 2026||Depuis juillet 2026}}
-role: {{Main contributor; owner of Stock and Sales||Contributeur principal ; responsable Stock et Vente}}
+period: {{Jul – Sep 2026||Juil. – sept. 2026}}
+role: {{Owner of the Stock and Sales modules||Responsable des modules Stock et Vente}}
 team: {{2 engineers||2 ingénieurs}}
 context: {{Engineering internship at Polymaille, Ksar Hellal||Stage ingénieur chez Polymaille, Ksar Hellal}}
-status: deploy
-status_label: {{Being deployed||En déploiement}}
-summary: {{One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.||Un ERP unique pour les achats, le stock, la production et la vente d'un confectionneur. J'ai porté Stock et Vente et passé les 575 endpoints au crible de l'OWASP Top 10.}}
+status: done
+status_label: {{Deployed on Windows Server||Déployé sur Windows Server}}
+summary: {{One ERP for a garment maker's purchasing, stock, production and sales. I owned two of its modules, Stock and Sales, and we deployed it on Windows Server.||Un ERP unique pour les achats, le stock, la production et la vente d'un confectionneur. J'ai porté deux de ses modules, Stock et Vente, et nous l'avons déployé sur Windows Server.}}
 tagline: {{One source of truth for a garment maker, from the supplier to the invoice.||Une seule source de vérité pour un confectionneur, du fournisseur à la facture.}}
-teamline: {{Team of 2 · about 85% of commits||Équipe de 2 · environ 85 % des commits}}
+teamline: {{Team of 2 · my part: Stock and Sales||Équipe de 2 · ma part : Stock et Vente}}
 cover: microtiss/stock
 cover_alt: {{Microtiss stock dashboard||Tableau de bord du stock de Microtiss}}
 cover_label: {{Microtiss · stock||Microtiss · stock}}
 stack: Spring Boot, Spring Modulith, Java, Angular, Keycloak, MySQL, Redis, Jenkins
 tags: backend, appsec
 fact: {{6 modules, boundaries enforced at build time, 15 domain events||6 modules, frontières vérifiées au build, 15 événements métier}}
-fact: {{OWASP Top 10 review of 575 endpoints: 8 critical, 14 high||Revue OWASP Top 10 de 575 endpoints : 8 critiques, 14 hautes}}
+fact: {{Owner of 2 of the 6 modules: Stock and Sales||Responsable de 2 des 6 modules : Stock et Vente}}
 fact: {{28 month-start deadlocks removed||28 interblocages de début de mois supprimés}}
-glance: {{About 545 commits, roughly 85% of the project||Environ 545 commits, à peu près 85 % du projet}}
-glance: {{Shared by warehouse, production and finance teams, each with its own rights||Partagé par les équipes entrepôt, production et finance, chacune avec ses droits}}
-private_note: {{Client project: the code is private. I'm happy to walk through the design and the audit method in an interview.||Projet client : le code est privé. Je présente volontiers la conception et la méthode d'audit en entretien.}}
-seo: {{Spring Boot ERP and OWASP review||ERP Spring Boot et revue OWASP}}
-seo_desc: {{One ERP for a garment maker's purchasing, stock, production and sales. I owned Stock and Sales and reviewed all 575 endpoints against the OWASP Top 10.||Un ERP pour les achats, le stock, la production et la vente d'un confectionneur. J'ai porté Stock et Vente et audité 575 endpoints selon l'OWASP Top 10.}}
+glance: {{Deployed with my teammate on Windows Server||Déployé avec mon coéquipier sur Windows Server}}
+glance: {{Built for the warehouse, production and finance teams, each with its own rights||Conçu pour les équipes entrepôt, production et finance, chacune avec ses droits}}
+private_note: {{Client project: the code is private. I'm happy to walk through the design in an interview.||Projet client : le code est privé. Je présente volontiers la conception en entretien.}}
+seo: {{Spring Boot ERP, Stock and Sales||ERP Spring Boot, Stock et Vente}}
+seo_desc: {{One ERP for a garment maker's purchasing, stock, production and sales. I owned the Stock and Sales modules; we deployed it on Windows Server.||Un ERP pour les achats, le stock, la production et la vente d'un confectionneur. J'ai porté les modules Stock et Vente ; déployé sur Windows Server.}}
 -->
 <section>
   <h2>{{Overview||En bref}}</h2>
-  <p>{{Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I became the main contributor to the ERP that replaces them, and I kept working on it after the internship ended.||Microtiss Confect est un confectionneur dont les achats, le stock, la production et la vente vivaient dans des outils séparés. Chaque équipe avait sa propre vérité, et personne ne pouvait suivre une commande du fournisseur à la facture. Pendant mon stage chez Polymaille, je suis devenu le contributeur principal de l'ERP qui les remplace, et j'ai continué à y travailler après le stage.}}</p>
+  <p>{{Microtiss Confect is a garment maker whose purchasing, stock, production and sales lived in separate tools. Each team had its own version of the truth, and nobody could follow an order from the supplier to the invoice. During my internship at Polymaille I worked on the ERP that replaces them. I was responsible for two modules, Stock and Sales, made a few small fixes to Production and to the access rights (RBAC), and then the two of us deployed it on Windows Server.||Microtiss Confect est un confectionneur dont les achats, le stock, la production et la vente vivaient dans des outils séparés. Chaque équipe avait sa propre vérité, et personne ne pouvait suivre une commande du fournisseur à la facture. Pendant mon stage chez Polymaille, j'ai travaillé sur l'ERP qui les remplace. J'étais responsable de deux modules, Stock et Vente, j'ai fait quelques petites corrections sur la Production et les droits d'accès (RBAC), puis nous l'avons déployé sur Windows Server.}}</p>
 </section>
 
 <section>
@@ -43,7 +43,7 @@ seo_desc: {{One ERP for a garment maker's purchasing, stock, production and sale
       <div class="arch-grid">
         <div class="arch-node mine"><b>Stock</b></div>
         <div class="arch-node mine"><b>{{Sales||Vente}}</b></div>
-        <div class="arch-node mine"><b>Production</b></div>
+        <div class="arch-node"><b>Production</b></div>
         <div class="arch-node"><b>{{Purchasing||Achats}}</b></div>
         <div class="arch-node"><b>{{Security||Sécurité}}</b></div>
         <div class="arch-node"><b>{{Shared||Partagé}}</b></div>
@@ -61,7 +61,7 @@ seo_desc: {{One ERP for a garment maker's purchasing, stock, production and sale
   <ul class="modules">
     <li class="mine"><b>Stock</b><p>{{Lots, movements, reservations, warehouses and locations, and a live stock dashboard.||Lots, mouvements, réservations, entrepôts et emplacements, et un tableau de bord du stock en temps réel.}}</p></li>
     <li class="mine"><b>{{Sales||Vente}}</b><p>{{Quotes, orders, delivery notes, invoices, credit notes and payments, with amounts in millimes so rounding never creates money.||Devis, commandes, bons de livraison, factures, avoirs et règlements, avec des montants en millimes pour que l'arrondi ne crée jamais d'argent.}}</p></li>
-    <li class="mine"><b>Production</b><p>{{Taken over later: bills of materials, work orders, MRP planning and quality control.||Repris plus tard : nomenclatures, ordres de fabrication, planification MRP et contrôle qualité.}}</p></li>
+    <li><b>{{Production and access rights||Production et droits d'accès}}</b><p>{{Not my modules: I made a few small fixes there.||Pas mes modules : j'y ai fait quelques petites corrections.}}</p></li>
   </ul>
   <ul class="ticks">
     <li>{{Fixed a transaction bug where six listeners meant stock never moved while the audit log said OK, and made event consumers idempotent.||Correction d'un bug de transaction : avec six écouteurs, le stock ne bougeait jamais alors que le journal d'audit disait OK. Les consommateurs d'événements sont devenus idempotents.}}</li>
@@ -70,8 +70,8 @@ seo_desc: {{One ERP for a garment maker's purchasing, stock, production and sale
 </section>
 
 <section>
-  <h2>{{Security review||Revue de sécurité}}</h2>
-  <p>{{I reviewed all <strong>575 endpoints</strong> against the OWASP Top 10. AI agents worked through them in parallel, and I checked every finding by hand before it counted. The result was 8 critical and 14 high findings, turned into a remediation roadmap. I fixed two of them myself: the refresh token moved into an HttpOnly cookie, and an anonymous user endpoint was closed.||J'ai passé les <strong>575 endpoints</strong> au crible de l'OWASP Top 10. Des agents IA les ont parcourus en parallèle, et j'ai vérifié chaque constat à la main avant de le retenir. Résultat : 8 constats critiques et 14 élevés, transformés en feuille de route de remédiation. J'en ai corrigé deux moi-même : le refresh token est passé dans un cookie HttpOnly, et un endpoint utilisateur anonyme a été fermé.}}</p>
+  <h2>{{Security||Sécurité}}</h2>
+  <p>{{I also checked the API against the OWASP Top 10, with AI help. Two fixes were mine: the refresh token moved into an HttpOnly cookie, and an endpoint that exposed users without a login was closed.||J'ai aussi vérifié l'API au regard de l'OWASP Top 10, avec l'aide de l'IA. Deux corrections sont de moi : le refresh token est passé dans un cookie HttpOnly, et un endpoint qui exposait les utilisateurs sans connexion a été fermé.}}</p>
 </section>
 
 <section>
