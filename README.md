@@ -2,8 +2,39 @@
 
 Live: <https://mohamed-ben-naima.netlify.app/> · Français : <https://mohamed-ben-naima.netlify.app/fr/>
 
-A static, two-language site with no framework, no tracker and no third-party request. Netlify deploys `main` as is;
-its only build step writes the IndexNow key file (see below).
+A static site in English and French with 13 projects, technical writeups, role-specific CVs and a contact form.
+No framework, no tracker, no third-party request.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  src["src/<br>one source, EN and FR"] --> build["tools/build.py<br>Python standard library"]
+  build --> out["HTML pages, sitemap,<br>feeds, JSON-LD, llms.txt"]
+  out --> test["tests/<br>real browser, production CSP"]
+  test --> main["git push to main"]
+  main --> netlify["Netlify<br>CDN and security headers"]
+  netlify --> visitor["Visitor"]
+  visitor -->|contact form| fn["Netlify Function<br>validation, rate limit"]
+  fn -->|SMTP over TLS| inbox["Gmail inbox"]
+```
+
+Pages are built locally and committed, so what is tested is what gets served. The only step Netlify runs writes the
+IndexNow key file. The contact function is the only server-side code, and the site stores no visitor data.
+
+## Quick start
+
+Python 3, Node.js 22.19 or later, and Chrome or Edge. Nothing to install from npm or pip for the site itself.
+
+```bash
+python tools/build.py     # build every page
+node tests/preview.mjs    # preview on http://127.0.0.1:8765, with the production headers and a fake mail server
+node tests/site.mjs       # with the preview running: every interaction, phone widths, every page, CSP errors
+node tests/contact.mjs    # the contact function: validation, spam traps, header injection, rate limit
+```
+
+On Windows, set `PYTHONIOENCODING=utf-8` if the build cannot print accents. The contact limiter allows four messages
+per address every ten minutes, so restart the preview before running the site test a second time.
 
 ## Editing
 
@@ -71,19 +102,22 @@ for passwords, tokens, client data and real personal data, and blur anything lik
 | Path | What |
 |---|---|
 | `src/layout.html` | The shell every page shares: head, header, background, footer, dialogs |
-| `src/pages/` | Home, all projects, thank-you page, 404 |
+| `src/pages/` | Home, about, all projects, writeups list, thank-you page, 404 |
 | `src/projects/` | One file per project: meta block plus the case study body |
 | `src/writeups/` | One file per writeup: meta block plus the article body |
 | `tools/build.py` | The generator (Python 3, standard library only) |
+| `tools/` (others) | `og.py` share cards, `shots.py` screenshots, `cv_previews.py` CV images, `indexnow.py` |
+| `tests/` | Preview server, browser tests, contact tests, `shot.mjs` for screenshots |
 | `netlify/` | The contact form's function and its SMTP client |
-| `projects/` · `fr/` · `thanks/` · `index.html` · `404.html` | Generated pages |
+| `about/` · `projects/` · `writeups/` · `fr/` · `thanks/` · `index.html` · `404.html` | Generated pages |
 | `assets/css/site.css` · `assets/js/site.js` | All styles and behaviour; `boot.js` only adds the `js` class before paint |
 | `assets/img/projects/` | Project screenshots (WebP, two widths each) and `manifest.json` |
 | `assets/icons/` | Tool logos, CC0 (SVG Logos) or Simple Icons, used nominatively |
 | `assets/fonts/` | Geist, Geist Mono, Instrument Serif italic (SIL OFL), self-hosted |
 | `assets/cv/` | CV PDFs, English and French |
 | `_headers` | CSP, HSTS, framing, permissions and cache rules |
-| `robots.txt` · `sitemap.xml` · `site.webmanifest` · `.well-known/security.txt` | The rest of a proper site |
+| `_redirects` | Old addresses, and a 404 for working files that live here but are not part of the site |
+| `robots.txt` · `sitemap.xml` · `feed.xml` · `site.webmanifest` · `.well-known/security.txt` | The rest of a proper site |
 
 ## Search engines and link previews
 
@@ -102,6 +136,7 @@ for passwords, tokens, client data and real personal data, and blur anything lik
   file (today when the file has uncommitted changes), so search engines can trust it.
 - `llms.txt`: a plain summary of the site for AI assistants. `llms-full.txt`: the About page and every project and
   writeup as plain text, generated from the same sources.
+- `feed.xml` and `fr/feed.xml`: an Atom feed of the writeups in each language.
 - `robots.txt` allows everything and names the AI search crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
   Google-Extended and others) explicitly. `rel="me"` links in the head and on `/about/` tie the site to GitHub,
   LinkedIn and TryHackMe; keep the same name and title on those profiles.
@@ -124,6 +159,12 @@ python tools/indexnow.py --send   # check the live site, then send them
 ```
 
 Removed pages get a 301 in `_redirects`, so old links land on the project list.
+
+## Deploying
+
+A push to `main` goes live. Before one: build, run both tests, and commit the sources with the generated pages.
+When a commit changes nothing visitors can see, put `[skip netlify]` in its message and Netlify does not deploy it.
+After a content change, run `python tools/indexnow.py --send`.
 
 ## Contact form
 

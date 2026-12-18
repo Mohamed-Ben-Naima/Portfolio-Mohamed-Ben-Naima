@@ -29,6 +29,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -517,6 +518,24 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", html.unescape(plain(text)).lower().encode("ascii", "ignore").decode()).strip("-")
 
 
+def feed(writeups: list[dict], lang: str) -> str:
+    """Atom feed of the writeups, one per language."""
+    root = "" if lang == "en" else "/fr"
+    esc = lambda s: html.escape(plain(s))  # noqa: E731
+    changed = {w["slug"]: max(w["date"], src_date(SRC / "writeups" / f"{w['slug']}.html")) for w in writeups}
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">',
+           f"  <title>{NAME} · {'Writeups' if lang == 'en' else 'Articles'}</title>",
+           f"  <id>{SITE}{root}/writeups/</id>", f'  <link rel="self" type="application/atom+xml" href="{SITE}{root}/feed.xml"/>',
+           f'  <link rel="alternate" type="text/html" href="{SITE}{root}/writeups/"/>',
+           f"  <updated>{max(changed.values())}T00:00:00Z</updated>", f"  <author><name>{NAME}</name><uri>{SITE}/</uri></author>"]
+    for w in writeups:
+        url = f"{SITE}{root}/writeups/{w['slug']}/"
+        out.append(f'  <entry><title>{esc(w["title"])}</title><id>{url}</id><link rel="alternate" type="text/html" href="{url}"/>'
+                   f'<published>{w["date"]}T00:00:00Z</published><updated>{changed[w["slug"]]}T00:00:00Z</updated>'
+                   f'<summary>{esc(w.get("summary", ""))}</summary></entry>')
+    return "\n".join([*out, "</feed>"]) + "\n"
+
+
 def writeup_page(w: dict, all_w: list[dict], projects: dict, root: str, lang: str) -> str:
     T = lambda s: pick(s, lang)  # noqa: E731
     p = projects[w["project"]]
@@ -555,6 +574,7 @@ def writeup_page(w: dict, all_w: list[dict], projects: dict, root: str, lang: st
     {toc_block}
     <div class="aside-block"><h2>{T('{{The project||Le projet}}')}</h2><a class="wu-proj" href="{root}/projects/{p['slug']}/"><b>{p['title']}</b><span>{p.get('tagline', '')}</span><span class="card-cta">{T('{{Open the project||Voir le projet}}')}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
     {src_block}
+    <div class="aside-block"><h2>{T('{{Share||Partager}}')}</h2><ul class="aside-links"><li><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(f"{SITE}{root}/writeups/{w['slug']}/", safe="")}" target="_blank" rel="noopener"><img src="/assets/icons/linkedin-icon.svg" alt="" width="16" height="16" loading="lazy">{T('{{Share on LinkedIn||Partager sur LinkedIn}}')}</a></li></ul></div>
   </aside>
 </div>
 <nav class="wrap pager" aria-label="{T('{{More writeups||Autres articles}}')}">
@@ -587,7 +607,7 @@ def pages_label(n: int) -> str:
 def cv_shelf() -> str:
     cards = "".join(
         f'<a class="cv-card" href="{pdf}" data-cv="{k}" download>'
-        f'<span class="cv-paper"><img src="/assets/img/cv/{k}-thumb.webp?v={CV_V}" width="320" height="240" alt="" loading="lazy" decoding="async">'
+        f'<span class="cv-paper"><img src="/assets/img/cv/{k}-thumb.webp?v={CV_V}" width="320" height="240" alt="{{{{Preview of Mohamed Ben Naima’s CV:||Aperçu du CV de Mohamed Ben Naima :}}}} {t} ({lang})" loading="lazy" decoding="async">'
         f'<span class="cv-eye" aria-hidden="true"><svg><use href="#i-search"/></svg></span></span>'
         f'<b>{t}</b><small>{lang} · {pages_label(CV_PAGES[k])}</small></a>'
         for k, pdf, t, lang, _ in CVS)
@@ -748,6 +768,11 @@ def render(layout: str, meta: dict, body: str, path: str, lang: str, extra: dict
     values["head-links"] = "" if meta.get("noindex") else (
         f'<link rel="canonical" href="{values["url"]}">\n<link rel="alternate" hreflang="en" href="{values["en-url"]}">\n'
         f'<link rel="alternate" hreflang="fr" href="{values["fr-url"]}">\n<link rel="alternate" hreflang="x-default" href="{values["en-url"]}">')
+    values["og-type"] = '<meta property="og:type" content="website">'
+    if w := meta.get("writeup"):
+        values["og-type"] = ('<meta property="og:type" content="article">\n'
+                             f'<meta property="article:published_time" content="{w["date"]}">\n'
+                             f'<meta property="article:modified_time" content="{max(w["date"], meta["modified"])}">')
     values["jsonld"] = jsonld(meta.get("kind", "other"), lang, values["url"], meta, extra.get("projects", []), root)
     out = pre(layout, lang)
     for _ in range(3):
@@ -825,6 +850,7 @@ def main() -> None:
             count += 1
             if lang == "en":
                 urls.append(path)
+        write("/feed.xml", lang, feed(writeups, lang))
         for w in writeups:
             path = f"/writeups/{w['slug']}/"
             meta = {"title_tag": f"{plain(w['title'])} · {NAME}" if len(plain(w['title'])) + len(NAME) + 3 <= TITLE_MAX else plain(w["title"]),

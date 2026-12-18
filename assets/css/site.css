@@ -168,7 +168,7 @@ kbd { font: 500 .75rem/1 var(--mono); padding: 3px 6px; border-radius: 5px; bord
 .lights i { width: 10px; height: 10px; border-radius: 50%; background: #2b333d; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 5vw, 56px); padding-top: calc(var(--header-h) + 40px); padding-bottom: 48px; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 5vw, 56px); padding-top: calc(var(--header-h) + 40px); padding-bottom: 48px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
 .hero-copy { display: grid; gap: 26px; }
 .prompt { font: 500 .875rem/1 var(--mono); color: var(--muted); display: flex; align-items: center; min-height: 20px; }
@@ -707,7 +707,7 @@ dialog.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: c
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- 404 & thanks ---------- */
-.lost { min-height: 100svh; display: grid; place-items: center; padding-block: calc(var(--header-h) + 32px) 48px; }
+.lost { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding-block: calc(var(--header-h) + 32px) 48px; }
 .lost-card { max-width: 680px; margin-inline: auto; }
 .lost-card .console-body { padding: clamp(24px, 5vw, 44px); gap: 18px; }
 .lost-code { font: 500 .875rem/1 var(--mono); color: var(--alert); letter-spacing: .06em; }
@@ -719,6 +719,9 @@ dialog.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: c
 .js .is-ready [data-enter] { opacity: 1; transform: none; transition: opacity .45s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--d, 0) * 70ms + 40ms); }
 .js .console[data-enter] { transform: translateY(24px) scale(.98); }
 .js .is-ready .console[data-enter] { transform: none; }
+/* If site.js is late or never arrives, the content still shows. */
+.js body:not(.is-ready) [data-enter] { animation: enter-late .4s 3s both; }
+@keyframes enter-late { to { opacity: 1; transform: none; } }
 
 /* ---------- page transitions ---------- */
 @view-transition { navigation: auto; }
@@ -867,7 +870,7 @@ p, li, dd { text-wrap: pretty; }
 @media (min-width: 1100px) { .cv-band .cv-shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } }
 
 /* ---------- CV preview window: a full-screen sheet on phones, a centred window from 760 px ---------- */
-dialog.cvd { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--bg-2); color: var(--ink); overflow: hidden; opacity: 0; transition: opacity .2s, transform .25s var(--ease-out), display .25s allow-discrete, overlay .25s allow-discrete; transform: translateY(12px); }
+dialog.cvd { position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--bg-2); color: var(--ink); overflow: hidden; opacity: 0; transition: opacity .2s, transform .25s var(--ease-out), display .25s allow-discrete, overlay .25s allow-discrete; transform: translateY(12px); }
 dialog.cvd[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; opacity: 1; transform: none; }
 @starting-style { dialog.cvd[open] { opacity: 0; transform: translateY(12px); } }
 dialog.cvd::backdrop { background: rgba(3, 4, 6, .78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -889,7 +892,7 @@ dialog.cvd::backdrop { background: rgba(3, 4, 6, .78); backdrop-filter: blur(4px
 .cvd-foot .cvd-open { flex: none; width: 52px; padding: 0; }
 .cvd-open-txt { display: none; }
 @media (min-width: 760px) {
-  dialog.cvd { inset: 0; width: min(900px, calc(100vw - 48px)); height: calc(100dvh - 48px); margin: auto; border: 1px solid var(--line-2); border-radius: 16px; }
+  dialog.cvd { inset: 0; width: min(900px, calc(100vw - 48px)); height: calc(100vh - 48px); height: calc(100dvh - 48px); margin: auto; border: 1px solid var(--line-2); border-radius: 16px; }
   .cvd-head { padding: 18px 22px 12px; }
   .cvd-tabs { padding: 0 22px 14px; flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
   .cvd-pages { padding: 20px; }

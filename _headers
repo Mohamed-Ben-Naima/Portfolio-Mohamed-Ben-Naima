@@ -31,6 +31,13 @@
 /fr/*
   Content-Language: fr
 
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+/fr/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
 # Prerender a page when the visitor shows intent (hover, or a link in view on phones). Chromium only.
 /speculation-rules.json
   Content-Type: application/speculationrules+json
