@@ -277,6 +277,17 @@ PERSON_ID, SITE_ID = SITE + "/#person", SITE + "/#website"
 TITLE_MAX, DESC_MAX = 70, 160
 
 
+# Certificates checked against the originals. Keep in step with the list in src/pages/home.html.
+_RTL = "https://courses.redteamleaders.com/exam-completion/"
+CERTS = [
+    ("Certified LLM Security Professional (CLLMSP)", "Red Team Leaders", "2026-06-02", _RTL + "3faf9eca16313401"),
+    ("Certified Red Team Operations Management (CRTOM)", "Red Team Leaders", "2026-01-18", _RTL + "86e6410a42e6a27e"),
+    ("Building AI Agents with Multimodal Models", "NVIDIA", "2025-06-20", ""),
+    ("Building LLM Applications With Prompt Engineering", "NVIDIA", "2025-06-16", ""),
+    ("Building Transformer-Based Natural Language Processing Applications", "NVIDIA", "2025-06-20", ""),
+]
+
+
 def person(lang: str) -> dict:
     fr = lang == "fr"
     return {
@@ -301,7 +312,10 @@ def person(lang: str) -> dict:
              "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Institut Supérieur d'Informatique de Mahdia (ISIMa)"}},
             {"@type": "EducationalOccupationalCredential", "credentialCategory": "high school diploma",
              "name": "Baccalauréat mathématiques" if fr else "Baccalaureate in mathematics",
-             "recognizedBy": {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}}],
+             "recognizedBy": {"@type": "HighSchool", "name": "Lycée Tahar Sfar, Mahdia"}},
+            *[{"@type": "EducationalOccupationalCredential", "credentialCategory": "certificate", "name": n,
+               "recognizedBy": {"@type": "Organization", "name": o}, "dateCreated": d, **({"url": u} if u else {})}
+              for n, o, d, u in CERTS]],
         "seeks": {"@type": "Demand", "name": ("Stage de fin d'études (PFE) de 4 à 6 mois dès janvier 2027" if fr else
                                               "4 to 6 month end-of-study internship (PFE) from January 2027")},
         "knowsAbout": ["Cybersecurity", "Cloud security", "Cloud computing", "DevSecOps", "Application security",
