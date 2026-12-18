@@ -3,7 +3,7 @@
 Live: <https://mohamed-ben-naima.netlify.app/> · Français : <https://mohamed-ben-naima.netlify.app/fr/>
 
 A static, two-language site with no framework, no tracker and no third-party request. Netlify deploys `main` as is;
-there is no build step on Netlify.
+its only build step writes the IndexNow key file (see below).
 
 ## Editing
 
@@ -114,12 +114,13 @@ python tools/og.py      # needs Chrome and Pillow
 python tools/build.py
 ```
 
-The `<key>.txt` file at the root is the site's [IndexNow](https://www.indexnow.org/) key. After a deploy that adds or
-changes pages, tell Bing and Yandex about them with:
+[IndexNow](https://www.indexnow.org/) tells Bing, Yandex and other engines (not Google) which pages changed. The key
+is not in this repository: it sits in the `INDEXNOW_KEY` variable on Netlify, whose build writes `<key>.txt`, and in
+a git-ignored copy at the root. After a deploy that changes a page's content:
 
-```
-curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" \
-  -d '{"host":"mohamed-ben-naima.netlify.app","key":"<key>","urlList":["https://mohamed-ben-naima.netlify.app/projects/<slug>/"]}'
+```bash
+python tools/indexnow.py          # list the pages that changed since the last submission
+python tools/indexnow.py --send   # check the live site, then send them
 ```
 
 Removed pages get a 301 in `_redirects`, so old links land on the project list.

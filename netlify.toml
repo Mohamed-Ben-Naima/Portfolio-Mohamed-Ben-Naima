@@ -1,0 +1,11 @@
+# The pages are built locally and committed. The only thing Netlify builds is the IndexNow key file, from the
+# INDEXNOW_KEY environment variable, so the key stays out of the repository.
+[build]
+  publish = "."
+  command = '''
+if [[ "$INDEXNOW_KEY" =~ ^[A-Za-z0-9-]{8,128}$ ]]; then
+  printf '%s' "$INDEXNOW_KEY" > "$INDEXNOW_KEY.txt" && echo "IndexNow key file written"
+else
+  echo "WARNING: INDEXNOW_KEY is missing or malformed, no key file written"
+fi
+'''
