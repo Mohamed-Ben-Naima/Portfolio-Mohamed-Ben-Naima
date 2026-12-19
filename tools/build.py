@@ -34,13 +34,13 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://mohamed-ben-naima.netlify.app"
-TODAY = "2026-12-17"
+TODAY = "2026-12-18"
 MONTHS_EN = "January February March April May June July August September October November December".split()
 MONTHS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 PAIR = re.compile(r"\{\{(?!@)(.*?)\|\|(.*?)\}\}", re.S)
 VAR = re.compile(r"\{\{@([\w-]+)\}\}")
-ASSET = re.compile(r'(/assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?')
+ASSET = re.compile(r'(/assets/(?:(?:css|js)/[\w.-]+\.(?:css|js)|img/[\w./-]+\.(?:webp|jpg|png)))(?:\?v=\w+)?')
 META = re.compile(r"\A\s*<!--meta\n(.*?)\n-->\s*\n", re.S)
 MANIFEST = json.loads((ROOT / "assets/img/projects/manifest.json").read_text(encoding="utf-8"))
 
@@ -138,7 +138,7 @@ def stack_html(names: str, cls: str = "stack") -> str:
         if not n:
             continue
         ic = icon_img(n)
-        out.append(f'<li class="tool-i{"" if ic else " txt"}">{ic}{html.escape(n)}</li>')
+        out.append(f'<li class="tool-i{"" if ic else " txt"}">{ic}{html.escape(html.unescape(n))}</li>')
     return f'<ul class="{cls}">' + "".join(out) + "</ul>"
 
 
@@ -164,7 +164,7 @@ def shot_html(src: str, alt: str, label: str, sizes: str, eager: bool = False, z
         inner = (f'<a class="zoom" href="/assets/img/projects/{src}-{big}.webp" data-zoom>{inner}'
                  f'<span class="zoom-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></a>')
     return (f'<figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>'
-            f'<span>{html.escape(label)}</span></div>{inner}</figure>')
+            f'<span>{html.escape(html.unescape(label))}</span></div>{inner}</figure>')
 
 
 ATTR = re.compile(r'([\w-]+)(?:="([^"]*)")?')
@@ -708,7 +708,7 @@ def project_page(p: dict, all_p: list[dict], root: str, lang: str) -> str:
     hero_media = (shot_html(cover, p.get("cover_alt", ""), p.get("cover_label", ""), "(max-width: 1240px) 100vw, 1200px", eager=True)
                   if cover != "gen" else gen_cover(p, " media--hero"))
     glance = "".join(f"<li>{g}</li>" for g in p.get("glance", []))
-    glance_block = f'<div class="aside-block"><h2>{T("{{At a glance||En bref}}")}</h2><ul class="glance">{glance}</ul></div>' if glance else ""
+    glance_block = f'<div class="aside-block"><h2>{T("{{At a glance||À retenir}}")}</h2><ul class="glance">{glance}</ul></div>' if glance else ""
     link_block = ""
     if links(p):
         link_block = (f'<div class="aside-block"><h2>{T("{{Links||Liens}}")}</h2><ul class="aside-links">' +
@@ -771,7 +771,7 @@ def grid_html(projects: list[dict], root: str, lang: str) -> str:
         cards = "".join(card_html(p, root) for p in items)
         if key == "personal":
             cards += pick(SOON, lang).replace("@@root", root)
-        out.append(f'<section class="pgroup" id="{key}" aria-labelledby="g-{key}"><div class="pgroup-head"><h2 id="g-{key}"><span class="mono">{len(items):02d}</span>{pick(name, lang)}</h2><p>{pick(blurb, lang)}</p></div><div class="pgrid{' pgrid--one' if len(items) == 1 else ''}">{cards}</div></section>')
+        out.append(f'<section class="pgroup" id="{key}" aria-labelledby="g-{key}"><div class="pgroup-head"><h2 id="g-{key}"><span class="mono">{len(out) + 1:02d}</span>{pick(name, lang)}<small>{len(items)} {pick("{{project||projet}}", lang)}{"s" if len(items) > 1 else ""}</small></h2><p>{pick(blurb, lang)}</p></div><div class="pgrid{' pgrid--one' if len(items) == 1 else ''}">{cards}</div></section>')
     return "\n".join(out)
 
 

@@ -11,7 +11,7 @@ status_label: {{I use it myself||Je l'utilise moi-même}}
 summary: {{A personal finance ledger in one offline HTML file: AES-256-GCM encryption, a key that can't be extracted, and a CSP that lets no request leave.||Un journal de finances personnelles dans un seul fichier HTML hors ligne : chiffrement AES-256-GCM, une clé non extractible, et une CSP qui ne laisse sortir aucune requête.}}
 tagline: {{A money ledger that never phones home.||Un journal de dépenses qui n'appelle jamais la maison.}}
 teamline: {{Solo||Seul}}
-cover: aurum/overview
+cover: aurum/overview-dark
 cover_alt: {{Aurum overview with income, spending and the month's pace||Vue d'ensemble d'Aurum : revenus, dépenses et rythme du mois}}
 cover_label: aurum.html
 stack: JavaScript, Web Crypto, HTML &amp; CSS
@@ -25,10 +25,44 @@ seo_desc: {{A personal finance ledger in one offline HTML file: AES-256-GCM encr
   <p>{{Track where money comes from, where it goes and whether the month is on pace, without handing the data to anyone. It is one file you open with a double-click, and it never talks to a server.||Suivre d'où vient l'argent, où il va et si le mois tient le rythme, sans confier les données à personne. C'est un seul fichier qu'on ouvre d'un double clic, et il ne parle jamais à un serveur.}}</p>
 </section>
 <section>
+  <h2>{{The month at a glance||Le mois d'un coup d'œil}}</h2>
+  <p>{{The dial above answers one question: am I spending faster than the month is passing? The ring shows how much of the limits is used, and the marks inside it are each day's spending. The amounts in these screens are the app's built-in sample data.||Le cadran ci-dessus répond à une question : est-ce que je dépense plus vite que le mois n'avance ? L'anneau montre la part des limites déjà utilisée, et les traits à l'intérieur, les dépenses de chaque jour. Les montants de ces écrans sont les données d'exemple intégrées à l'application.}}</p>
+  <div class="gallery">
+    <x-shot src="aurum/activity" alt="{{Activity list, grouped by day, with search and filters||Liste des opérations, groupées par jour, avec recherche et filtres}}" label="{{activity||opérations}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="aurum/plan" alt="{{Monthly limits per category, with a mark showing how much of the month has passed||Limites mensuelles par catégorie, avec un repère pour l'avancée du mois}}" label="{{plan||budget}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="aurum/accounts" alt="{{Three accounts with balances and the month's movements||Trois comptes avec soldes et mouvements du mois}}" label="{{accounts||comptes}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="aurum/settings" alt="{{Settings, with the privacy and security section||Réglages, avec la partie confidentialité et sécurité}}" label="{{settings||réglages}}" sizes="(max-width: 640px) 92vw, 420px">
+  </div>
+</section>
+<section>
+  <h2>{{From passcode to file||Du code au fichier}}</h2>
+  <p>{{The passcode is never stored. It is turned into a key that lives in memory while Aurum is open, and only the encrypted result is written down.||Le code n'est jamais enregistré. Il est transformé en une clé qui vit en mémoire tant qu'Aurum est ouvert, et seul le résultat chiffré est écrit.}}</p>
+  <figure class="arch" aria-label="{{Encryption path: passcode, key derivation, AES-256-GCM encryption, encrypted ledger in a file and in the browser||Chemin du chiffrement : code, dérivation de clé, chiffrement AES-256-GCM, journal chiffré dans un fichier et dans le navigateur}}">
+    <div class="arch-col"><span class="arch-zone">{{in my head||dans ma tête}}</span><div class="arch-node wr"><b>{{Passcode||Code}}</b><small>{{never stored||jamais enregistré}}</small></div></div>
+    <div class="arch-wire"><span>{{salt||sel}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{in memory||en mémoire}}</span><div class="arch-node cl"><b>PBKDF2</b><small>{{600,000 rounds||600 000 tours}}</small></div><div class="arch-node mine"><b>{{Key||Clé}}</b><small>{{can't be extracted||non extractible}}</small></div></div>
+    <div class="arch-wire"><span>{{new IV||IV neuf}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{every save||à chaque sauvegarde}}</span><div class="arch-node mine"><b>AES-256-GCM</b><small>{{encrypts, and detects tampering||chiffre, et détecte une altération}}</small></div></div>
+    <div class="arch-wire"><span>{{encrypted||chiffré}}</span></div>
+    <div class="arch-col"><span class="arch-zone">{{on disk||sur disque}}</span><div class="arch-node"><b>{{Ledger file||Fichier}}</b><small>ledger.aurum</small></div><div class="arch-node"><b>{{Browser copy||Copie navigateur}}</b><small>{{the newer one opens||la plus récente s'ouvre}}</small></div></div>
+  </figure>
+</section>
+<section>
   <h2>{{Security decisions||Décisions de sécurité}}</h2>
   <ul class="ticks">
     <li>{{<strong>AES-256-GCM</strong> with a fresh IV on every save. The key comes from PBKDF2-SHA256 at 600,000 iterations with a 16-byte salt, and it can't be extracted.||<strong>AES-256-GCM</strong> avec un IV neuf à chaque sauvegarde. La clé vient de PBKDF2-SHA256 à 600 000 itérations avec un sel de 16 octets, et elle n'est pas extractible.}}</li>
     <li>{{A Content-Security-Policy of <code>default-src 'none'</code>: the one script and style are pinned by hash, and no network call can leave.||Une Content-Security-Policy <code>default-src 'none'</code> : le seul script et le seul style sont épinglés par hash, et aucun appel réseau ne peut sortir.}}</li>
     <li>{{Atomic writes, auto-lock, a growing pause after wrong passcodes, and a lock when another tab changes the file. CSV export is protected against formula injection.||Écritures atomiques, verrouillage automatique, une pause croissante après un mauvais code, et un verrou quand un autre onglet modifie le fichier. L'export CSV est protégé contre l'injection de formules.}}</li>
   </ul>
+  <div class="gallery">
+    <x-shot src="aurum/lock" alt="{{Aurum lock screen asking for the passcode||Écran de verrouillage d'Aurum, qui demande le code}}" label="{{locked||verrouillé}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="aurum/hidden" alt="{{Overview with every amount blurred by one key press||Vue d'ensemble, montants floutés d'une seule touche}}" label="{{amounts hidden||montants masqués}}" sizes="(max-width: 640px) 92vw, 420px">
+  </div>
+</section>
+<section>
+  <h2>{{On the phone||Sur téléphone}}</h2>
+  <div class="gallery gallery--phone">
+    <x-shot src="aurum/mobile" alt="{{Aurum overview on a phone||Vue d'ensemble d'Aurum sur téléphone}}" label="{{overview||aperçu}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="aurum/mobile-plan" alt="{{Aurum monthly limits on a phone||Limites mensuelles d'Aurum sur téléphone}}" label="{{plan||budget}}" sizes="(max-width: 640px) 92vw, 420px">
+  </div>
 </section>

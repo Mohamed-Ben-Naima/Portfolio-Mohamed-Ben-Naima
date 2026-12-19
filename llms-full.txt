@@ -323,7 +323,7 @@ Stack: pfSense, Cisco NX-OS, Wazuh, Grafana, Prometheus, Loki, OpenStack, Docker
 
 A secured banking platform on a segmented network: two pfSense firewalls, four VLAN zones, and a Wazuh SOC I brought back when it went silent.
 - Two pfSense firewalls in depth around four VLAN zones
-- SIEM restored: 4 of 4 Wazuh agents reporting again
+- SIEM restored: 4 of 4 Wazuh nodes reporting again
 - Bastion host, BIND9 DNS, hardened SSH
 - Nominated at ESPRIT's Projects Ball 2026
 - I wrote the SIEM restoration up as a technical supplement
@@ -335,26 +335,55 @@ Sentinel is a secured banking platform built by five students. The application s
 
 I built all of that infrastructure in GNS3, set up the SOC, deployed the team's Docker images and did the final integration. A teammate wrote the services and their CI; another built the OpenStack image and VM; the others handled tests and the report.
 
-### Architecture
+### Network map
 
-The network has four security zones. An external pfSense guards the perimeter and the DMZ; an internal pfSense filters east-west traffic and protects the application zone. A Cisco NX-OSv core switch routes between the VLANs. The DMZ holds the bastion and BIND9 DNS; the application zone runs the Docker host; the data zone holds MySQL; the management zone holds the SOC.
+Every zone has its own VLAN, its own subnet and its own access switch, and they all meet at one Cisco NX-OSv core switch. The external pfSense stands between the core and the outside. The internal pfSense stands in front of the application zone, because that is where the banking services run.
 
-built by me team's services, deployed by me
+firewall routing zone
 
-### Main modules
-- Segmentation Four VLAN tiers, inter-VLAN routing on the core switch, and the firewall rules between every pair of zones.
-- Access & naming A bastion SSH host, SSH hardened to SSHv2 and RSA-2048, BIND9 DNS zones, DHCP and NAT.
-- SOC Wazuh manager and agents, Filebeat, Prometheus, Grafana and Loki, plus Shuffle for automated response.
-- Integration The team's Spring Boot services and Angular app, deployed as Docker images in the application zone.
+### Who crosses what
+
+A zone diagram hides the useful part: which device can actually stop a packet on each path. This is how the lab was routed in our final report, including the paths no firewall sees. The notes on the GNS3 canvas above describe the target, not all of which we reached.
+
+Path Route Filter on the way
+
+Any zone to the Internet Core, external pfSense, edge router (NAT) External pfSense
+Any zone to the application zone Core, internal pfSense, LAN switch Internal pfSense
+Application zone to the databases Internal pfSense, core, data switch Internal pfSense
+Between DMZ, data and management Core switch only None yet: an ACL on the core was planned
+
+### How an alert reaches the screen
+
+The SOC watches the machines with Wazuh agents and the external firewall through its logs. An alert has to survive every hop below. If one fails, the dashboard goes quiet and looks exactly like a calm day.
+
+I tested it by causing trouble on purpose: failed logins, sudo to root, a changed file. Wazuh tagged activity with MITRE ATT&CK techniques such as T1078 (valid accounts) and T1548.003 (sudo). Everything in these screens comes from our own lab.
+
+### What broke, and why
+
+Symptom Cause Fix
+
+Application zone unreachable No VLAN 20 interface on the core, no return routes on the internal pfSense Added the interface and three static routes
+Hosts up, but receiving no packets Spanning tree was suspending the host ports Edge port type, with BPDU guard
+Wazuh running, dashboard empty Filebeat 8 refuses an OpenSearch-based indexer Open-source build of Filebeat 7.10.2
+Names pointing at the wrong switch Two DNS records swapped, others missing Rewrote the forward and reverse zones
+
+After that, all four Wazuh nodes reported: the SOC server itself, the DNS server, the database server and the Docker host. I wrote the restoration up as a technical supplement, so the next team doesn't lose a day to the same faults.
+
+### What I'd tighten next
+
+It was a lab with a deadline, and these gaps were still open in our final report.
+- Least privilege on the firewalls. The internal pfSense still let the application zone out to anything, so we could finish the OpenStack integration. Each service should get only the ports it uses.
+- An ACL on the core switch to keep the DMZ away from the databases.
+- Hardening. The CIS scan of the DNS server scored 43%, and the lab firewalls still had their default admin password.
+- Snort tuning and automated response. The Snort rules were loaded but not tuned, and automated response with Shuffle stayed on paper.
+
+### Who built what
+- Segmentation Four VLAN zones, inter-VLAN routing on the core switch, and the rules and routes of both pfSense firewalls.
+- Access & naming A bastion SSH host, SSH hardened to SSHv2 and RSA-2048, BIND9 DNS zones, NAT and DHCP on the edge router.
+- SOC Wazuh manager, indexer and agents, Filebeat, firewall logs, and a Docker stack with Prometheus, Grafana and Loki.
+- Integration The team's Spring Boot services and Angular app, deployed as Docker images.
 - Private cloud An OpenStack (MicroStack) golden image and VM, built by a teammate. I wrote the redesign document for the next version.
-- Services & CI Seven Spring Boot services, one Angular app, their Dockerfiles and GitLab CI, written by a teammate.
-
-### What I had to fix
-- The application zone was unreachable: the core switch had no VLAN 20 interface and the static routes were missing. I added both and completed the DNS zones.
-- The SIEM went silent. Spanning tree was suspending the host ports, and Filebeat 8 refused the OpenSearch-based indexer. Edge port types fixed the first, the OSS build of Filebeat the second, and all four Wazuh agents came back.
-- I wrote the restoration up as a technical supplement, so the next team doesn't lose a day to the same faults.
-
-### Screens
+- Services & CI Seven Spring Boot services, one Angular app, their Dockerfiles and CI, written by a teammate.
 
 ## Data Center Casablanca
 
@@ -465,10 +494,20 @@ A personal finance ledger in one offline HTML file: AES-256-GCM encryption, a ke
 
 Track where money comes from, where it goes and whether the month is on pace, without handing the data to anyone. It is one file you open with a double-click, and it never talks to a server.
 
+### The month at a glance
+
+The dial above answers one question: am I spending faster than the month is passing? The ring shows how much of the limits is used, and the marks inside it are each day's spending. The amounts in these screens are the app's built-in sample data.
+
+### From passcode to file
+
+The passcode is never stored. It is turned into a key that lives in memory while Aurum is open, and only the encrypted result is written down.
+
 ### Security decisions
 - AES-256-GCM with a fresh IV on every save. The key comes from PBKDF2-SHA256 at 600,000 iterations with a 16-byte salt, and it can't be extracted.
 - A Content-Security-Policy of default-src 'none': the one script and style are pinned by hash, and no network call can leave.
 - Atomic writes, auto-lock, a growing pause after wrong passcodes, and a lock when another tab changes the file. CSV export is protected against formula injection.
+
+### On the phone
 
 ## HQ
 
@@ -483,6 +522,22 @@ A local app that runs a 33-agent company on Claude Code, with an approval inbox 
 ### What it is
 
 33 agents on Claude Code, organised as a CEO and eight departments, each with a lead and three specialists. I talk only to the CEO. Work moves down and up the org chart as tasks on a shared board, with per-project budgets, and the agents live in a pixel-art office you can watch.
+
+### How a project moves
+
+Agents never talk to each other directly: every handover is a task on the board. Three of the eight steps wait for me, and the project stops there until I click.
+- Sharpen The CEO asks questions and writes the brief
+- I accept the brief or keep discussing it
+- Design Architecture and specification
+- Budget The CFO estimates runs and costs
+- I approve the plan or send it back, or reject it
+- Deliver Leads split the work between specialists
+- Review Lead first, then the CEO, with two reworks at most
+- I accept the delivery or send it back
+
+### Inside the app
+
+These screens show the real app running on demo projects staged for the pictures, with scripted agents instead of Claude.
 
 ### Safety design
 - An approval inbox: e-mails, posts, proposals and deployments stop there with the CEO's recommendation.

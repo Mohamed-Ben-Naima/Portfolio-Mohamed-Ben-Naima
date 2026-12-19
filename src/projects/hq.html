@@ -11,7 +11,9 @@ status_label: MVP
 summary: {{A local app that runs a 33-agent company on Claude Code, with an approval inbox so nothing leaves my PC without my click.||Une app locale qui fait tourner une entreprise de 33 agents sur Claude Code, avec une boîte d'approbation : rien ne quitte mon PC sans mon clic.}}
 tagline: {{A company of AI agents, with me holding the keys.||Une entreprise d'agents IA, dont je garde les clés.}}
 teamline: {{Solo||Seul}}
-cover: gen
+cover: hq/office
+cover_alt: {{HQ's pixel-art office with the CEO's chat beside it||Le bureau en pixel art de HQ, avec la discussion du PDG à côté}}
+cover_label: HQ · {{office||bureau}}
 stack: TypeScript, Node.js, Fastify, SQLite
 tags: ai, security
 link: repo|https://github.com/Mohamed-Ben-Naima/Mohameds_Lounge_Project|{{Repository||Dépôt}}
@@ -23,10 +25,35 @@ seo: {{AI agent company on Claude Code||entreprise d'agents IA sur Claude Code}}
   <figure class="arch" aria-label="{{HQ: I talk to the CEO agent, who assigns work to eight department leads and their specialists; anything outbound stops in my approval inbox||HQ : je parle à l'agent PDG, qui confie le travail à huit responsables de département et à leurs spécialistes ; toute sortie s'arrête dans ma boîte d'approbation}}">
     <div class="arch-col"><span class="arch-zone">{{me||moi}}</span><div class="arch-node mine"><b>{{Approval inbox||Boîte d'approbation}}</b><small>{{nothing leaves without a click||rien ne sort sans un clic}}</small></div></div>
     <div class="arch-wire"><span>{{brief||brief}}</span></div>
-    <div class="arch-col"><span class="arch-zone">{{1 agent||1 agent}}</span><div class="arch-node"><b>CEO</b><small>{{reviews the leads||relit les responsables}}</small></div></div>
+    <div class="arch-col"><span class="arch-zone">{{1 agent||1 agent}}</span><div class="arch-node"><b>{{CEO||PDG}}</b><small>{{reviews the leads||relit les responsables}}</small></div></div>
     <div class="arch-wire"><span>{{tasks||tâches}}</span></div>
     <div class="arch-col"><span class="arch-zone">{{8 departments||8 départements}}</span><div class="arch-node"><b>{{8 leads||8 responsables}}</b></div><div class="arch-node"><b>{{24 specialists||24 spécialistes}}</b><small>{{no credentials||aucun identifiant}}</small></div></div>
   </figure>
+</section>
+<section>
+  <h2>{{How a project moves||Comment un projet avance}}</h2>
+  <p>{{Agents never talk to each other directly: every handover is a task on the board. Three of the eight steps wait for me, and the project stops there until I click.||Les agents ne se parlent jamais directement : chaque passage de relais est une tâche sur le tableau. Trois des huit étapes m'attendent, et le projet s'y arrête jusqu'à mon clic.}}</p>
+  <ol class="steps">
+    <li><b>{{Sharpen||Préciser}}</b><small>{{The CEO asks questions and writes the brief||Le PDG pose des questions et rédige le brief}}</small></li>
+    <li class="gate"><b>{{I accept the brief||J'accepte le brief}}</b><small>{{or keep discussing it||ou je continue d'en discuter}}</small></li>
+    <li><b>{{Design||Concevoir}}</b><small>{{Architecture and specification||Architecture et cahier des charges}}</small></li>
+    <li><b>{{Budget||Budgéter}}</b><small>{{The CFO estimates runs and costs||Le directeur financier estime les exécutions et les coûts}}</small></li>
+    <li class="gate"><b>{{I approve the plan||J'approuve le plan}}</b><small>{{or send it back, or reject it||ou je le renvoie, ou je le refuse}}</small></li>
+    <li><b>{{Deliver||Réaliser}}</b><small>{{Leads split the work between specialists||Les responsables répartissent le travail entre spécialistes}}</small></li>
+    <li><b>{{Review||Relire}}</b><small>{{Lead first, then the CEO, with two reworks at most||Le responsable, puis le PDG, avec deux reprises au plus}}</small></li>
+    <li class="gate"><b>{{I accept the delivery||J'accepte la livraison}}</b><small>{{or send it back||ou je la renvoie}}</small></li>
+  </ol>
+</section>
+<section>
+  <h2>{{Inside the app||Dans l'application}}</h2>
+  <p>{{These screens show the real app running on demo projects staged for the pictures, with scripted agents instead of Claude.||Ces écrans montrent la vraie application sur des projets de démonstration préparés pour les images, avec des agents scriptés à la place de Claude.}}</p>
+  <div class="gallery">
+    <div class="wide"><x-shot src="hq/board" alt="{{HQ board: projects in columns, with the inbox open beside it||Tableau de HQ : projets en colonnes, avec la boîte d'approbation à côté}}" label="{{board||tableau}}" sizes="(max-width: 900px) 92vw, 820px"></div>
+    <x-shot src="hq/plan" alt="{{A plan waiting for approval, with its brief, budget and finished design tasks||Un plan en attente d'approbation, avec son brief, son budget et les tâches de conception terminées}}" label="{{plan to approve||plan à approuver}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="hq/agent" alt="{{The CFO agent's page: duties, recent runs and their cost, recent actions||La fiche de l'agent directeur financier : missions, exécutions récentes et leur coût, actions récentes}}" label="{{agent log||journal d'un agent}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="hq/project" alt="{{A project in delivery: the task tree, from department leads to specialists||Un projet en cours : l'arbre des tâches, des responsables aux spécialistes}}" label="{{task tree||arbre des tâches}}" sizes="(max-width: 640px) 92vw, 420px">
+    <x-shot src="hq/inbox" alt="{{Approval inbox: a post held back, with the CEO's recommendation and approve or reject buttons||Boîte d'approbation : une publication retenue, avec l'avis du PDG et les boutons approuver ou rejeter}}" label="{{approval inbox||boîte d'approbation}}" sizes="(max-width: 640px) 92vw, 420px">
+  </div>
 </section>
 <section>
   <h2>{{Safety design||Conception de la sécurité}}</h2>
